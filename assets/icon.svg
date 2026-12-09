@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0a1219"/>
+  <polygon points="256,52 432,154 432,358 256,460 80,358 80,154" fill="#213744" stroke="#a8ffff" stroke-width="14"/>
+  <text x="256" y="312" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="168" font-weight="800" fill="#ffffff">BW</text>
+</svg>

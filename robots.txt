@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /assets/original/
+Disallow: /export/
+Disallow: /tools/
+
+Sitemap: https://blastwise.ru/sitemap.xml
