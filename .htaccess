@@ -11,7 +11,7 @@ ErrorDocument 404 /404.html
   # Let's Encrypt HTTP-01 must stay reachable over plain HTTP.
   RewriteRule ^\.well-known/ - [L]
 
-  # 1. One canonical host: www.blastwise.ru -> blastwise.ru
+  # 1. One canonical host: www.blast-wise.ru -> blastwise.ru
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
