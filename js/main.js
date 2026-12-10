@@ -3,7 +3,8 @@
   "use strict";
 
   var CONFIG = {
-    endpoint: "https://formsubmit.co/ajax/info@blastwise.ru", // delivers form data to info@blastwise.ru
+    endpoint: "https://api.formtomail.ru/send",
+    apiKey: "F4rnYBrBwK4VsYwR",
     email: "info@blastwise.ru", // fallback for the mailto flow
     phoneHref: "tel:+79140096614"
   };
@@ -15,24 +16,40 @@
   }
   window.BW_T = t;
 
-  /* FormSubmit returns HTTP 200 even for some rejected submissions, so inspect
-     the JSON payload before showing a success message to the visitor. */
   function sendToEmail(payload) {
+    var body = {};
+    Object.keys(payload).forEach(function (key) {
+      if (key === "_subject" || key === "_template" || key === "_captcha" || key === "_gotcha") return;
+      body[key] = payload[key];
+    });
     return fetch(CONFIG.endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
+      headers: {
+        "Authorization": "Bearer " + CONFIG.apiKey,
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        title: payload._subject || t("formSubject") + " — BlastWise",
+        body: body,
+        honeypot: String(payload._gotcha || "")
+      })
     }).then(function (response) {
       return response.json().catch(function () {
         throw new Error("Invalid email service response");
       }).then(function (result) {
-        var accepted = result && (result.success === true || result.success === "true");
-        if (!response.ok || !accepted) {
-          throw new Error(result && result.message ? result.message : String(response.status));
+        if (!response.ok) {
+          var error = new Error(result && result.message ? result.message : String(response.status));
+          error.status = response.status;
+          throw error;
         }
         return result;
       });
     });
+  }
+
+  function formErrorMessage(error) {
+    return error && error.status === 400 && error.message ? error.message : t("formError");
   }
 
   /* /en/ pages sit one level deeper, so runtime asset paths need a prefix. */
@@ -1063,10 +1080,10 @@
               }
             }
             setTimeout(function () { URL.revokeObjectURL(icsUrl); }, 60000);
-          }).catch(function () {
+          }).catch(function (error) {
             if (status) {
               status.className = "form-status error";
-              status.textContent = t("formError");
+              status.textContent = formErrorMessage(error);
             }
           }).then(function () {
             if (submitButton) submitButton.disabled = false;
@@ -1119,10 +1136,10 @@
               owner.classList.remove("open");
               document.body.style.overflow = "";
             }
-          }).catch(function () {
+          }).catch(function (error) {
             if (status) {
               status.className = "form-status error";
-              status.textContent = t("formError");
+              status.textContent = formErrorMessage(error);
             }
           }).then(function () {
             if (submitButton) submitButton.disabled = false;
