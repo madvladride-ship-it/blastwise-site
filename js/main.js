@@ -183,6 +183,9 @@
     if (el.id === "bvr-common-video") {
       return assetPath(lang === "en" ? "assets/bvr-en.mp4" : "assets/bvr-ru.mp4");
     }
+    if (el.id === "layer-video") {
+      return assetPath("assets/reel-layers-" + lang + ".mp4");
+    }
     var topic = el.getAttribute("data-topic");
     return topic ? assetPath("assets/topic-" + topic + "-" + lang + ".mp4") : "";
   }
@@ -199,6 +202,7 @@
       video.src = src;
       var source = video.querySelector("source");
       if (source) source.setAttribute("src", src);
+      if (video.id === "layer-video") video.poster = assetPath("assets/reel-layers-" + lang + "-poster.jpg");
       if (topic) video.poster = assetPath("assets/topic-" + topic + "-" + lang + ".jpg");
       video.load();
       if (wasPlaying) {
