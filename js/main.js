@@ -751,10 +751,10 @@
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
-    var narrow = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
-    var targets = [];
-    if (!narrow) targets.push(document.getElementById("hero-blast-video"));
-    targets.push(document.getElementById("blast-video-bg"));
+    var targets = [
+      document.getElementById("hero-blast-video"),
+      document.getElementById("blast-video-bg")
+    ];
     function start() {
       targets.forEach(function (video) {
         if (!video) return;
