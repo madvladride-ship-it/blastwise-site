@@ -15,6 +15,26 @@
   }
   window.BW_T = t;
 
+  /* FormSubmit returns HTTP 200 even for some rejected submissions, so inspect
+     the JSON payload before showing a success message to the visitor. */
+  function sendToEmail(payload) {
+    return fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      return response.json().catch(function () {
+        throw new Error("Invalid email service response");
+      }).then(function (result) {
+        var accepted = result && (result.success === true || result.success === "true");
+        if (!response.ok || !accepted) {
+          throw new Error(result && result.message ? result.message : String(response.status));
+        }
+        return result;
+      });
+    });
+  }
+
   /* /en/ pages sit one level deeper, so runtime asset paths need a prefix. */
   function assetPath(path) {
     var base = document.documentElement.getAttribute("data-static-lang") === "en" ? "../" : "";
@@ -979,47 +999,78 @@
             message: String(fd.get("message") || ""),
             created: new Date().toISOString()
           };
+          var status = form.querySelector(".form-status");
+          var submitButton = form.querySelector('[type="submit"]');
+          var payload = {
+            _subject: t("book_title") + " — " + rec.id + " — BlastWise",
+            _template: "table",
+            _captcha: "false",
+            booking_id: rec.id,
+            service: rec.serviceLabel,
+            date: rec.date,
+            time: rec.time + " (MSK)",
+            format: rec.formatLabel,
+            name: rec.name,
+            company: rec.company,
+            phone: rec.phone,
+            email: rec.email,
+            message: rec.message,
+            source_page: window.location.href
+          };
 
-          try {
-            var saved = JSON.parse(localStorage.getItem("bw-bookings") || "[]");
-            saved.push(rec);
-            localStorage.setItem("bw-bookings", JSON.stringify(saved.slice(-20)));
-          } catch (err) {}
-
-          var icsText = makeIcs(rec);
-          var icsUrl = URL.createObjectURL(new Blob([icsText], { type: "text/calendar;charset=utf-8" }));
-          var icsName = "blastwise-" + rec.id + ".ics";
-          var mailto = "mailto:" + CONFIG.email +
-            "?subject=" + encodeURIComponent(t("book_title") + " — " + rec.id) +
-            "&body=" + encodeURIComponent(mailBody(rec));
-          function downloadIcs() {
-            var link = document.createElement("a");
-            link.href = icsUrl;
-            link.download = icsName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+          if (submitButton) submitButton.disabled = true;
+          if (status) {
+            status.className = "form-status";
+            status.textContent = t("formSending");
           }
 
-          var card = form.closest(".booking-form-card");
-          var success = card && card.querySelector(".booking-success");
-          if (success) {
-            success.querySelector("[data-booking-id]").textContent = rec.id;
-            form.hidden = true;
-            success.hidden = false;
-            success.querySelector("[data-book-ics]").onclick = downloadIcs;
-            success.querySelector("[data-book-mail]").onclick = function () { window.location.href = mailto; };
-            success.scrollIntoView({ behavior: "smooth", block: "center" });
-            setTimeout(function () { URL.revokeObjectURL(icsUrl); }, 60000);
-          } else {
-            downloadIcs();
-            var status = form.querySelector(".form-status");
-            if (status) {
-              status.className = "form-status success";
-              status.textContent = t("book_success") + " " + rec.id + " · " + t("book_ics");
+          sendToEmail(payload).then(function () {
+            try {
+              var saved = JSON.parse(localStorage.getItem("bw-bookings") || "[]");
+              saved.push(rec);
+              localStorage.setItem("bw-bookings", JSON.stringify(saved.slice(-20)));
+            } catch (err) {}
+
+            var icsText = makeIcs(rec);
+            var icsUrl = URL.createObjectURL(new Blob([icsText], { type: "text/calendar;charset=utf-8" }));
+            var icsName = "blastwise-" + rec.id + ".ics";
+            var mailto = "mailto:" + CONFIG.email +
+              "?subject=" + encodeURIComponent(t("book_title") + " — " + rec.id) +
+              "&body=" + encodeURIComponent(mailBody(rec));
+            function downloadIcs() {
+              var link = document.createElement("a");
+              link.href = icsUrl;
+              link.download = icsName;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }
+
+            var card = form.closest(".booking-form-card");
+            var success = card && card.querySelector(".booking-success");
+            if (success) {
+              success.querySelector("[data-booking-id]").textContent = rec.id;
+              form.hidden = true;
+              success.hidden = false;
+              success.querySelector("[data-book-ics]").onclick = downloadIcs;
+              success.querySelector("[data-book-mail]").onclick = function () { window.location.href = mailto; };
+              success.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              downloadIcs();
+              if (status) {
+                status.className = "form-status success";
+                status.textContent = t("book_success") + " " + rec.id + " · " + t("book_ics");
+              }
             }
             setTimeout(function () { URL.revokeObjectURL(icsUrl); }, 60000);
-          }
+          }).catch(function () {
+            if (status) {
+              status.className = "form-status error";
+              status.textContent = t("formError");
+            }
+          }).then(function () {
+            if (submitButton) submitButton.disabled = false;
+          });
         });
       });
     }
@@ -1044,16 +1095,20 @@
           payload[key] = text;
           lines.push(key + ": " + text);
         });
+        if (!payload._subject) payload._subject = t("formSubject") + " — BlastWise";
+        if (!payload._template) payload._template = "table";
+        if (!payload._captcha) payload._captcha = "false";
+        payload.source_page = window.location.href;
         var body = lines.join("\n");
+        var submitButton = form.querySelector('[type="submit"]');
 
-        if (status) status.textContent = t("formSending");
+        if (status) {
+          status.className = "form-status";
+          status.textContent = t("formSending");
+        }
         if (CONFIG.endpoint) {
-          fetch(CONFIG.endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(payload)
-          }).then(function (r) {
-            if (!r.ok) throw new Error(String(r.status));
+          if (submitButton) submitButton.disabled = true;
+          sendToEmail(payload).then(function () {
             form.reset();
             if (status) {
               status.className = "form-status success";
@@ -1069,6 +1124,8 @@
               status.className = "form-status error";
               status.textContent = t("formError");
             }
+          }).then(function () {
+            if (submitButton) submitButton.disabled = false;
           });
         } else {
           var subject = t("formSubject") + " — BlastWise";
