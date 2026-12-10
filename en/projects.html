@@ -30,7 +30,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v42">
+  <link rel="stylesheet" href="../css/style.css?v44">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":"BW","url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/og-cover.jpg","description":"Independent drilling and blasting expertise. Measured facts instead of guesswork.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting","https://youtube.com/@v_vladislav_vs","https://www.linkedin.com/in/vladislav-ivanov-015a39b1/"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"}}]}</script>
 </head>
@@ -47,10 +47,10 @@
       <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">BW</span>
       <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
     </a>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false">
+    <button class="burger" type="button" aria-label="Menu" data-i18n-aria="menu_aria" aria-controls="main-navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <nav class="main-nav" aria-label="Main">
+    <nav id="main-navigation" class="main-nav" aria-label="Main navigation" data-i18n-aria="nav_aria">
       <ul>
         <li><a href="packages.html" data-i18n="nav_packages">Packages</a></li>
         <li><a href="services.html" data-i18n="nav_services">Services</a></li>
@@ -373,9 +373,9 @@
 <section class="section section--dark">
   <div class="container">
     <div class="section-head">
-      <div data-i18n="video_layer_tag" class="eyebrow" >VIDEO · D&amp;B TECHNOLOGY</div>
-      <h2 data-i18n="video_layer_title" >Layer-by-layer blasting</h2>
-      <p data-i18n="video_layer_text" class="lead" >An air gap splits the charge into two sections: two shock waves reduce peak pressure and support more uniform fragmentation. The Russian and English clips switch with the site language.</p>
+      <div data-i18n="video_layer_tag" class="eyebrow" >VIDEO · OPEN-PIT BLASTING</div>
+      <h2 data-i18n="video_layer_title" >Production blasting in action</h2>
+      <p data-i18n="video_layer_text" class="lead" >A sequence of blasts on a reddish quarry bench: the initiation sequence travels through the block, fragmenting the rock and forming the muckpile. The Russian version of this section features a separate film about layer-by-layer blasting.</p>
     </div>
     <div class="showcase-grid showcase-grid--single">
       <article class="showcase-card showcase-card--wide reveal">
@@ -385,8 +385,8 @@
           </video>
         </div>
         <div class="showcase-copy">
-          <h3 data-i18n="video_layer_title">Layer-by-layer blasting</h3>
-          <p data-i18n="video_layer_text">An air gap splits the charge into two sections: two shock waves reduce peak pressure and support more uniform fragmentation. The Russian and English clips switch with the site language.</p>
+          <h3 data-i18n="video_layer_title">Production blasting in action</h3>
+          <p data-i18n="video_layer_text">A sequence of blasts on a reddish quarry bench: the initiation sequence travels through the block, fragmenting the rock and forming the muckpile. The Russian version of this section features a separate film about layer-by-layer blasting.</p>
           <button class="btn btn-outline-dark" type="button" data-video-play="layer-video" data-i18n="video_btn">Watch the video</button>
         </div>
       </article>
@@ -538,9 +538,9 @@
   <button type="button" data-i18n="cookie_btn">Accept</button>
 </div>
 
-  <script src="../js/i18n.js?v42"></script>
+  <script src="../js/i18n.js?v44"></script>
   
-  <script src="../js/main.js?v42"></script>
-  <script src="../js/cloud.js?v42"></script>
+  <script src="../js/main.js?v44"></script>
+  <script src="../js/cloud.js?v44"></script>
 </body>
 </html>

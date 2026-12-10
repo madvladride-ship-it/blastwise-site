@@ -751,16 +751,34 @@
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
-    var targets = [
-      document.getElementById("hero-blast-video"),
-      document.getElementById("blast-video-bg")
-    ];
+    var hero = document.getElementById("hero-blast-video");
+    var background = document.getElementById("blast-video-bg");
+    var targets = [hero, background];
+    var heroInView = true;
+    function playVideo(video) {
+      if (!video) return;
+      var play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    }
     function start() {
-      targets.forEach(function (video) {
-        if (!video) return;
-        var play = video.play();
-        if (play && play.catch) play.catch(function () {});
-      });
+      targets.forEach(playVideo);
+      if (hero && "IntersectionObserver" in window) {
+        var heroObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.target !== hero) return;
+            heroInView = entry.isIntersecting;
+            if (!heroInView) hero.pause();
+            else if (!document.hidden) playVideo(hero);
+          });
+        }, { threshold: 0 });
+        heroObserver.observe(hero);
+      }
+      if (hero) {
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) hero.pause();
+          else if (heroInView) playVideo(hero);
+        });
+      }
     }
     if ("requestIdleCallback" in window) {
       window.requestIdleCallback(start, { timeout: 2500 });
@@ -848,16 +866,25 @@
     var burger = document.querySelector(".burger");
     var nav = document.querySelector(".main-nav");
     if (burger && nav) {
-      burger.setAttribute("aria-expanded", "false");
-      burger.addEventListener("click", function () {
-        var open = nav.classList.toggle("open");
+      function setMenu(open, restoreFocus) {
+        nav.classList.toggle("open", open);
         burger.setAttribute("aria-expanded", String(open));
+        if (!open && restoreFocus) burger.focus();
+      }
+      setMenu(false, false);
+      burger.addEventListener("click", function () {
+        setMenu(!nav.classList.contains("open"), false);
       });
-      nav.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          nav.classList.remove("open");
-          burger.setAttribute("aria-expanded", "false");
-        });
+      nav.querySelectorAll("a, button").forEach(function (item) {
+        item.addEventListener("click", function () { setMenu(false, false); });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("open")) setMenu(false, true);
+      });
+      document.addEventListener("click", function (event) {
+        if (nav.classList.contains("open") && !nav.contains(event.target) && !burger.contains(event.target)) {
+          setMenu(false, false);
+        }
       });
     }
 

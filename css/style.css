@@ -1366,6 +1366,16 @@ button { font: inherit; }
   padding: 10px 20px; font-weight: 800; cursor: pointer;
 }
 .cookie[hidden] { display: none; }
+@media (max-width: 640px) {
+  .cookie {
+    left: 12px; right: 12px; bottom: 12px;
+    padding: 12px 14px; gap: 10px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    border-radius: 12px; font-size: .8rem; line-height: 1.45;
+  }
+  .cookie p { min-width: 0; }
+  .cookie button { min-height: 44px; padding: 10px 16px; }
+}
 
 /* ---------- Fragmentation chart ---------- */
 .chart-card {
