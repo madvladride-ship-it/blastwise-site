@@ -4,4 +4,4 @@ Disallow: /assets/original/
 Disallow: /export/
 Disallow: /tools/
 
-Sitemap: https://blastwise.ru/sitemap.xml
+Sitemap: https://blast-wise.ru/sitemap.xml
