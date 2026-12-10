@@ -263,6 +263,7 @@
       '<option value="digital" data-i18n="serviceDigital"></option>' +
       '<option value="outsourcing" data-i18n="serviceOutsourcing"></option>' +
       '<option value="training" data-i18n="serviceTraining"></option>' +
+      '<option value="mine-planning" data-i18n="serviceMinePlanning"></option>' +
       '<option value="other" data-i18n="serviceOther"></option>' +
       '</select></div>' +
       '<div class="field"><label data-i18n="book_date"></label><input name="date" type="date" required></div>' +
@@ -306,6 +307,7 @@
       '<select name="service">' +
       '<option value="audit" data-i18n="serviceAudit"></option>' +
       '<option value="cycle" data-i18n="serviceCycle"></option>' +
+      '<option value="mine-planning" data-i18n="serviceMinePlanning"></option>' +
       '<option value="other" data-i18n="serviceOther"></option>' +
       '</select></div>' +
       '<div class="field"><label data-i18n="lead_company"></label><input name="company" data-i18n-placeholder="phCompany"></div>' +
