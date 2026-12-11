@@ -767,20 +767,27 @@
 
   /* ---------- background films: load only when it is worth it ---------- */
   function initBackgroundVideos() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
     var hero = document.getElementById("hero-blast-video");
     var background = document.getElementById("blast-video-bg");
     var targets = [hero, background];
     var heroInView = true;
     function playVideo(video) {
       if (!video) return;
-      var play = video.play();
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      var play;
+      try { play = video.play(); } catch (e) { return; }
       if (play && play.catch) play.catch(function () {});
     }
     function start() {
       targets.forEach(playVideo);
+      targets.forEach(function (video) {
+        if (!video) return;
+        video.addEventListener("canplay", function () { playVideo(video); });
+      });
       if (hero && "IntersectionObserver" in window) {
         var heroObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -798,12 +805,15 @@
           else if (heroInView) playVideo(hero);
         });
       }
+      if (background) {
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) playVideo(background);
+        });
+        window.addEventListener("pageshow", function () { playVideo(background); });
+        window.addEventListener("online", function () { playVideo(background); });
+      }
     }
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(start, { timeout: 2500 });
-    } else {
-      window.setTimeout(start, 900);
-    }
+    start();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
