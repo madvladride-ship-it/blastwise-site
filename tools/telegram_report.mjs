@@ -44,12 +44,67 @@ export function formatDaily(data) {
     `Визиты: ${number.format(totals.visits)}`,
     `Просмотры: ${number.format(totals.pageviews)}`,
     `Заявки: ${number.format(totals.leads)}`,
+    ...(data.siteHealth ? formatSiteHealth(data.siteHealth) : []),
     list("Источники:", data.sources, "визитов"),
     list("Страницы:", data.pages, "просмотров"),
     "Детализация визитов:",
     ...(visits.length ? visits : ["Визитов не было."]),
     data.omittedVisits > 0 ? `Показаны первые 20; и ещё ${data.omittedVisits} визит.` : ""
   ].filter(Boolean).join("\n");
+}
+
+const SITE_CHECKS = [
+  { path: "/", label: "RU главная", metadata: true },
+  { path: "/services.html", label: "RU услуги", metadata: true },
+  { path: "/expertise.html", label: "RU экспертиза", metadata: true },
+  { path: "/en/", label: "EN home", metadata: true },
+  { path: "/en/services.html", label: "EN services", metadata: true },
+  { path: "/en/expertise.html", label: "EN expertise", metadata: true },
+  { path: "/robots.txt", label: "robots.txt" },
+  { path: "/sitemap.xml", label: "sitemap.xml" }
+];
+
+export async function checkSiteHealth(fetcher = fetch) {
+  const origin = "https://blast-wise.ru";
+  const pages = await Promise.all(SITE_CHECKS.map(async check => {
+    try {
+      const response = await fetcher(`${origin}${check.path}`, {
+        redirect: "follow",
+        signal: AbortSignal.timeout(15000),
+        headers: { "User-Agent": "BlastWise-SiteHealth/1.0" }
+      });
+      const body = await response.text();
+      const issues = [];
+      if (!response.ok) issues.push(`HTTP ${response.status}`);
+      if (check.metadata && !/<title>\s*[^<]+<\/title>/i.test(body)) issues.push("нет title");
+      if (check.metadata && !/<meta\s+name=["']description["']\s+content=["'][^"']+/i.test(body)) issues.push("нет description");
+      if (check.path.endsWith("sitemap.xml") && !/<urlset\b/i.test(body)) issues.push("не распознан XML sitemap");
+      if (check.path.endsWith("robots.txt") && !/^Sitemap:\s*https:\/\/blast-wise\.ru\/sitemap\.xml/im.test(body)) issues.push("не найдена ссылка на sitemap");
+      return { label: check.label, ok: response.ok && issues.length === 0, detail: issues.join(", ") || `${response.status}` };
+    } catch (error) {
+      return { label: check.label, ok: false, detail: error?.name === "TimeoutError" ? "таймаут" : "нет ответа" };
+    }
+  }));
+
+  let formService;
+  try {
+    const response = await fetcher("https://api.formtomail.ru/send", {
+      method: "OPTIONS",
+      signal: AbortSignal.timeout(15000)
+    });
+    formService = { label: "FormToMail", ok: response.ok, detail: `${response.status}` };
+  } catch (error) {
+    formService = { label: "FormToMail", ok: false, detail: error?.name === "TimeoutError" ? "таймаут" : "нет ответа" };
+  }
+  return [...pages, formService];
+}
+
+function formatSiteHealth(checks) {
+  const passed = checks.filter(check => check.ok).length;
+  return [
+    `Сайт и SEO-проверка: ${passed}/${checks.length} проверок доступны`,
+    ...checks.filter(check => !check.ok).map(check => `⚠ ${check.label}: ${check.detail}`)
+  ];
 }
 
 export function formatWeekly(data) {
@@ -325,6 +380,7 @@ export async function main(env = process.env) {
   const type = process.argv.find(arg => arg.startsWith("--type="))?.slice(7) || "daily";
   const period = reportPeriod(type);
   const data = type === "daily" ? await loadDaily(period, env) : await loadWeekly(period, env);
+  if (type === "daily") data.siteHealth = await checkSiteHealth();
   const text = type === "daily" ? formatDaily(data) : formatWeekly(data);
   await sendTelegram(text, env);
   console.log(`BlastWise ${type} report delivered`);
