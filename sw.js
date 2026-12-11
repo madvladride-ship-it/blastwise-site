@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'blastwise-static-v51';
-const PAGE_CACHE = 'blastwise-pages-v51';
+const STATIC_CACHE = 'blastwise-static-v52';
+const PAGE_CACHE = 'blastwise-pages-v52';
 const SCOPE = self.registration.scope;
 const BASE_PATH = new URL(SCOPE).pathname;
 const CORE = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png']
