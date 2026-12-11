@@ -97,7 +97,8 @@ body.dark-hero { background: var(--ink); }
               url("../assets/blast-cloud-presentation.jpg") center 48% / cover no-repeat;
   opacity: .24;
   filter: saturate(.72) brightness(.74) contrast(1.06);
-  animation: none;
+  animation: cloudPhotoDrift 34s ease-in-out infinite alternate;
+  will-change: transform;
 }
 @keyframes cloudPhotoDrift {
   0% { transform: scale(1.04) translate3d(-1%, 1%, 0); }
@@ -111,7 +112,8 @@ body.dark-hero { background: var(--ink); }
   pointer-events: none; opacity: .24;
   filter: saturate(.9) brightness(.78) contrast(1.08);
   mix-blend-mode: screen;
-  animation: none;
+  animation: blastDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
 }
 .blast-cloud {
   position: fixed; inset: 0; z-index: 1;
@@ -127,9 +129,6 @@ body.dark-hero { background: var(--ink); }
 @keyframes cloudPulse {
   0% { transform: scale(1); opacity: .42; }
   100% { transform: scale(1.06); opacity: .62; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .blast-cloud-photo, .blast-video-bg, .blast-cloud { animation: none; }
 }
 .site-header, main, .cta-band, .site-footer, .cookie { position: relative; z-index: 2; }
 

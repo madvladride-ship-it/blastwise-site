@@ -8,7 +8,6 @@
   var ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return;
 
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dpr = 1, w = 0, h = 0, raf = null, last = 0;
   var particles = [];
 
@@ -100,18 +99,16 @@
   }
 
   resize();
-  if (!reduced) {
-    raf = requestAnimationFrame(loop);
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        if (raf) cancelAnimationFrame(raf);
-        raf = null;
-      } else if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(loop);
-      }
-    });
-  }
+  raf = requestAnimationFrame(loop);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+    } else if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    }
+  });
 
   var resizeTimer;
   window.addEventListener("resize", function () {
@@ -122,17 +119,24 @@
   var video = document.getElementById("blast-video-bg");
   if (video) {
     function startVideo() {
-      if (reduced) return;
-      var play = video.play();
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      var play;
+      try { play = video.play(); } catch (e) { return; }
       if (play && play.catch) play.catch(function () {});
     }
     startVideo();
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         video.pause();
-      } else if (!reduced) {
+      } else {
         startVideo();
       }
     });
+    document.addEventListener("touchstart", startVideo, { passive: true, once: true });
+    document.addEventListener("pointerdown", startVideo, { passive: true, once: true });
   }
 })();
