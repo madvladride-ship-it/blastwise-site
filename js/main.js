@@ -6,7 +6,8 @@
     endpoint: "https://api.formtomail.ru/send",
     apiKey: "F4rnYBrBwK4VsYwR",
     email: "info@blastwise.ru", // fallback for the mailto flow
-    phoneHref: "tel:+79140096614"
+    phoneHref: "tel:+79140096614",
+    metrikaId: "115007829"
   };
   window.BW_CONFIG = CONFIG;
 
@@ -16,12 +17,22 @@
   }
   window.BW_T = t;
 
-  function sendToEmail(payload) {
+  function emailFieldLabel(key) {
+    var labelKey = "email_field_" + key;
+    var label = t(labelKey);
+    return label === labelKey ? key : label;
+  }
+
+  function localizedEmailBody(payload) {
     var body = {};
     Object.keys(payload).forEach(function (key) {
       if (key === "_subject" || key === "_template" || key === "_captcha" || key === "_gotcha") return;
-      body[key] = payload[key];
+      body[emailFieldLabel(key)] = key === "consent" ? t("email_consent_yes") : payload[key];
     });
+    return body;
+  }
+
+  function sendToEmail(payload) {
     return fetch(CONFIG.endpoint, {
       method: "POST",
       headers: {
@@ -30,8 +41,8 @@
         "Accept": "application/json"
       },
       body: JSON.stringify({
-        title: payload._subject || t("formSubject") + " — BlastWise",
-        body: body,
+        title: payload._subject || t("formSubject"),
+        body: localizedEmailBody(payload),
         honeypot: String(payload._gotcha || "")
       })
     }).then(function (response) {
@@ -49,7 +60,15 @@
   }
 
   function formErrorMessage(error) {
+    if (error && error.status === 429) return t("formRateLimit");
     return error && error.status === 400 && error.message ? error.message : t("formError");
+  }
+
+  function loadAnalyticsWithConsent() {
+    if (!window.BW_ANALYTICS) return;
+    var accepted = false;
+    try { accepted = localStorage.getItem("bw-cookies") === "ok"; } catch (error) {}
+    if (accepted) window.BW_ANALYTICS.load(CONFIG.metrikaId);
   }
 
   /* /en/ pages sit one level deeper, so runtime asset paths need a prefix. */
@@ -352,7 +371,7 @@
         var subject = lead.querySelector('[name="_subject"]');
         if (subject) {
           var label = select && select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : "";
-          subject.value = t("lead_modal_title") + " — " + label + " — BlastWise";
+          subject.value = t("formSubject") + " — " + label;
         }
         lead.classList.add("open");
         document.body.style.overflow = "hidden";
@@ -1065,7 +1084,8 @@
             phone: rec.phone,
             email: rec.email,
             message: rec.message,
-            source_page: window.location.href
+            source_page: window.location.href,
+            consent: "on"
           };
 
           if (submitButton) submitButton.disabled = true;
@@ -1075,6 +1095,7 @@
           }
 
           sendToEmail(payload).then(function () {
+            window.BW_ANALYTICS && window.BW_ANALYTICS.formSuccess("booking", rec.service);
             try {
               var saved = JSON.parse(localStorage.getItem("bw-bookings") || "[]");
               saved.push(rec);
@@ -1143,9 +1164,9 @@
           var text = String(value);
           if (!text) return;
           payload[key] = text;
-          lines.push(key + ": " + text);
+          lines.push(emailFieldLabel(key) + ": " + (key === "consent" ? t("email_consent_yes") : text));
         });
-        if (!payload._subject) payload._subject = t("formSubject") + " — BlastWise";
+        if (!payload._subject) payload._subject = t("formSubject");
         if (!payload._template) payload._template = "table";
         if (!payload._captcha) payload._captcha = "false";
         payload.source_page = window.location.href;
@@ -1159,6 +1180,7 @@
         if (CONFIG.endpoint) {
           if (submitButton) submitButton.disabled = true;
           sendToEmail(payload).then(function () {
+            window.BW_ANALYTICS && window.BW_ANALYTICS.formSuccess(form.hasAttribute("data-lead-form") ? "lead" : "contact", payload.service || "");
             form.reset();
             if (status) {
               status.className = "form-status success";
@@ -1178,7 +1200,7 @@
             if (submitButton) submitButton.disabled = false;
           });
         } else {
-          var subject = t("formSubject") + " — BlastWise";
+          var subject = t("formSubject");
           window.location.href = "mailto:" + CONFIG.email +
             "?subject=" + encodeURIComponent(subject) +
             "&body=" + encodeURIComponent(body);
@@ -1192,14 +1214,16 @@
 
     /* ---------- cookie banner ---------- */
     var cookie = document.querySelector(".cookie");
+    var accepted = false;
+    try { accepted = localStorage.getItem("bw-cookies") === "ok"; } catch (e) {}
+    if (cookie && accepted) cookie.hidden = true;
+    loadAnalyticsWithConsent();
     if (cookie) {
-      var accepted = false;
-      try { accepted = localStorage.getItem("bw-cookies") === "ok"; } catch (e) {}
-      if (accepted) cookie.hidden = true;
       var accept = cookie.querySelector("button");
       if (accept) accept.addEventListener("click", function () {
         try { localStorage.setItem("bw-cookies", "ok"); } catch (e) {}
         cookie.hidden = true;
+        loadAnalyticsWithConsent();
       });
     }
   });

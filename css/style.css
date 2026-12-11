@@ -1363,7 +1363,7 @@ button { font: inherit; }
 .cookie p { margin: 0; flex: 1 1 320px; }
 .cookie button {
   border: 0; background: var(--ink); color: #fff; border-radius: 999px;
-  padding: 10px 20px; font-weight: 800; cursor: pointer;
+  min-height: 44px; padding: 10px 20px; font-weight: 800; cursor: pointer;
 }
 .cookie[hidden] { display: none; }
 @media (max-width: 640px) {
