@@ -131,6 +131,22 @@ body.dark-hero { background: var(--ink); }
   0% { transform: scale(1); opacity: .42; }
   100% { transform: scale(1.06); opacity: .62; }
 }
+/* More visible, CSS-only motion on phones. This remains active when mobile
+   browsers decline autoplay for the background video. */
+@-webkit-keyframes blastMobileDrift {
+  0% { -webkit-transform: scale(1.18) translate3d(-3.5%, 2%, 0); transform: scale(1.18) translate3d(-3.5%, 2%, 0); }
+  100% { -webkit-transform: scale(1.28) translate3d(3.5%, -2%, 0); transform: scale(1.28) translate3d(3.5%, -2%, 0); }
+}
+@keyframes blastMobileDrift {
+  0% { transform: scale(1.18) translate3d(-3.5%, 2%, 0); }
+  100% { transform: scale(1.28) translate3d(3.5%, -2%, 0); }
+}
+@media (max-width: 640px) {
+  .blast-cloud-photo, .blast-video-bg {
+    -webkit-animation: blastMobileDrift 8s ease-in-out infinite alternate !important;
+    animation: blastMobileDrift 8s ease-in-out infinite alternate !important;
+  }
+}
 .site-header, main, .cta-band, .site-footer, .cookie { position: relative; z-index: 2; }
 
 h1, h2, h3, h4 {
