@@ -2671,3 +2671,18 @@ button { font: inherit; }
   .planning-step { grid-template-columns: 32px minmax(0,1fr); padding: 16px; column-gap: 10px; }
 }
 
+
+/* BlastWise Telegram workspace */
+.bw-miniapp-links { background:#101a20; color:#f1f5f6; padding:clamp(28px,5vw,68px) 20px; }
+.bw-miniapp-inner { width:min(1160px,100%); margin:auto; }
+.bw-miniapp-kicker { color:#80dce5; font-size:.75rem; font-weight:700; letter-spacing:.12em; margin:0 0 .45rem; }
+.bw-miniapp-links h2 { color:inherit; margin:0 0 .65rem; }
+.bw-miniapp-intro { color:#bdcbd0; margin:0 0 1.4rem; max-width:65ch; }
+.bw-miniapp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.bw-miniapp-card { border:1px solid #40565e; border-radius:14px; padding:clamp(18px,2.4vw,30px); background:#19272e; }
+.bw-miniapp-card h3 { color:#f1f5f6; margin:0 0 .5rem; }
+.bw-miniapp-card p { color:#bdcbd0; margin:0 0 1rem; }
+.bw-miniapp-actions { display:flex; flex-wrap:wrap; gap:9px; }
+.bw-miniapp-actions a { display:inline-block; padding:.6rem .9rem; border:1px solid #69c8d2; border-radius:7px; color:#a0ecf2; text-decoration:none; font-weight:650; }
+.bw-miniapp-actions a:hover,.bw-miniapp-actions a:focus-visible { background:#a0ecf2; color:#101a20; }
+@media(max-width:680px) { .bw-miniapp-grid { grid-template-columns:1fr; } }
