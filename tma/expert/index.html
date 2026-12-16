@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <title>БластВайс — БВР Экспертиза</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0A1118; --bg2:#0f1821; --card:#15222E; --card2:#182836; --line:#2B4152;
+      --cyan:#A9FFFF; --yellow:#FFC72C; --text:#EEF4F7; --muted:#A9B8C2; --green:#62d38a; --red:#ff7b7b;
+      --radius:20px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100%}
+    body{padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow-x:hidden}
+    .blast-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,18,25,.72),rgba(10,18,25,.22) 38%,rgba(10,18,25,.78)),url('../assets/blast-cloud-presentation.jpg') center 48%/cover no-repeat;opacity:.30;filter:saturate(.72) brightness(.74) contrast(1.06);animation:blastDrift 18s ease-in-out infinite alternate;transform:scale(1.04)}
+    .blast-bg:before,.blast-bg:after{content:'';position:absolute;inset:-8%;pointer-events:none}
+    .blast-bg:before{background:radial-gradient(700px 360px at 70% 45%, rgba(255,196,120,.18), transparent 62%),radial-gradient(420px 260px at 30% 60%, rgba(169,255,255,.10), transparent 62%);mix-blend-mode:screen;animation:blastPulse 7.5s ease-in-out infinite alternate}
+    .blast-bg:after{background:radial-gradient(520px 260px at 55% 52%, rgba(255,120,60,.10), transparent 68%),radial-gradient(900px 420px at 50% 55%, rgba(255,255,255,.05), transparent 70%);mix-blend-mode:screen;animation:blastPulse2 9s ease-in-out infinite alternate-reverse;opacity:.8}
+    @keyframes blastDrift{0%{transform:scale(1.04) translate3d(-2%,1.5%,0)}50%{transform:scale(1.08) translate3d(1%,-1%,0)}100%{transform:scale(1.12) translate3d(2.5%,-1.5%,0)}}
+    @keyframes blastPulse{0%{transform:translate3d(-4%,2%,0) scale(.96);opacity:.25}100%{transform:translate3d(4%,-2%,0) scale(1.08);opacity:.75}}
+    @keyframes blastPulse2{0%{transform:translate3d(3%,-1%,0) scale(1);opacity:.2}100%{transform:translate3d(-3%,2%,0) scale(1.06);opacity:.6}}
+    .app,.nav{position:relative;z-index:2}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+    input,textarea,select{font:inherit;color:var(--text);background:#0f1b24;border:1px solid #314a5c;border-radius:14px;padding:14px 14px;width:100%;outline:none}
+    input:focus,textarea:focus{border-color:#5eaeb8;box-shadow:0 0 0 3px rgba(169,255,255,.08)}
+    .app{max-width:860px;margin:0 auto;padding:0 16px}
+    .topbar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(10,17,24,.96),rgba(10,17,24,.88));backdrop-filter:blur(10px);padding:14px 0 10px;border-bottom:1px solid rgba(43,65,82,.45)}
+    .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#1a3140,#0d1821);border:1px solid #355166;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+    .mark svg{width:26px;height:26px}
+    .brandname{font-size:22px;font-weight:800;line-height:1;letter-spacing:.2px}
+    .brandname span{color:var(--yellow)}
+    .brandsub{font-size:10px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(169,255,255,.08);border:1px solid rgba(169,255,255,.22);color:var(--cyan);font-size:12px;font-weight:700;white-space:nowrap}
+    .hero{margin-top:16px;padding:22px;border-radius:28px;background:
+      radial-gradient(500px 180px at 85% 0%,rgba(255,199,44,.16),transparent),
+      radial-gradient(420px 180px at 10% 10%,rgba(169,255,255,.12),transparent),
+      linear-gradient(180deg,#162735,#121d28);border:1px solid #314b5d;overflow:hidden;position:relative}
+    .hero>*{position:relative;z-index:2}50%{transform:translate3d(-22px,12px,0) scale(1.07)}100%{transform:translate3d(14px,-10px,0) scale(1.12)}}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,199,44,.12)}
+    h1{margin:0 0 10px;font-size:30px;line-height:1.12;max-width:620px}
+    h1 .y{color:var(--yellow)}
+    .lead{margin:0;color:var(--muted);line-height:1.7;font-size:15px;max-width:620px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:14px;font-weight:700;font-size:14px;border:1px solid transparent;transition:.18s transform,.18s opacity}
+    .btn:active{transform:scale(.98)}
+    .btn.primary{background:var(--yellow);color:#11181d;box-shadow:0 10px 28px rgba(255,199,44,.2)}
+    .btn.secondary{background:rgba(169,255,255,.06);border-color:rgba(169,255,255,.28);color:var(--text)}
+    .btn.ghost{background:rgba(255,255,255,.03);border-color:#365064;color:var(--text)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .stat{padding:14px;border-radius:16px;background:rgba(10,17,24,.35);border:1px solid #2d4354}
+    .stat .v{font-size:20px;font-weight:800;color:var(--yellow)}
+    .stat .l{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+    .section{margin-top:24px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .section-head h2{margin:0;font-size:22px}
+    .section-head p{margin:0;color:var(--muted);font-size:13px}
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .service{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;min-height:170px;position:relative;overflow:hidden}
+    .service .icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(169,255,255,.08);border:1px solid rgba(169,255,255,.18);font-size:20px;margin-bottom:12px}
+    .service h3{margin:0 0 6px;font-size:17px}
+    .service p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;flex:1}
+    .service .meta{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{color:var(--yellow);font-weight:800;font-size:15px}
+    .link{color:var(--cyan);font-size:13px;font-weight:700}
+    .service.featured{background:linear-gradient(180deg,#193242,#14222d);border-color:#3f7a86}
+    .service.featured .badge{position:absolute;top:14px;right:14px;font-size:10px;font-weight:800;color:#102126;background:var(--cyan);padding:6px 8px;border-radius:999px}
+    .ai-card{background:linear-gradient(180deg,#162a36,#121d28);border:1px solid #3a6a76;border-radius:28px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    .ai-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+    .ai-avatar{width:52px;height:52px;border-radius:18px;background:radial-gradient(circle at 35% 30%,#7ff3f3,#2e7f90 45%,#18313d 75%);display:grid;place-items:center;border:1px solid rgba(169,255,255,.35);box-shadow:0 0 0 6px rgba(169,255,255,.05)}
+    .ai-avatar span{font-size:22px}
+    .ai-top h3{margin:0;font-size:18px}
+    .ai-top p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+    .suggests{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+    .suggest{padding:10px 12px;border-radius:999px;background:#11212b;border:1px solid #355263;color:#d9e8ef;font-size:12px;line-height:1.2}
+    .chat{height:320px;overflow:auto;padding:6px 2px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+    .msg{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.65;font-size:14px;white-space:pre-wrap}
+    .msg.bot{align-self:flex-start;background:#172733;border:1px solid #2d4557;color:#e8f1f5;border-bottom-left-radius:6px}
+    .msg.user{align-self:flex-end;background:#203846;border:1px solid #3f7280;color:#f3fbfd;border-bottom-right-radius:6px}
+    .msg .label{display:block;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;color:#8fb3bf}
+    .msg.user .label{color:#a9dbe0}
+    .composer{display:flex;gap:10px;margin-top:12px}
+    .composer textarea{min-height:52px;max-height:140px;resize:none;padding:14px 14px}
+    .send{width:52px;min-width:52px;height:52px;border-radius:16px;background:var(--yellow);color:#11181d;display:grid;place-items:center;font-size:20px;font-weight:800}
+    .pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .pay{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .pay .t{font-weight:700;margin-bottom:6px}
+    .pay .d{font-size:13px;color:var(--muted);line-height:1.6}
+    .status-list{display:flex;flex-direction:column;gap:10px}
+    .status-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+    .status-item .name{font-weight:700;margin-bottom:4px}
+    .status-item .sub{font-size:12px;color:var(--muted)}
+    .pill{padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+    .pill.wait{background:rgba(255,199,44,.12);color:var(--yellow);border:1px solid rgba(255,199,44,.25)}
+    .pill.ok{background:rgba(98,211,138,.1);color:var(--green);border:1px solid rgba(98,211,138,.25)}
+    .contact-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;gap:18px;align-items:center}
+    .contact-card img{width:92px;height:92px;border-radius:16px;background:#fff;padding:6px;object-fit:contain}
+    .contact-card .cname{font-size:20px;font-weight:800;margin:0 0 4px}
+    .contact-card .crole{color:var(--muted);margin:0 0 10px;line-height:1.6}
+    .contact-card .cline{font-size:14px;margin:6px 0;color:#dce9ef}
+    .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,17,24,0),rgba(10,17,24,.92) 22%,rgba(10,17,24,.98));backdrop-filter:blur(10px)}
+    .nav-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:#111c26;border:1px solid #2b4152;border-radius:22px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .nav-btn{padding:10px 4px;border-radius:14px;color:#93a8b6;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .nav-btn .i{font-size:18px;line-height:1}
+    .nav-btn.active{background:rgba(169,255,255,.08);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(169,255,255,.2)}
+    .page{display:none;animation:fade .18s ease}.page.active{display:block}
+    @keyframes fade{from{opacity:.6;transform:translateY(2px)}to{opacity:1;transform:none}}
+    .form-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#dce8ee}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hint{font-size:12px;color:var(--muted);line-height:1.65;margin-top:8px}
+    .notice{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(255,199,44,.08);border:1px solid rgba(255,199,44,.25);color:#f5e6b8;font-size:13px;line-height:1.7}
+    .success{display:none;margin-top:14px;padding:16px;border-radius:16px;background:rgba(98,211,138,.1);border:1px solid rgba(98,211,138,.28);color:#d9f5e4;line-height:1.7}
+    .small{font-size:12px;color:var(--muted);line-height:1.7}
+    .seg{display:flex;gap:8px;flex-wrap:wrap}
+    .seg button{padding:10px 12px;border-radius:12px;border:1px solid #355164;background:#111d27;color:#d4e2ea;font-size:13px;font-weight:600}
+    .seg button.active{background:rgba(255,199,44,.1);border-color:rgba(255,199,44,.4);color:var(--yellow)}
+    @media (max-width:720px){.grid2,.grid3,.pay-grid,.row,.stats{grid-template-columns:1fr} h1{font-size:28px} .contact-card{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="toprow">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">
+            <img src="../assets/blastwise_hex_mark.png" alt="BlastWise BV" style="width:40px;height:40px;object-fit:contain;display:block"/>
+          </div>
+          <div>
+            <div class="brandname">Бласт<span>Вайс</span></div>
+            <div class="brandsub">Экспертиза буровзрывных работ</div>
+          </div>
+        </div>
+        <div class="chip" id="userChip">Mini App • ИИ</div>
+      </div>
+    </div>
+    <!-- HOME -->
+    <main class="page active" id="page-home">
+      <section class="hero">
+        <div class="eyebrow"><span class="dot"></span>Аудит • Обучение • Инженерная поддержка</div>
+        <h1>Сделаем БВР <span class="y">предсказуемыми</span> и безопасными</h1>
+        <p class="lead">Независимая экспертиза буровзрывных работ BlastWise: аудит проектов и паспортов, обучение инженеров, практические материалы и сопровождение. ИИ-помощник разберёт вашу задачу прямо здесь.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="go('ai')">Спросить ИИ-эксперта</button>
+          <button class="btn secondary" onclick="go('request')">Оставить заявку</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v">БВР</div><div class="l">аудит проектов, паспортов и фактических параметров</div></div>
+          <div class="stat"><div class="v">1:1</div><div class="l">разбор задачи под ваш карьер / объект</div></div>
+          <div class="stat"><div class="v">24/7</div><div class="l">ИИ-ассистент для первичного технического разбора</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div><h2>Услуги и продукты</h2><p>Всё в одном приложении</p></div>
+        </div>
+        <div class="grid2">
+          <article class="service featured">
+            <div class="badge">Рекомендуем</div>
+            <div class="icon">🪨</div>
+            <h3>Аудит БВР</h3>
+            <p>Проверка паспортов, сетки, зарядов, сейсмики и себестоимости. Понятный отчёт с рисками и приоритетами.</p>
+            <div class="meta"><div class="price">по запросу</div><button class="link" onclick="prefillRequest('Аудит БВР')">Заявка →</button></div>
+          </article>
+          <article class="service">
+            <div class="icon">🎓</div>
+            <h3>Обучение инженеров</h3>
+            <p>7 практических модулей: негабарит, сейсмика, контурное взрывание, ЭСИ, Blast-to-Mine, экономика.</p>
+            <div class="meta"><div class="price">5 000 ₽ / 56 $</div><button class="link" onclick="prefillRequest('Обучение инженеров')">Записаться →</button></div>
+          </article>
+          <article class="service">
+            <div class="icon">🤝</div>
+            <h3>Встреча с экспертом</h3>
+            <p>Онлайн-разбор вашего объекта: проект, паспорт скважин, фактические проблемы, следующие шаги.</p>
+            <div class="meta"><div class="price">25 000 ₽ / 280 $</div><button class="link" onclick="prefillRequest('Встреча с экспертом')">Забронировать →</button></div>
+          </article>
+          <article class="service">
+            <div class="icon">📚</div>
+            <h3>Книги и материалы</h3>
+            <p>Каталог книг по БВР для инженеров и проектировщиков. Подбор под задачу и быстрая выдача.</p>
+            <div class="meta"><div class="price">от 1 300 ₽</div><button class="link" onclick="go('pay')">Смотреть оплату →</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div><h2>Почему это удобно</h2><p>Mini App вместо длинных чатов</p></div>
+        </div>
+        <div class="grid3">
+          <div class="pay"><div class="t">⚡ Быстро</div><div class="d">Заявка, оплата и связь с экспертом — в 1–2 действия, без долгой переписки.</div></div>
+          <div class="pay"><div class="t">🧠 ИИ внутри</div><div class="d">Помогает сформулировать задачу, собрать вводные и понять, какой формат работы нужен.</div></div>
+          <div class="pay"><div class="t">🔒 Прозрачно</div><div class="d">Фиксированные суммы, понятные статусы и сохранённые платёжные каналы.</div></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- AI -->
+    <main class="page" id="page-ai">
+      <section class="section" style="margin-top:16px">
+        <div class="section-head">
+          <div><h2>ИИ-эксперт по БВР</h2><p>Первичный разбор задачи</p></div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-top">
+            <div class="ai-avatar" style="padding:6px;background:linear-gradient(180deg,#162a33,#0f1a21);">
+              <img src="../assets/blastwise_hex_mark.png" alt="BlastWise BV" style="width:36px;height:36px;object-fit:contain;display:block"/>
+            </div>
+            <div>
+              <h3>Владислав • BlastWise</h3>
+              <p>Подскажу по параметрам, рискам и следующему шагу. Это предварительная оценка, не замена проекту БВР и паспорту.</p>
+            </div>
+          </div>
+
+          <div class="suggests" id="suggests">
+            <button class="suggest" onclick="askSuggest(this)">Как снизить негабарит после взрыва?</button>
+            <button class="suggest" onclick="askSuggest(this)">Что проверить при большой сейсмике?</button>
+            <button class="suggest" onclick="askSuggest(this)">Как подготовить объект к аудиту БВР?</button>
+            <button class="suggest" onclick="askSuggest(this)">Какой формат обучения подойдёт инженерам?</button>
+          </div>
+
+          <div class="chat" id="chat">
+            <div class="msg bot"><span class="label">Владислав • BlastWise</span>Добрый день. Меня зовут Владислав, я эксперт по буровзрывным работам компании «БластВайс». Опишите объект и задачу (порода, диаметр/сетка, уступ, вода, проблема: негабарит, сейсмика, перерасход ВВ, безопасность) — подскажу, что проверить в первую очередь и какой формат работы подойдёт. Можно написать текстом или записать голосом.</div>
+          </div>
+
+          <div class="composer">
+            <textarea id="aiInput" rows="1" placeholder="Например: карьер, уступ 12 м, Ø 215 мм, много негабарита и перебура..."></textarea>
+            <button class="send" id="micBtn" onclick="toggleMic()" aria-label="Голосовой ввод" style="background:#1a2a35;color:#A9FFFF;border:1px solid #355164">🎤</button>
+            <button class="send" id="sendBtn" onclick="sendAi()" aria-label="Отправить">➤</button>
+          </div>
+          <div class="hint" id="micStatus">ИИ даёт ориентир. Можно печатать или говорить голосом. Итоговые решения — по проекту БВР, паспорту и данным объекта.</div>
+        </div>
+      </section>
+    </main>
+    <!-- REQUEST -->
+    <main class="page" id="page-request">
+      <section class="section" style="margin-top:16px">
+        <div class="section-head">
+          <div><h2>Заявка</h2><p>Ответим и предложим следующий шаг</p></div>
+        </div>
+        <div class="form-card">
+          <div class="field">
+            <label>Что вас интересует</label>
+            <div class="seg" id="reqTypeSeg">
+              <button class="active" data-v="Аудит БВР" onclick="pickType(this)">Аудит БВР</button>
+              <button data-v="Обучение" onclick="pickType(this)">Обучение</button>
+              <button data-v="Встреча с экспертом" onclick="pickType(this)">Встреча</button>
+              <button data-v="Книги / материалы" onclick="pickType(this)">Книги</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Ваше имя</label><input id="reqName" placeholder="Иван" /></div>
+            <div class="field"><label>Компания / объект</label><input id="reqCompany" placeholder="Карьер, ГОК, подрядчик..." /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Телефон / Telegram</label><input id="reqContact" placeholder="+7... или @username" /></div>
+            <div class="field"><label>Удобное время (МСК)</label><input id="reqTime" placeholder="Напр.: вт-чт после 14:00" /></div>
+          </div>
+          <div class="field">
+            <label>Коротко о задаче</label>
+            <textarea id="reqTask" rows="4" placeholder="Тип работ, порода, диаметр/уступ, что беспокоит (негабарит, сейсмика, перерасход ВВ, качество дробления...)"></textarea>
+          </div>
+          <button class="btn primary" style="width:100%" onclick="submitRequest()">Отправить заявку</button>
+          <div class="hint">Нажимая «Отправить», вы передаёте контактные данные для связи по заявке. Секреты/платёжные данные в форму не вводятся.</div>
+          <div class="success" id="reqSuccess"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAYMENT -->
+    <main class="page" id="page-pay">
+      <section class="section" style="margin-top:16px">
+        <div class="section-head">
+          <div><h2>Оплата</h2><p>Все текущие способы сохранены</p></div>
+        </div>
+        <div class="form-card" style="margin-bottom:12px">
+          <div class="field">
+            <label>Что оплачиваем</label>
+            <select id="payProduct" onchange="updatePay()">
+              <option value="meeting" data-rub="25000" data-usd="280">Встреча с экспертом — 25 000 ₽ / 280 $</option>
+              <option value="training" data-rub="5000" data-usd="56">Обучение (1 тема) — 5 000 ₽ / 56 $</option>
+              <option value="audit" data-rub="0" data-usd="0">Аудит БВР — по счёту / договорённости</option>
+              <option value="books" data-rub="3500" data-usd="39">Книга (средняя цена) — 3 500 ₽ / 39 $</option>
+            </select>
+          </div>
+          <div class="notice" id="paySummary">Сумма: <b>25 000 ₽</b> (280 $). Выберите удобный способ оплаты ниже. После оплаты отправьте чек в бот/менеджеру.</div>
+        </div>
+
+        <div class="pay-grid">
+          <div class="pay">
+            <div class="t">🇷🇺 СБП (QR/ссылка)</div>
+            <div class="d">Фиксированная сумма, быстрое подтверждение. Подходит для оплаты из России.</div>
+            <div style="margin-top:12px"><button class="btn ghost" style="width:100%" onclick="payAction('СБП')">Выбрать СБП</button></div>
+          </div>
+          <div class="pay">
+            <div class="t">💳 Карта РФ</div>
+            <div class="d">Оплата по реквизитам/ссылке. Чек прикрепляется в чате бота.</div>
+            <div style="margin-top:12px"><button class="btn ghost" style="width:100%" onclick="payAction('Карта РФ')">Выбрать карту РФ</button></div>
+          </div>
+          <div class="pay">
+            <div class="t">🌍 Зарубежная карта / инвойс</div>
+            <div class="d">Для клиентов вне РФ. Счёт/инвойс, сумма в USD, подтверждение менеджером.</div>
+            <div style="margin-top:12px"><button class="btn ghost" style="width:100%" onclick="payAction('Зарубежная оплата')">Выбрать</button></div>
+          </div>
+          <div class="pay">
+            <div class="t">🪙 Криптовалюта</div>
+            <div class="d">Перевод по реквизитам кошелька. После оплаты — отправить чек/txid.</div>
+            <div style="margin-top:12px"><button class="btn ghost" style="width:100%" onclick="payAction('Крипта')">Выбрать крипту</button></div>
+          </div>
+        </div>
+        <div class="hint" style="margin-top:12px">В продакшн-версии кнопки открывают реальные платёжные ссылки/QR из конфигурации бота (ЮKassa/СБП/Pay QR/реквизиты), а статус заказа обновляется автоматически.</div>
+        <div class="success" id="paySuccess"></div>
+      </section>
+    </main>
+
+    <!-- STATUS / CONTACT -->
+    <main class="page" id="page-status">
+      <section class="section" style="margin-top:16px">
+        <div class="section-head">
+          <div><h2>Статус и контакты</h2><p>Ваши обращения</p></div>
+        </div>
+        <div class="status-list" id="statusList">
+          <div class="status-item">
+            <div>
+              <div class="name">Демо-заявка: аудит БВР</div>
+              <div class="sub">Создана в Mini App • менеджер свяжется в Telegram</div>
+            </div>
+            <div class="pill wait">Ожидает</div>
+          </div>
+          <div class="status-item">
+            <div>
+              <div class="name">Платёжные каналы</div>
+              <div class="sub">СБП / карта РФ / зарубежная оплата / крипта / чек</div>
+            </div>
+            <div class="pill ok">Активны</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact-card">
+          <img src="../assets/contact-qr.png" alt="QR код BlastWise" />
+          <div>
+            <p class="cname">Владислав Иванов</p>
+            <p class="crole">Эксперт по БВР, руководитель команды<br/>БластВайс (BlastWise)</p>
+            <div class="cline">🌐 <a href="https://blast-wise.ru" target="_blank" style="color:var(--cyan)">blast-wise.ru</a></div>
+            <div class="cline">💬 <a href="https://t.me/VladislavVVS" target="_blank" style="color:var(--cyan)">@VladislavVVS</a></div>
+            <div class="cline">📧 <a href="mailto:info@blastwise.ru" style="color:var(--cyan)">info@blastwise.ru</a></div>
+            <div class="cline">📞 <a href="tel:+79140096614" style="color:var(--cyan)">+7 914 009-66-14</a></div>
+          </div>
+        </div>
+        <div class="small" style="margin-top:14px">БластВайс • экспертиза буровзрывных работ. Mini App демо-версия для Telegram (WebApp).</div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-page="home" onclick="go('home')"><span class="i">⌂</span><span>Главная</span></button>
+      <button class="nav-btn" data-page="ai" onclick="go('ai')"><span class="i">✦</span><span>ИИ</span></button>
+      <button class="nav-btn" data-page="request" onclick="go('request')"><span class="i">＋</span><span>Заявка</span></button>
+      <button class="nav-btn" data-page="pay" onclick="go('pay')"><span class="i">₽</span><span>Оплата</span></button>
+      <button class="nav-btn" data-page="status" onclick="go('status')"><span class="i">●</span><span>Статус</span></button>
+    </div>
+  </nav>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#0A1118'); tg.setBackgroundColor('#0A1118'); } catch(e) {} }
+
+    const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    if (user) {
+      const name = [user.first_name, user.last_name].filter(Boolean).join(' ');
+      document.getElementById('userChip').textContent = name ? name : 'Mini App • ИИ';
+      const n = document.getElementById('reqName');
+      if (n && !n.value) n.value = name;
+      if (user.username) {
+        const c = document.getElementById('reqContact');
+        if (c && !c.value) c.value = '@' + user.username;
+      }
+    }
+
+    const PAGES = ['home','ai','request','pay','status'];
+    function go(page) {
+      PAGES.forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('active', p === page);
+        const btn = document.querySelector('.nav-btn[data-page="'+p+'"]');
+        if (btn) btn.classList.toggle('active', p === page);
+      });
+      window.scrollTo({top:0, behavior:'smooth'});
+      if (tg && tg.HapticFeedback) try { tg.HapticFeedback.selectionChanged(); } catch(e){}
+    }
+    window.addEventListener('hashchange', () => {
+      const p = location.hash.replace('#','');
+      if (PAGES.includes(p)) go(p);
+    });
+    if (location.hash) { const p = location.hash.replace('#',''); if (PAGES.includes(p)) go(p); }
+
+    function pickType(btn) {
+      document.querySelectorAll('#reqTypeSeg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function selectedType() {
+      const a = document.querySelector('#reqTypeSeg button.active');
+      return a ? a.dataset.v : 'Аудит БВР';
+    }
+    function prefillRequest(type) {
+      go('request');
+      document.querySelectorAll('#reqTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.v === type));
+      const task = document.getElementById('reqTask');
+      if (task && !task.value) {
+        const map = {
+          'Аудит БВР': 'Нужен аудит БВР. Объект: ... Основная проблема: ...',
+          'Обучение инженеров': 'Интересует обучение инженеров. Кол-во человек: ... Темы: ...',
+          'Встреча с экспертом': 'Нужна встреча с экспертом. Тема: ... Удобное время: ...'
+        };
+        task.value = map[type] || '';
+      }
+    }
+
+    function submitRequest() {
+      const data = {
+        type: selectedType(),
+        name: document.getElementById('reqName').value.trim(),
+        company: document.getElementById('reqCompany').value.trim(),
+        contact: document.getElementById('reqContact').value.trim(),
+        time: document.getElementById('reqTime').value.trim(),
+        task: document.getElementById('reqTask').value.trim(),
+        ts: new Date().toISOString()
+      };
+      if (!data.contact || !data.task) {
+        alert('Укажите контакт и коротко опишите задачу.');
+        return;
+      }
+      const box = document.getElementById('reqSuccess');
+      box.style.display = 'block';
+      box.innerHTML = '✅ <b>Заявка сформирована.</b><br>Тип: ' + esc(data.type) + '<br>Контакт: ' + esc(data.contact) + '<br><br>В продакшн-версии эта заявка автоматически уходит в бот/CRM и менеджеру в Telegram. Сейчас вы можете отправить её в чат кнопкой ниже.';
+      // Telegram handoff (works when opened as Mini App)
+      const text = 'Заявка из Mini App\nТип: '+data.type+'\nИмя: '+(data.name||'-')+'\nКомпания: '+(data.company||'-')+'\nКонтакт: '+data.contact+'\nВремя: '+(data.time||'-')+'\nЗадача: '+data.task;
+      if (tg && tg.sendData) {
+        const btn = document.createElement('button');
+        btn.className = 'btn primary';
+        btn.style.marginTop = '12px';
+        btn.textContent = 'Отправить в бот';
+        btn.onclick = () => { try { tg.sendData(JSON.stringify({kind:'request', payload:data})); tg.close(); } catch(e) { fallbackCopy(text); } };
+        box.appendChild(btn);
+      } else {
+        const btn = document.createElement('button');
+        btn.className = 'btn ghost';
+        btn.style.marginTop = '12px';
+        btn.textContent = 'Скопировать текст заявки';
+        btn.onclick = () => fallbackCopy(text);
+        box.appendChild(btn);
+      }
+      addStatus('Заявка: ' + data.type, 'Передана из Mini App • ожидает обработки', 'wait');
+      if (tg && tg.HapticFeedback) try { tg.HapticFeedback.notificationOccurred('success'); } catch(e){}
+    }
+
+    function fallbackCopy(text) {
+      navigator.clipboard.writeText(text).then(()=>alert('Текст заявки скопирован. Отправьте его в бот/менеджеру.')).catch(()=>prompt('Скопируйте текст заявки:', text));
+    }
+    function esc(s){ return (s||'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    function addStatus(name, sub, kind) {
+      const list = document.getElementById('statusList');
+      const el = document.createElement('div');
+      el.className = 'status-item';
+      el.innerHTML = '<div><div class="name"></div><div class="sub"></div></div><div class="pill '+(kind||'wait')+'">'+(kind==='ok'?'Готово':'Ожидает')+'</div>';
+      el.querySelector('.name').textContent = name;
+      el.querySelector('.sub').textContent = sub;
+      list.prepend(el);
+    }
+
+    function updatePay() {
+      const sel = document.getElementById('payProduct');
+      const opt = sel.options[sel.selectedIndex];
+      const rub = opt.dataset.rub;
+      const usd = opt.dataset.usd;
+      const box = document.getElementById('paySummary');
+      if (rub === '0') {
+        box.innerHTML = 'По услуге <b>«Аудит БВР»</b> стоимость считается по объёму работ. Оставьте заявку — подготовим предложение и счёт/инвойс.';
+      } else {
+        box.innerHTML = 'Сумма: <b>' + Number(rub).toLocaleString('ru-RU') + ' ₽</b> (' + usd + ' $). Выберите удобный способ оплаты ниже. После оплаты отправьте чек в бот/менеджеру.';
+      }
+    }
+    function payAction(method) {
+      const sel = document.getElementById('payProduct');
+      const name = sel.options[sel.selectedIndex].text;
+      const box = document.getElementById('paySuccess');
+      box.style.display = 'block';
+      box.innerHTML = '💳 Выбран способ: <b>' + esc(method) + '</b><br>Продукт: ' + esc(name) + '<br><br>В продакшн-версии здесь откроется реальная платёжная ссылка/QR из бота (СБП/карта/ЮKassa/крипта), а заказ получит статус автоматически.';
+      addStatus('Оплата: ' + name, 'Способ: ' + method + ' • ожидание подтверждения', 'wait');
+      const payload = {kind:'payment_intent', method, product:name, ts:new Date().toISOString()};
+      if (tg && tg.sendData) {
+        const b = document.createElement('button');
+        b.className = 'btn primary'; b.style.marginTop='12px'; b.textContent='Передать в бот';
+        b.onclick = ()=>{ try { tg.sendData(JSON.stringify(payload)); tg.close(); } catch(e){} };
+        box.appendChild(b);
+      }
+      if (tg && tg.HapticFeedback) try { tg.HapticFeedback.impactOccurred('light'); } catch(e){}
+    }
+    // --- AI (demo mode with production hook) ---
+    const chat = document.getElementById('chat');
+    const aiInput = document.getElementById('aiInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const AI_ENDPOINT = ''; // PROD: set to your server endpoint, e.g. 'https://blast-wise.ru/api/ai'
+    let recognition=null, recognizing=false;
+    function setMicStatus(t){ const el=document.getElementById('micStatus'); if(el) el.textContent=t||''; }
+    function toggleMic(){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR){ setMicStatus('Голосовой ввод не поддерживается в этом браузере. Введите вопрос текстом.'); return; }
+      if(!recognition){
+        recognition = new SR(); recognition.lang='ru-RU'; recognition.interimResults=true; recognition.continuous=false;
+        recognition.onresult=(e)=>{ let final='', interim=''; for(let i=e.resultIndex;i<e.results.length;i++){ const tr=e.results[i][0].transcript; if(e.results[i].isFinal) final+=tr; else interim+=tr; } if(final){ aiInput.value=(aiInput.value?aiInput.value+' ':'')+final.trim(); setMicStatus('Распознано. Можно отправить или дописать.'); } else { setMicStatus('Слушаю: '+interim); } };
+        recognition.onerror=()=>{ recognizing=false; document.getElementById('micBtn').textContent='🎤'; setMicStatus('Не удалось распознать речь. Проверьте микрофон.'); };
+        recognition.onend=()=>{ recognizing=false; document.getElementById('micBtn').textContent='🎤'; };
+      }
+      if(recognizing){ recognition.stop(); recognizing=false; document.getElementById('micBtn').textContent='🎤'; setMicStatus(''); return; }
+      try{ recognition.start(); recognizing=true; document.getElementById('micBtn').textContent='⏹'; setMicStatus('Слушаю... задайте вопрос по БВР.'); }catch(e){ setMicStatus('Микрофон недоступен.'); }
+    }
+    function speakAi(text){ if(!('speechSynthesis' in window)) return; try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ru-RU'; window.speechSynthesis.speak(u);}catch(e){} }
+
+    function addMsg(role, text) {
+      const el = document.createElement('div');
+      el.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+      el.innerHTML = '<span class="label">' + (role === 'user' ? 'Вы' : 'Владислав • BlastWise') + '</span>' + esc(text);
+      chat.appendChild(el);
+      chat.scrollTop = chat.scrollHeight;
+      return el;
+    }
+    function askSuggest(btn) {
+      aiInput.value = btn.textContent.trim();
+      sendAi();
+    }
+
+    async function sendAi() {
+      const text = aiInput.value.trim();
+      if (!text) return;
+      aiInput.value = '';
+      addMsg('user', text);
+      sendBtn.disabled = true;
+      const thinking = addMsg('bot', 'Анализирую задачу…');
+
+      try {
+        let answer;
+        if (AI_ENDPOINT) {
+          const r = await fetch(AI_ENDPOINT, {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ message:text, app:'expert', initData: tg ? tg.initData : null })
+          });
+          const data = await r.json();
+          answer = data.answer || data.reply || 'Не удалось получить ответ.';
+        } else {
+          await new Promise(res => setTimeout(res, 700));
+          answer = demoAnswer(text);
+        }
+        thinking.innerHTML = '<span class="label">Владислав • BlastWise</span>' + esc(answer) + '<div style="margin-top:10px"><button class="btn ghost" style="padding:8px 10px;font-size:12px" onclick="speakAi(this.parentElement.parentElement.innerText.replace(\'Владислав • BlastWise\',\'\').trim())">🔊 Озвучить</button></div>';
+      } catch (e) {
+        thinking.innerHTML = '<span class="label">Владислав • BlastWise</span>' + esc('Не удалось связаться с ИИ-сервисом. Попробуйте ещё раз или оставьте заявку — эксперт ответит лично.');
+      } finally {
+        sendBtn.disabled = false;
+        chat.scrollTop = chat.scrollHeight;
+      }
+    }
+
+    aiInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAi(); }
+    });
+
+    function demoAnswer(q) {
+      const t = q.toLowerCase();
+      const base = '⚠️ Предварительная оценка (демо-режим ИИ). Для точного решения нужен проект БВР/паспорт и данные вашего объекта.';
+      if (t.includes('негабар') || t.includes('oversize') || t.includes('кусок')) {
+        return 'По негабариту проверьте в первую очередь:\n• Фактическую сетку бурения и перебур (сравнить с паспортом).\n• Удельный расход ВВ и энергию ВВ по породе/зоне.\n• Диаметр заряда и длину забойки (перезабойка даёт крупную «шапку»).\n• Интервалы замедления и схему коммутации (взаимное влияние зарядов).\n• Выход негабарита по фракциям и привязку к конкретным блокам.\n\nСледующий шаг: собрать паспорт скважин, фактическую сетку, фото/замеры негабарита — этого хватит для быстрого аудита.\n\n' + base;
+      }
+      if (t.includes('сейсм') || t.includes('вибр') || t.includes('колеб')) {
+        return 'По сейсмике ключевые проверки:\n• Масса ВВ на ступень замедления (а не общий заряд блока).\n• Расстояние до охраняемого объекта и расчёт по СП/нормативу площадки.\n• Фактические интервалы замедления и разброс СИ (особенно при неэлектрической СИ).\n• Схема инициирования (направление, короткое замедление).\n• Инструментальный замер скорости колебаний на контрольных точках.\n\nСледующий шаг: быстрый расчёт безопасной массы на ступень + подбор схемы замедления. Можно начать с аудита паспорта БВР.\n\n' + base;
+      }
+      if (t.includes('аудит') || t.includes('провер')) {
+        return 'Для аудита БВР обычно достаточно:\n1) Паспорт БВР/паспорт скважин (план, разрез, зарядка).\n2) Фактические параметры: диаметр, сетка, глубина, перебур, забойка, ВВ.\n3) Данные по породе/трещиноватости и цели (негабарит, сейсмика, себестоимость).\n4) Результат: фото/видео, выход негабарита, замеры сейсмики, расход ВВ.\n\nНа выходе: отчёт с замечаниями, рисками и приоритетами действий. Оставьте заявку — уточним объём и формат.\n\n' + base;
+      }
+      if (t.includes('обуч') || t.includes('курс') || t.includes('инженер')) {
+        return 'Обучение BlastWise (практические модули, онлайн):\n• Управление негабаритом\n• Сейсмика взрывных работ\n• Контурное взрывание\n• Электронные СИ и грансостав\n• Blast-to-Mine / экономика цепочки\n• Взрываемость пород, устойчивость борта/уступа\n\nФормат: 1 час, мини-группа, разбор реальных задач. Стоимость: 5 000 ₽ / 56 $ за тему (4-я тема бесплатно при покупке трёх). Могу помочь подобрать программу под вашу задачу.\n\n' + base;
+      }
+      if (t.includes('перерасход') || t.includes('себестоим') || t.includes('эконом') || t.includes('вв')) {
+        return 'Если есть перерасход ВВ/высокая себестоимость:\n• Сверить фактический удельный расход (кг/м³) с проектным и с крепостью породы.\n• Проверить перебур, перерасход на переизмельчение и потери ВВ.\n• Оценить влияние на дробление/экскавацию (Blast-to-Mine), а не только цену ВВ.\n• Проверить соответствие типа ВВ и диаметра условиям.\n\nСледующий шаг: расчёт параметров скважины + сравнение вариантов сетки/заряда по экономике цепочки.\n\n' + base;
+      }
+      if (t.includes('контур') || t.includes('борт') || t.includes('уступ') || t.includes('откос')) {
+        return 'По устойчивости бортов/контурному взрыванию:\n• Проверить контурные/предконтурные скважины, расстояния и заряды.\n• Оценить забойку и порядок инициирования у контура.\n• Контролировать перебур и фактическую геометрию.\n• Сопоставить ПДЗ с фактом (трещиноватость законтурного массива).\n\nРекомендация: аудит проекта контурного взрывания и фактических паспортов.\n\n' + base;
+      }
+      return 'Понял задачу: «' + q.slice(0,180) + '».\n\nЧтобы дать полезный технический ответ, уточните:\n• Объект (карьер/разрез/стройка) и порода\n• Диаметр скважины, высота уступа, сетка\n• Применяемое ВВ и схема инициирования\n• Главная проблема (негабарит, сейсмика, перебур, себестоимость, безопасность)\n\nМогу: быстро оценить параметры, подсказать риски или оформить заявку на аудит/встречу с экспертом.\n\n' + base;
+    }
+  </script>
+</body>
+</html>
