@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101a20;--card:#19272e;--text:#f1f5f6;--muted:#bdcbd0;--accent:#8de1e8;--gold:#ffcb45;--line:#40565e}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.top{border-bottom:1px solid var(--line);background:#101a20}
+.top .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:24px;color:var(--text);font-weight:750;letter-spacing:-.04em}
+.brand span{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--gold);color:#182128;border-radius:8px;font-size:16px;letter-spacing:0}
+.hero{padding:clamp(54px,9vw,120px) 0;background:linear-gradient(90deg,rgba(11,19,24,.96),rgba(11,19,24,.78) 55%,rgba(11,19,24,.45)),url('/assets/hero-blast-full-poster.jpg') center 46%/cover}
+.eyebrow{font-size:.77rem;letter-spacing:.13em;color:var(--accent);font-weight:700;margin:0 0 12px}
+h1,h2,h3{line-height:1.13;letter-spacing:-.035em;margin:0}
+h1{max-width:820px;font-size:clamp(36px,6.6vw,78px)}
+h2{font-size:clamp(26px,4vw,46px);margin-bottom:20px}
+h3{font-size:clamp(20px,2.2vw,27px);margin-bottom:9px}
+.intro{color:var(--muted);max-width:680px;font-size:clamp(17px,2.1vw,22px);margin:18px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 19px;border-radius:9px;font-weight:700}
+.primary{background:var(--gold);color:#152027}.secondary{border:1px solid var(--accent)}
+.features,.related{padding-top:clamp(30px,5vw,68px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.feature p{color:var(--muted);margin:0}
+.related a{font-size:clamp(20px,3vw,30px);font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:48px!important;padding:20px 0 32px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}.hero{background-position:60% center}}

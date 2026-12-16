@@ -199,4 +199,40 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/terms.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/terms.html"/>
 </url>
+<url>
+  <loc>https://blast-wise.ru/telegram/expertise/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/telegram/expertise/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/telegram/expertise/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/telegram/expertise/"/>
+</url>
+<url>
+  <loc>https://blast-wise.ru/en/telegram/expertise/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/telegram/expertise/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/telegram/expertise/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/telegram/expertise/"/>
+</url>
+<url>
+  <loc>https://blast-wise.ru/telegram/calculator/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/telegram/calculator/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/telegram/calculator/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/telegram/calculator/"/>
+</url>
+<url>
+  <loc>https://blast-wise.ru/en/telegram/calculator/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/telegram/calculator/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/telegram/calculator/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/telegram/calculator/"/>
+</url>
 </urlset>
