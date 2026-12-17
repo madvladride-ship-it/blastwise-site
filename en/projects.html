@@ -33,7 +33,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v54">
+  <link rel="stylesheet" href="../css/style.css?v60">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":["БластВайс","BlastWise"],"url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","description":"BlastWise provides independent drilling and blasting expertise, open-pit audits, mine planning and modelling.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting","https://youtube.com/@v_vladislav_vs","https://www.linkedin.com/in/vladislav-ivanov-015a39b1/"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"},"alternateName":["БластВайс","BlastWise"]}]}</script>
 </head>
@@ -339,40 +339,21 @@
 <section class="section section--paper">
   <div class="container">
     <div class="section-head">
-      <div data-i18n="video2_eyebrow" class="eyebrow" >VIDEO · RU / EN</div>
-      <h2 data-i18n="video2_title" >BlastWise solutions for mining companies</h2>
-      <p data-i18n="video2_lead" class="lead" >A consistent BVR approach for Russian and international teams: engineering decisions supported by on-site measurements.</p>
+      <div class="eyebrow" data-i18n="planning_feature_tag">VIDEO OVERVIEW · MINE PLANNING</div>
+      <h2 data-i18n="planning_feature_title">BlastWise mine planning and modelling</h2>
+      <p class="lead" data-i18n="planning_feature_lead">From block models to practical mine development schedules. Explore the service and its packages.</p>
     </div>
-    <div class="video-audience">
-      <div data-i18n="video_aud_tag" class="eyebrow" >TWO AUDIENCES · ONE METHOD</div>
-      <div class="video-aud-grid">
-        <div class="video-aud reveal">
-          <b data-i18n="video_aud_ru">For Russian-speaking teams</b>
-          <p data-i18n="video_aud_ru_text">BVR audit and measurements in Russian: pattern, charge, timing, fragmentation, crusher.</p>
-          <button class="btn btn-outline-dark" type="button" data-video-play="bvr-common-video" data-i18n="video_aud_watch">Watch the video</button>
-        </div>
-        <div class="video-aud video-aud--en reveal">
-          <b data-i18n="video_aud_en">For international clients</b>
-          <p data-i18n="video_aud_en_text">The same method in English: remote audit, pilot and measurement-backed reporting.</p>
-        </div>
+    <div class="showcase-grid showcase-grid--single"><article class="showcase-card showcase-card--wide reveal">
+      <div class="showcase-video showcase-video--contain">
+        <video id="planning-feature-video" controls playsinline preload="none" poster="/assets/planning/mine-planning-en.jpg" aria-label="Mine planning overview">
+          <source src="/assets/planning/mine-planning-en.mp4" type="video/mp4">
+        </video>
       </div>
-      <p class="form-note" data-i18n="video_aud_note">The video track follows the language switch in the site header.</p>
-    </div>
-    <div class="showcase-grid showcase-grid--single">
-      <article class="showcase-card showcase-card--wide reveal">
-        <div class="showcase-video showcase-video--contain">
-          <video id="bvr-common-video" data-lang-src="en" controls muted playsinline preload="none" poster="../assets/reel-poster.jpg">
-            <source src="../assets/bvr-en.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="showcase-copy">
-          <h3 data-i18n="video_common_title">A blast that is calculated</h3>
-          <p data-i18n="video_common_text">One film on how we measure the blast, explain its result and follow the chain from drilling to the plant.</p>
-          <button class="btn btn-outline-dark" type="button" data-video-play="bvr-common-video" data-i18n="video_btn">Watch the video</button>
-        </div>
-      </article>
-    </div>
-    <p class="form-note" style="margin-top:22px" data-i18n="video_common_note">The audio track switches with the site language: RU for Russian, EN for English.</p>
+      <div class="showcase-copy"><h3 data-i18n="planning_feature_card">Mine planning overview</h3>
+        <p data-i18n="planning_feature_desc">Reserve models, pit optimization, design and fleet planning. Video without audio.</p>
+        <a class="btn btn-outline-dark" href="/en/mine-planning.html" data-i18n="planning_feature_link">Explore mine planning</a>
+      </div>
+    </article></div>
   </div>
 </section>
 
@@ -419,19 +400,19 @@
           <div><span data-i18n="phone_label">Phone</span><a href="tel:+79140096614">+7 (914) 009-66-14</a></div>
           <div><span data-i18n="email_label">Email</span><a href="mailto:info@blastwise.ru">info@blastwise.ru</a></div>
           <div><span data-i18n="telegram_label">Telegram</span><a href="https://t.me/VladislavVVS" rel="noopener">@VladislavVVS</a></div>
-          <div><span data-i18n="bot_label">Bot</span><a href="https://t.me/miningBooksBbot" rel="noopener">@miningBooksBbot</a></div>
+          <div><span data-i18n="bot_label">Bot</span><a href="https://t.me/miningBooksBbot" rel="noopener">Telegram Bot · Drilling and Blasting</a></div><div><span>Telegram</span><a href="https://t.me/BlastWise_Workspace_bot?startapp=assistant" rel="noopener">Telegram Mini App</a></div>
         </div>
         <p class="biz-geo" data-i18n="work_geo">Working across Russia and abroad.</p>
-        <a class="btn btn-accent" href="../assets/blastwise-contact.vcf" download data-i18n="card_save">Save contact</a>
+        <a class="btn btn-accent" href="../assets/blastwise-contact.vcf" type="text/vcard" data-i18n="card_save">Save contact</a>
       </div>
       <div class="biz-qr">
         <div class="biz-qr-frame">
-          <span class="qr-with-photo">
+          <a class="contact-qr-link" href="../assets/blastwise-contact.vcf" type="text/vcard" aria-label="Открыть контакт"><span class="qr-with-photo">
   <img width="1200" height="1200" class="qr-code" src="../assets/contact-qr-compact.png" alt="QR — BlastWise contact" loading="lazy">
-</span>
+</span></a>
 
         </div>
-        <span data-i18n="card_qr_hint">Scan with your camera to add the contact</span>
+        <span data-i18n="card_qr_hint">Scan the QR code with your camera, then add the contact</span>
         <div class="qr-socials">
   <a href="https://t.me/DrillingandBlasting" target="_blank" rel="noopener">
     <b>Telegram</b><span>@DrillingandBlasting</span>
@@ -510,13 +491,13 @@
         </ul>
       </div>
       <div class="footer-qr">
-        <a href="../assets/blastwise-contact.vcf" download>
+        <a href="../assets/blastwise-contact.vcf" type="text/vcard">
           <span class="qr-with-photo">
   <img width="1200" height="1200" class="qr-code" src="../assets/contact-qr-compact.png" alt="QR — BlastWise contact" loading="lazy">
 </span>
 
           <b data-i18n="footer_qr_title">BlastWise contact card</b>
-          <span data-i18n="footer_qr_hint">Scan with your camera to add the contact</span>
+          <span data-i18n="footer_qr_hint">Scan the QR code with your camera, then add the contact</span>
         </a>
         <div class="qr-socials">
   <a href="https://t.me/DrillingandBlasting" target="_blank" rel="noopener">
@@ -543,10 +524,10 @@
   <button type="button" data-i18n="cookie_btn">Accept</button>
 </div>
 
-  <script src="../js/i18n.js?v57"></script>
+  <script src="../js/i18n.js?v60"></script>
   
   <script src="../js/analytics.js?v53"></script>
-  <script src="../js/main.js?v58"></script>
+  <script src="../js/main.js?v60"></script>
   <script src="../js/cloud.js?v53"></script>
 </body>
 </html>

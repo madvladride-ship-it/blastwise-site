@@ -2749,3 +2749,32 @@ button { font: inherit; }
 }
 .brand-identity img { display: block; width: 100%; height: auto; border-radius: 12px; }
 @media (max-width: 480px) { .brand-identity { grid-template-columns: 90px minmax(0, 1fr); gap: 12px; } }
+
+/* Mine planning media */
+.planning-media { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:24px; align-items:start; margin-top:24px; }
+.planning-media video { display:block; width:100%; aspect-ratio:16/9; border-radius:14px; background:#0d161d; }
+.planning-media-copy { padding:24px; }
+.planning-media-copy p { margin:12px 0 20px; }
+.planning-media .form-note { margin-top:10px; }
+@media (max-width:760px) { .planning-media { grid-template-columns:1fr; gap:14px; } .planning-media-copy { padding:18px; } }
+
+/* Contact card and publication links */
+.contact-qr-link { display: block; width: fit-content; margin-inline: auto; }
+.biz-qr > [data-i18n="card_qr_hint"] { margin: 8px auto 0; text-align: center; }
+.footer-qr a, .meeting-qr, .biz-qr { text-align: center; }
+.press-card h2 a { color: inherit; text-decoration: none; }
+.press-card h2 a:hover, .press-card h2 a:focus-visible { text-decoration: underline; }
+.press-card .press-link { display: inline-block; margin-top: 12px; color: var(--cyan-light); }
+.biz-qr .qr-with-photo .qr-code { width: clamp(210px, 22vw, 260px); height: auto; padding: 0; }
+.contact-qr-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(390px, 92vw);
+  max-height: 92vh; overflow: auto; padding: 24px; border: 1px solid var(--line-dark);
+  border-radius: 18px; background: #10232e; color: #fff; text-align: center;
+}
+.contact-qr-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.contact-qr-dialog img { display: block; width: min(310px, 100%); height: auto; margin: 14px auto; background: #fff; }
+.contact-qr-dialog p { margin: 12px 0 18px; }
+.contact-qr-close {
+  position: absolute; top: 8px; right: 12px; border: 0; background: transparent;
+  color: #fff; font-size: 1.8rem; cursor: pointer;
+}

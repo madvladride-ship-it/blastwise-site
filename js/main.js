@@ -3,8 +3,7 @@
   "use strict";
 
   var CONFIG = {
-    endpoint: "https://api.formtomail.ru/send",
-    apiKey: "F4rnYBrBwK4VsYwR",
+    endpoint: "https://194-87-222-148.sslip.io/site-events",
     email: "info@blastwise.ru", // fallback for the mailto flow
     phoneHref: "tel:+79140096614",
     metrikaId: "115007829"
@@ -32,31 +31,27 @@
     return body;
   }
 
-  function sendToEmail(payload) {
+  function sendSiteEvent(event) {
     return fetch(CONFIG.endpoint, {
       method: "POST",
-      headers: {
-        "Authorization": "Bearer " + CONFIG.apiKey,
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        title: payload._subject || t("formSubject"),
-        body: localizedEmailBody(payload),
-        honeypot: String(payload._gotcha || "")
-      })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(event),
+      keepalive: true
     }).then(function (response) {
-      return response.json().catch(function () {
-        throw new Error("Invalid email service response");
-      }).then(function (result) {
-        if (!response.ok) {
-          var error = new Error(result && result.message ? result.message : String(response.status));
-          error.status = response.status;
-          throw error;
-        }
-        return result;
-      });
+      if (!response.ok) throw new Error("Notification service unavailable");
+      return response.json();
     });
+  }
+
+  function sendToEmail(payload) {
+    return sendSiteEvent({ kind: "form", page: location.pathname, fields: payload });
+  }
+
+  function notifyAction(action) {
+    var event = { kind: "click", page: location.pathname, action: action.slice(0, 100) };
+    var data = new Blob([JSON.stringify(event)], { type: "text/plain;charset=UTF-8" });
+    if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.endpoint, data)) return;
+    sendSiteEvent(event).catch(function () {});
   }
 
   function formErrorMessage(error) {
@@ -199,9 +194,6 @@
 
   /* Video tracks follow the site language: one BVR film and the topic library. */
   function videoSrcFor(el, lang) {
-    if (el.id === "bvr-common-video") {
-      return assetPath(lang === "en" ? "assets/bvr-en.mp4" : "assets/bvr-ru.mp4");
-    }
     if (el.id === "layer-video") {
       return assetPath("assets/reel-layers-" + lang + ".mp4");
     }
@@ -821,6 +813,44 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     buildSharedUi();
+    /* Enlarge contact QR codes for scanning on another phone. */
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("a[href*='blastwise-contact.vcf']");
+      if (!link || !link.querySelector("img.qr-code") || !window.HTMLDialogElement) return;
+      event.preventDefault();
+      var dialog = document.getElementById("contact-qr-dialog");
+      if (!dialog) {
+        dialog = document.createElement("dialog");
+        dialog.id = "contact-qr-dialog";
+        dialog.className = "contact-qr-dialog";
+        var en = window.BW_LANG === "en";
+        dialog.innerHTML = '<button type="button" class="contact-qr-close" aria-label="Close">×</button>' +
+          '<h2>' + (en ? "Contact QR code" : "QR-код контакта") + '</h2>' +
+          '<img alt="QR" src="' + assetPath("assets/contact-qr-compact.png") + '">' +
+          '<p>' + (en ? "Scan with your camera, then add the contact." : "Наведите камеру на QR-код и добавьте контакт в телефон.") + '</p>' +
+          '<a class="btn btn-accent" type="text/vcard" href="' + assetPath("assets/blastwise-contact.vcf") + '">' +
+          (en ? "Save contact on this device" : "Сохранить контакт на этом устройстве") + '</a>';
+        document.body.appendChild(dialog);
+        dialog.querySelector("button").addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+      }
+      if (!dialog.open) dialog.showModal();
+    });
+    /* Report deliberate contact and request actions without collecting form fields on clicks. */
+    document.addEventListener("click", function (event) {
+      var target = event.target.closest("button, a[href]");
+      if (!target || target.disabled || target.closest(".cookie, .burger, .modal-close")) return;
+      var href = target.getAttribute("href") || "";
+      var isAction = target.matches(".btn, .btn-link, .header-cta, [data-quick-order], [data-lead-order], [data-book-ics], [data-book-mail]") ||
+        /^(tel:|mailto:|https:\/\/t\.me\/)/i.test(href) || /blastwise-contact\.vcf/i.test(href);
+      if (!isAction) return;
+      if (target.closest("form") && target.type === "submit") return;
+      var label = (target.innerText || target.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+      var service = target.getAttribute("data-service");
+      if (!label) label = /\.vcf/i.test(href) ? "Сохранить контакт" : "Контакт";
+      notifyAction(label + (service ? " · " + service : ""));
+    }, true);
+
     /* Static pages carry their own language (/ for RU, /en/ for EN). */
     var forcedLang = document.documentElement.getAttribute("data-static-lang");
     var saved = forcedLang || "ru";
@@ -913,6 +943,26 @@
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && nav.classList.contains("open")) setMenu(false, true);
       });
+      var swipeStart = null;
+      var header = burger.closest(".site-header");
+      if (header) {
+        header.addEventListener("touchstart", function (event) {
+          if (event.touches.length !== 1) return;
+          var touch = event.touches[0];
+          swipeStart = { x: touch.clientX, y: touch.clientY };
+        }, { passive: true });
+        header.addEventListener("touchend", function (event) {
+          if (!swipeStart || !event.changedTouches.length) return;
+          var touch = event.changedTouches[0], dx = touch.clientX - swipeStart.x, dy = touch.clientY - swipeStart.y;
+          if (window.matchMedia("(max-width: 900px)").matches && swipeStart.x > 25 &&
+              swipeStart.x < window.innerWidth - 25 && Math.abs(dx) > 65 && Math.abs(dy) < 40) {
+            setMenu(dx > 0, false);
+          }
+          swipeStart = null;
+        }, { passive: true });
+        header.addEventListener("touchcancel", function () { swipeStart = null; }, { passive: true });
+      }
+
       document.addEventListener("click", function (event) {
         if (nav.classList.contains("open") && !nav.contains(event.target) && !burger.contains(event.target)) {
           setMenu(false, false);

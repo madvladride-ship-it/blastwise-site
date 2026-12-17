@@ -34,7 +34,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v58">
+  <link rel="stylesheet" href="css/style.css?v60">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":["БластВайс","BlastWise"],"url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","description":"BlastWise (БластВайс) — независимая экспертиза буровзрывных работ, аудит и консалтинг для карьеров, горное планирование и моделирование.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting","https://youtube.com/@v_vladislav_vs","https://www.linkedin.com/in/vladislav-ivanov-015a39b1/"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"},"alternateName":["БластВайс","BlastWise"]}]}</script>
 </head>
@@ -542,40 +542,21 @@
 <section class="section section--paper">
   <div class="container">
     <div class="section-head">
-      <div data-i18n="video2_eyebrow" class="eyebrow" >ВИДЕО · RU / EN</div>
-      <h2 data-i18n="video2_title" >Решения BlastWise для горнодобывающих предприятий</h2>
-      <p data-i18n="video2_lead" class="lead" >Единый подход к БВР для российских и международных команд: инженерные решения, подтверждённые замерами на объекте.</p>
+      <div class="eyebrow" data-i18n="planning_feature_tag">ВИДЕООБЗОР · ГОРНОЕ ПЛАНИРОВАНИЕ</div>
+      <h2 data-i18n="planning_feature_title">Горное планирование и моделирование BlastWise</h2>
+      <p class="lead" data-i18n="planning_feature_lead">От блочной модели до календарного плана развития карьера. Посмотрите обзор направления и пакетов работ.</p>
     </div>
-    <div class="video-audience">
-      <div data-i18n="video_aud_tag" class="eyebrow" >ДВЕ АУДИТОРИИ · ОДИН ПОДХОД</div>
-      <div class="video-aud-grid">
-        <div class="video-aud reveal">
-          <b data-i18n="video_aud_ru">Для российских команд</b>
-          <p data-i18n="video_aud_ru_text">Аудит и замеры БВР по-русски: сетка, ВВ, замедления, крупность, дробилка.</p>
-          <button class="btn btn-outline-dark" type="button" data-video-play="bvr-common-video" data-i18n="video_aud_watch">Смотреть ролик</button>
-        </div>
-        <div class="video-aud video-aud--en reveal">
-          <b data-i18n="video_aud_en">Для зарубежных заказчиков</b>
-          <p data-i18n="video_aud_en_text">Тот же метод по-английски: удалённый аудит, пилот и отчёт, подтверждённый замерами.</p>
-        </div>
+    <div class="showcase-grid showcase-grid--single"><article class="showcase-card showcase-card--wide reveal">
+      <div class="showcase-video showcase-video--contain">
+        <video id="planning-feature-video" controls playsinline preload="none" poster="/assets/planning/mine-planning-ru.jpg" aria-label="Обзор горного планирования">
+          <source src="https://194-87-222-148.sslip.io/site-media/mine-planning-ru.mp4" type="video/mp4">
+        </video>
       </div>
-      <p class="form-note" data-i18n="video_aud_note">Дорожка ролика меняется переключателем языка в шапке сайта.</p>
-    </div>
-    <div class="showcase-grid showcase-grid--single">
-      <article class="showcase-card showcase-card--wide reveal">
-        <div class="showcase-video showcase-video--contain">
-          <video id="bvr-common-video" data-lang-src="ru" controls muted playsinline preload="none" poster="assets/reel-poster.jpg">
-            <source src="assets/bvr-ru.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="showcase-copy">
-          <h3 data-i18n="video_common_title">Взрыв, который считают</h3>
-          <p data-i18n="video_common_text">Один ролик о том, как мы измеряем взрыв, объясняем его результат и показываем цепочку «бурение → взрыв → фабрика».</p>
-          <button class="btn btn-outline-dark" type="button" data-video-play="bvr-common-video" data-i18n="video_btn">Смотреть ролик</button>
-        </div>
-      </article>
-    </div>
-    <p class="form-note" style="margin-top:22px" data-i18n="video_common_note">Дорожка меняется вместе с языком сайта: RU — русская, EN — английская.</p>
+      <div class="showcase-copy"><h3 data-i18n="planning_feature_card">Обзор горного планирования</h3>
+        <p data-i18n="planning_feature_desc">Модели запасов, оптимизация границ, проектирование и планирование парка техники. Видео без звука.</p>
+        <a class="btn btn-outline-dark" href="/mine-planning.html" data-i18n="planning_feature_link">Открыть направление</a>
+      </div>
+    </article></div>
   </div>
 </section>
 
@@ -1255,19 +1236,19 @@
           <div><span data-i18n="phone_label">Телефон</span><a href="tel:+79140096614">+7 (914) 009-66-14</a></div>
           <div><span data-i18n="email_label">Email</span><a href="mailto:info@blastwise.ru">info@blastwise.ru</a></div>
           <div><span data-i18n="telegram_label">Telegram</span><a href="https://t.me/VladislavVVS" rel="noopener">@VladislavVVS</a></div>
-          <div><span data-i18n="bot_label">Бот</span><a href="https://t.me/miningBooksBbot" rel="noopener">@miningBooksBbot</a></div>
+          <div><span data-i18n="bot_label">Бот</span><a href="https://t.me/miningBooksBbot" rel="noopener">Telegram Bot · Drilling and Blasting</a></div><div><span>Telegram</span><a href="https://t.me/BlastWise_Workspace_bot?startapp=assistant" rel="noopener">Telegram Mini App</a></div>
         </div>
         <p class="biz-geo" data-i18n="work_geo">Формат работы: по всей России и за рубежом.</p>
-        <a class="btn btn-accent" href="assets/blastwise-contact.vcf" download data-i18n="card_save">Сохранить контакт</a>
+        <a class="btn btn-accent" href="assets/blastwise-contact.vcf" type="text/vcard" data-i18n="card_save">Сохранить контакт</a>
       </div>
       <div class="biz-qr">
         <div class="biz-qr-frame">
-          <span class="qr-with-photo">
+          <a class="contact-qr-link" href="assets/blastwise-contact.vcf" type="text/vcard" aria-label="Открыть контакт"><span class="qr-with-photo">
   <img width="1200" height="1200" class="qr-code" src="assets/contact-qr-compact.png" alt="QR — BlastWise contact" loading="lazy">
-</span>
+</span></a>
 
         </div>
-        <span data-i18n="card_qr_hint">Наведите камеру — контакт добавится в телефон</span>
+        <span data-i18n="card_qr_hint">Наведите камеру на QR-код и добавьте контакт в телефон</span>
         <div class="qr-socials">
   <a href="https://t.me/DrillingandBlasting" target="_blank" rel="noopener">
     <b>Telegram</b><span>@DrillingandBlasting</span>
@@ -1347,13 +1328,13 @@
         </ul>
       </div>
       <div class="footer-qr">
-        <a href="assets/blastwise-contact.vcf" download>
+        <a href="assets/blastwise-contact.vcf" type="text/vcard">
           <span class="qr-with-photo">
   <img width="1200" height="1200" class="qr-code" src="assets/contact-qr-compact.png" alt="QR — BlastWise contact" loading="lazy">
 </span>
 
           <b data-i18n="footer_qr_title">Визитка BlastWise</b>
-          <span data-i18n="footer_qr_hint">Наведите камеру — контакт добавится в телефон</span>
+          <span data-i18n="footer_qr_hint">Наведите камеру на QR-код и добавьте контакт в телефон</span>
         </a>
         <div class="qr-socials">
   <a href="https://t.me/DrillingandBlasting" target="_blank" rel="noopener">
@@ -1380,10 +1361,10 @@
   <button type="button" data-i18n="cookie_btn">Принять</button>
 </div>
 
-  <script src="js/i18n.js?v57"></script>
+  <script src="js/i18n.js?v60"></script>
   
   <script src="js/analytics.js?v53"></script>
-  <script src="js/main.js?v58"></script>
+  <script src="js/main.js?v60"></script>
   <script src="js/cloud.js?v53"></script>
 </body>
 </html>
