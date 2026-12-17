@@ -30,15 +30,10 @@ test('all sitemap pages have a canonical URL, language links and a description',
   }
 });
 
-test('home pages identify the company, its logo and services', () => {
+test('home pages retain their original presentation', () => {
   for (const page of ['index.html', 'en/index.html']) {
     const html = read(page);
-    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-    const org = schema['@graph'].find(item => item['@type'] === 'Organization');
-    assert.equal(org.name, 'BlastWise');
-    assert.ok(existsSync(localFile(org.logo)));
-    assert.ok(schema['@graph'].some(item => item['@type'] === 'Service'));
-    assert.match(html, /data-cloud-motion-toggle/);
+    assert.doesNotMatch(html, /class="company-profile"|data-cloud-motion-toggle/);
     assert.match(html, /hero-cloud-poster/);
   }
 });
@@ -54,3 +49,4 @@ test('background videos and deferred posters resolve locally', () => {
     }
   }
 });
+

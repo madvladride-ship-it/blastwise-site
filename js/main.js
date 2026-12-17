@@ -124,7 +124,7 @@
         var mark = document.createElement("span");
         mark.className = "brand-mark brand-mark--inline";
         mark.setAttribute("aria-hidden", "true");
-        mark.textContent = "БВ";
+        mark.textContent = match[0] === "БластВайс" ? "БВ" : "BW";
         var label = document.createElement("span");
         label.className = "brand-mention-name";
         label.textContent = match[0];
@@ -789,12 +789,9 @@
     var background = document.getElementById("blast-video-bg");
     var targets = [hero, background].filter(Boolean);
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var choice = null;
     var heroInView = !!hero;
-    var toggle = document.querySelector("[data-cloud-motion-toggle]");
-    try { choice = localStorage.getItem("bw-cloud-motion"); } catch (e) {}
 
-    function enabled() { return choice === "on" || (choice !== "off" && !motion.matches); }
+    function enabled() { return !motion.matches; }
     function stop(video) {
       if (!video) return;
       video.pause();
@@ -822,7 +819,6 @@
     function resume() { targets.forEach(play); }
     function update() {
       document.documentElement.dataset.cloudMotion = enabled() ? "on" : "off";
-      if (toggle) toggle.setAttribute("aria-pressed", String(enabled()));
       document.dispatchEvent(new CustomEvent("bw:cloudmotionchange"));
       resume();
     }
@@ -842,11 +838,6 @@
       }, { threshold: 0 });
       observer.observe(hero.closest(".hero--cover") || hero);
     }
-    if (toggle) toggle.addEventListener("click", function () {
-      choice = enabled() ? "off" : "on";
-      try { localStorage.setItem("bw-cloud-motion", choice); } catch (e) {}
-      update();
-    });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) targets.forEach(stop);
       else resume();
