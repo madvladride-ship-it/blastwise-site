@@ -6,6 +6,11 @@ on:
     - cron: "0 6 * * 1"
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: Check without sending to Telegram
+        required: false
+        default: false
+        type: boolean
       report_type:
         description: Report type
         required: true
