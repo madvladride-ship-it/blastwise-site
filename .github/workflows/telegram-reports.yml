@@ -26,6 +26,9 @@ jobs:
       YANDEX_METRIKA_OAUTH_TOKEN: ${{ secrets.YANDEX_METRIKA_OAUTH_TOKEN }}
       YANDEX_METRIKA_COUNTER_ID: ${{ vars.YANDEX_METRIKA_COUNTER_ID }}
       YANDEX_METRIKA_GOAL_ID: ${{ vars.YANDEX_METRIKA_GOAL_ID }}
+      GOOGLE_SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_SEARCH_CONSOLE_PROPERTY: ${{ vars.GOOGLE_SEARCH_CONSOLE_PROPERTY }}
+      YANDEX_WEBMASTER_OAUTH_TOKEN: ${{ secrets.YANDEX_WEBMASTER_OAUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,4 +41,11 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: echo "REPORT_TYPE=${{ inputs.report_type }}" >> "$GITHUB_ENV"
       - name: Build and send report
-        run: node tools/telegram_report.mjs "--type=$REPORT_TYPE"
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node tools/telegram_report.mjs "--type=$REPORT_TYPE" --check
+          else
+            node tools/telegram_report.mjs "--type=$REPORT_TYPE"
+          fi
