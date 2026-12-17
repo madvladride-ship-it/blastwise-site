@@ -1,101 +1,47 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>BlastWise Mini Apps — Preview</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0A1118;--card:#15222E;--line:#2B4152;--cyan:#A9FFFF;--yellow:#FFC72C;--text:#EEF4F7;--muted:#A9B8C2;}
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-    .blast-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,18,25,.72),rgba(10,18,25,.22) 38%,rgba(10,18,25,.78)),url('assets/blast-cloud-presentation.jpg') center 48%/cover no-repeat;opacity:.30;filter:saturate(.72) brightness(.74) contrast(1.06);animation:blastDrift 18s ease-in-out infinite alternate;transform:scale(1.04)}
-    .blast-bg:before,.blast-bg:after{content:'';position:absolute;inset:-8%;pointer-events:none}
-    .blast-bg:before{background:radial-gradient(700px 360px at 70% 45%, rgba(255,196,120,.18), transparent 62%),radial-gradient(420px 260px at 30% 60%, rgba(169,255,255,.10), transparent 62%);mix-blend-mode:screen;animation:blastPulse 7.5s ease-in-out infinite alternate}
-    .blast-bg:after{background:radial-gradient(520px 260px at 55% 52%, rgba(255,120,60,.10), transparent 68%),radial-gradient(900px 420px at 50% 55%, rgba(255,255,255,.05), transparent 70%);mix-blend-mode:screen;animation:blastPulse2 9s ease-in-out infinite alternate-reverse;opacity:.8}
-    @keyframes blastDrift{0%{transform:scale(1.04) translate3d(-2%,1.5%,0)}50%{transform:scale(1.08) translate3d(1%,-1%,0)}100%{transform:scale(1.12) translate3d(2.5%,-1.5%,0)}}
-    @keyframes blastPulse{0%{transform:translate3d(-4%,2%,0) scale(.96);opacity:.25}100%{transform:translate3d(4%,-2%,0) scale(1.08);opacity:.75}}
-    @keyframes blastPulse2{0%{transform:translate3d(3%,-1%,0) scale(1);opacity:.2}100%{transform:translate3d(-3%,2%,0) scale(1.06);opacity:.6}}
-    .wrap{max-width:1100px;margin:0 auto;padding:40px 24px 64px;position:relative;z-index:2}
-    .brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-    .logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#173040,#0d1821);border:1px solid #2d4658;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-    .logo svg{width:34px;height:34px}
-    .wordmark{font-size:28px;font-weight:800;letter-spacing:.2px}.wordmark span{color:var(--yellow)}
-    .eyebrow{color:var(--cyan);font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin:18px 0 10px}
-    h1{font-size:44px;line-height:1.08;margin:0 0 14px;max-width:860px}
-    .lead{color:var(--muted);font-size:18px;line-height:1.7;max-width:820px;margin:0 0 30px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0)),var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.28)}
-    .card:before{content:"";position:absolute;inset:-1px;background:radial-gradient(500px 180px at 20% 0%,rgba(169,255,255,.12),transparent);pointer-events:none}
-    .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(169,255,255,.08);border:1px solid rgba(169,255,255,.25);color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-    .tag.y{background:rgba(255,199,44,.08);border-color:rgba(255,199,44,.28);color:var(--yellow)}
-    h2{font-size:30px;margin:16px 0 10px} p{color:var(--muted);line-height:1.75;margin:0 0 16px}
-    ul{margin:0 0 22px 18px;color:#d7e5ee;line-height:1.8;padding:0}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:.2s transform,.2s box-shadow}
-    .btn:hover{transform:translateY(-2px)}
-    .btn.primary{background:var(--yellow);color:#11181d;box-shadow:0 10px 30px rgba(255,199,44,.22)}
-    .btn.ghost{border:1px solid #3a5568;color:var(--text);background:rgba(255,255,255,.02)}
-    .note{margin-top:28px;padding:18px 20px;border-radius:18px;border:1px solid #2f4556;background:#101a22;color:#c8d7e1;line-height:1.75}
-    .note b{color:var(--text)} .pill{color:var(--cyan);font-weight:700}
-    .footer{margin-top:34px;color:#8ea2af;font-size:14px}
-    @media (max-width:860px){.grid{grid-template-columns:1fr} h1{font-size:34px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101923"><title>BlastWise Mini App</title>
+<link rel="icon" href="/favicon-48.png"><link rel="stylesheet" href="/tma/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<script src="/tma/api-base.js"></script><script defer src="/tma/report.js"></script><script defer src="/tma/app.js"></script>
 </head>
 <body>
-  <div class="blast-bg" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <img src="assets/blastwise_hex_mark.png" alt="BlastWise BV" style="width:44px;height:44px;object-fit:contain;display:block"/>
-      </div>
-      <div class="wordmark">Бласт<span>Вайс</span></div>
-    </div>
-    <div class="eyebrow">Telegram Mini Apps • ИИ внутри • BlastWise</div>
-    <h1>Два профессиональных мини-приложения для экосистемы БластВайс</h1>
-    <p class="lead">Готовый визуальный прототип (рабочий фронтенд) двух Telegram Mini Apps: <b>БВР-экспертиза / обучение</b> и <b>инженерный калькулятор БВР</b>. Бренд-стиль BlastWise, мобильный UX, ИИ-ассистент внутри, платежные сценарии сохранены и усилены.</p>
-
-    <div class="grid">
-      <section class="card">
-        <div class="tag">Mini App №1 • БВР-экспертиза</div>
-        <h2>BlastWise Expert</h2>
-        <p>Клиентский кабинет для лидов и клиентов: аудит БВР, обучение, книги, консультации, заявка и оплата — в одном современном интерфейсе.</p>
-        <ul>
-          <li>ИИ-консультант по БВР (подбор решения, первичный разбор задачи)</li>
-          <li>Заявка на аудит/встречу/обучение в 1–2 экрана</li>
-          <li>Каталог услуг, книг и программ обучения</li>
-          <li>Оплата: СБП, карта РФ, зарубежная карта, крипта, чек</li>
-          <li>Статусы заявок и быстрый контакт с экспертом</li>
-        </ul>
-        <div class="actions">
-          <a class="btn primary" href="./expert/index.html">Открыть демо</a>
-          <a class="btn ghost" href="./expert/index.html#ai">ИИ-ассистент</a>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="tag y">Mini App №2 • Калькулятор</div>
-        <h2>BlastWise Calc</h2>
-        <p>Инженерный калькулятор БВР в формате мини-приложения: быстрые расчёты, понятные карточки результатов и ИИ-пояснения по цифрам.</p>
-        <ul>
-          <li>Расчёты: заряд/забойка, удельный расход, сейсмика, параметры скважины</li>
-          <li>ИИ объясняет результат и подсказывает следующий шаг</li>
-          <li>История расчётов и лимит бесплатных расчётов</li>
-          <li>Подписка/оплата: СБП, карта, зарубежная оплата</li>
-          <li>Готово к подключению к существующему боту-калькулятору</li>
-        </ul>
-        <div class="actions">
-          <a class="btn primary" href="./calc/index.html">Открыть демо</a>
-          <a class="btn ghost" href="./calc/index.html#calc">К расчётам</a>
-        </div>
-      </section>
-    </div>
-
-    <div class="note">
-      <b>Как это будет работать в Telegram:</b> кнопка <span class="pill">«Открыть приложение»</span> (WebApp) в каждом боте открывает свой мини-апп. Авторизация — автоматически через Telegram (<code>initData</code>), платежи — ваши текущие каналы (СБП/карты/крипта/чеки/ЮKassa), ИИ — через защищённый серверный endpoint (ключ модели хранится на сервере, не в приложении).
-    </div>
-    <div class="footer">BlastWise / БластВайс • демо-интерфейс для Telegram Mini Apps • https://blast-wise.ru</div>
-  </div>
-</body>
-</html>
+<div class="bw-cinematic" aria-hidden="true"><video id="motion" muted loop playsinline autoplay preload="metadata" poster="/tma/media/bw-poster-ui-v1.jpg"><source src="/tma/media/bw-motion-ui-v1.mp4" type="video/mp4"></video><div class="bw-quarry"></div></div>
+<header class="top"><div class="top-inner">
+<a class="brand" data-route="home" href="/tma/"><img src="/tma/media/blastwise_hex_mark.png" alt=""><span><b>Blast<span>Wise</span></b><small>MINI APP</small></span></a>
+<div class="top-actions"><span id="session" class="status" data-i18n="Веб-просмотр">Веб-просмотр</span><select id="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option></select></div>
+</div></header>
+<main class="wrap">
+<nav class="switch" aria-label="BlastWise"><a data-route="home" href="/tma/" data-i18n="Главная">Главная</a><a data-route="calc" href="/tma/calc/" data-i18n="Калькулятор">Калькулятор</a><a data-route="expert" href="/tma/expert/" data-i18n="Экспертиза">Экспертиза</a></nav>
+<section class="hero"><div class="shade"></div>
+<div class="hero-copy"><div class="eyebrow" data-i18n="Горное рабочее пространство">Горное рабочее пространство</div><h1 id="hero-title">BlastWise</h1><p id="hero-lead"></p></div>
+<button id="motion-toggle" type="button" class="motion-toggle" aria-label="Pause background" title="Pause background">Ⅱ</button></section>
+<section id="home" hidden><div class="section-title"><h2 data-i18n="Выберите направление">Выберите направление</h2></div><div class="cards">
+<a class="choice" data-route="calc" href="/tma/calc/"><i>▦</i><h3 data-i18n="Калькулятор БВР">Калькулятор БВР</h3><p data-i18n="Замеры, геометрия блока и отчёты">Замеры, геометрия блока и отчёты</p><strong>↗</strong></a>
+<a class="choice" data-route="expert" href="/tma/expert/"><i>✦</i><h3 data-i18n="Экспертиза БВР и горных работ">Экспертиза БВР и горных работ</h3><p data-i18n="Аудит, планирование, обучение и консультации">Аудит, планирование, обучение и консультации</p><strong>↗</strong></a>
+</div></section>
+<section id="calc" hidden>
+<nav class="tabs" aria-label="Calculator sections">
+<button data-panel="form"><i>▤</i><span data-i18n="Расчёт">Расчёт</span></button><button data-panel="model"><i>▧</i><span data-i18n="3D-модель">3D-модель</span></button><button data-panel="ai"><i>✦</i><span data-i18n="ИИ">ИИ</span></button><button data-panel="history"><i>◷</i><span data-i18n="История">История</span></button><button data-panel="plan"><i>▣</i><span data-i18n="Подписка">Подписка</span></button><button data-panel="help"><i>?</i><span data-i18n="Помощь">Помощь</span></button></nav>
+<div id="connection" class="notice" role="status"></div>
+<section id="panel-form" class="panel"><div class="section-title"><h2 data-i18n="Тип расчёта">Тип расчёта</h2></div><div id="modes" class="cards"></div>
+<form id="measure-form" class="card form"><div class="eyebrow" data-i18n="Вводные данные">Вводные данные</div><h2 id="form-title"></h2><div id="fields" class="fields"></div>
+<div class="actions"><button class="primary" type="submit" id="calculate" data-i18n="Рассчитать">Рассчитать</button><button type="button" id="example" data-i18n="Пример">Пример</button><button type="button" id="demo" hidden data-i18n="Открыть демо">Открыть демо</button></div><p id="error" class="error" role="alert" hidden></p></form>
+<section id="result" class="card" hidden><div class="eyebrow" id="result-source"></div><h2 data-i18n="Результат">Результат</h2><div id="metrics" class="metrics"></div><svg id="curve" viewBox="0 0 480 240" role="img" hidden></svg><div id="report-notes" class="report-notes"></div><div class="actions"><button id="excel" data-i18n="Excel (.xlsx)">Excel (.xlsx)</button><button id="pdf" data-i18n="Печать / PDF">Печать / PDF</button></div></section>
+</section>
+<section id="panel-model" class="panel card" hidden><div class="eyebrow">3D</div><h2 data-i18n="Модель блока">Модель блока</h2><p data-i18n="Условная геометрия по заданным размерам">Условная геометрия по заданным размерам</p>
+<div class="fields" id="model-fields"></div><svg id="model" viewBox="0 0 520 300" tabindex="0" role="img" aria-label="3D"></svg><div class="actions"><button id="rotate-left" aria-label="Rotate left">←</button><button id="rotate-right" aria-label="Rotate right">→</button><button id="reset-model" data-i18n="Сбросить вид">Сбросить вид</button></div></section>
+<section id="panel-history" class="panel card" hidden><h2 data-i18n="История расчётов">История расчётов</h2><div id="history-list"></div></section>
+<section id="panel-plan" class="panel card" hidden><h2 data-i18n="Статус подписки">Статус подписки</h2><p id="plan-status"></p><p data-i18n="Оплата управляется действующим сервисом подписок.">Оплата управляется действующим сервисом подписок.</p></section>
+<section id="panel-help" class="panel card" hidden><h2 data-i18n="Помощь">Помощь</h2><p data-i18n="Введите фактические данные, получите ответ API и выгрузите отчёт.">Введите фактические данные, получите ответ API и выгрузите отчёт.</p><a href="mailto:info@blastwise.ru">info@blastwise.ru</a><button id="send-data" hidden data-i18n="Передать раздел в бот">Передать раздел в бот</button></section>
+</section>
+<section id="expert" hidden><div class="section-title"><h2 data-i18n="Направления экспертизы">Направления экспертизы</h2></div><div id="services" class="cards"></div><div class="card contact"><h2 data-i18n="Обсудить задачу">Обсудить задачу</h2><p data-i18n="Опишите задачу предприятия в письме эксперту.">Опишите задачу предприятия в письме эксперту.</p><a class="primary" href="mailto:info@blastwise.ru?subject=BlastWise%20Expert">info@blastwise.ru</a> <button id="expert-ai" data-i18n="Спросить ИИ">Спросить ИИ</button></div></section>
+<section id="chat-panel" class="panel card" hidden><div class="eyebrow">BLASTWISE AI</div><h2 data-i18n="ИИ-помощник">ИИ-помощник</h2>
+<p id="chat-status" role="status"></p><div id="chat-log" aria-live="polite"></div><form id="chat-form"><label class="field"><span data-i18n="Ваш вопрос">Ваш вопрос</span><textarea id="chat-input" maxlength="1500" placeholder="Напишите вопрос"></textarea></label>
+<div class="actions"><button type="submit" class="primary" id="chat-send" data-i18n="Отправить">Отправить</button><button type="button" id="chat-record" data-i18n="Записать голос">Записать голос</button><button type="button" id="chat-stop" hidden data-i18n="Остановить запись">Остановить запись</button><button type="button" id="chat-audio" hidden data-i18n="Отправить аудио">Отправить аудио</button></div></form></section>
+<noscript>Для работы Mini App требуется JavaScript.</noscript>
+</main>
+<footer>BlastWise · <a href="https://blast-wise.ru" target="_blank" rel="noopener">blast-wise.ru</a></footer>
+</body></html>
