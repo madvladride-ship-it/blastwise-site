@@ -1,6 +1,12 @@
 name: BlastWise Telegram reports
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - tools/telegram_report.mjs
+      - tools/search_console.mjs
+      - .github/workflows/telegram-reports.yml
   schedule:
     - cron: "0 18 * * *"
     - cron: "0 6 * * 1"
@@ -39,6 +45,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Select verification report
+        if: github.event_name == 'push'
+        run: echo "REPORT_TYPE=daily" >> "$GITHUB_ENV"
       - name: Select scheduled report
         if: github.event_name == 'schedule'
         run: echo "REPORT_TYPE=$([ "${{ github.event.schedule }}" = "0 6 * * 1" ] && echo weekly || echo daily)" >> "$GITHUB_ENV"
@@ -47,7 +56,7 @@ jobs:
         run: echo "REPORT_TYPE=${{ inputs.report_type }}" >> "$GITHUB_ENV"
       - name: Build and send report
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          DRY_RUN: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             node tools/telegram_report.mjs "--type=$REPORT_TYPE" --check
