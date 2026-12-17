@@ -601,6 +601,89 @@
     render();
   }
 
+
+  /* Fetch video fragments on demand and append them as they arrive. */
+  function initStreamPlayers() {
+    var streams = {"planning-ru":{"1080":{"count":13,"mime":"video/mp4; codecs=\"avc1.640028\"","duration":66},"720":{"count":7,"mime":"video/mp4; codecs=\"avc1.64001f\"","duration":66}},"quarry-ru":{"1080":{"count":7,"mime":"video/mp4; codecs=\"avc1.640028,mp4a.40.2\"","duration":13.2},"720":{"count":4,"mime":"video/mp4; codecs=\"avc1.64001f,mp4a.40.2\"","duration":13.2}}};
+    function fetchPart(key, index) {
+      var n = String(index).padStart(3, "0");
+      return fetch("/assets/streams/" + key + "/part-" + n + ".bin").then(function (response) {
+        if (!response.ok) throw new Error("Video download failed");
+        return response.arrayBuffer();
+      });
+    }
+    function append(buffer, bytes) {
+      return new Promise(function (resolve, reject) {
+        function done() { buffer.removeEventListener("error", failed); resolve(); }
+        function failed() { buffer.removeEventListener("updateend", done); reject(new Error("Video decode failed")); }
+        buffer.addEventListener("updateend", done, { once: true });
+        buffer.addEventListener("error", failed, { once: true });
+        try { buffer.appendBuffer(bytes); } catch (e) {
+          buffer.removeEventListener("updateend", done);
+          buffer.removeEventListener("error", failed);
+          reject(e);
+        }
+      });
+    }
+    document.querySelectorAll("video[data-stream-id]").forEach(function (video) {
+      var button = video.parentElement.querySelector("[data-stream-play]");
+      var name = video.dataset.streamId;
+      if (!button || !streams[name]) return;
+      var active = false, objectUrl = null;
+      function fail() {
+        active = false;
+        button.hidden = false;
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = null;
+      }
+      video.addEventListener("playing", function () {
+        button.hidden = true;
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+      });
+      video.addEventListener("error", fail);
+      button.addEventListener("click", function () {
+        if (active) return;
+        active = true;
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        var quality = window.matchMedia("(max-width: 700px)").matches ? "720" : "1080";
+        var key = name + "-" + quality, info = streams[name][quality];
+        if (window.MediaSource && MediaSource.isTypeSupported(info.mime)) {
+          var source = new MediaSource();
+          objectUrl = URL.createObjectURL(source);
+          video.src = objectUrl;
+          source.addEventListener("sourceopen", function () {
+            (async function () {
+              var buffer = source.addSourceBuffer(info.mime);
+              source.duration = info.duration;
+              for (var i = 0; i < info.count; i++) await append(buffer, await fetchPart(key, i));
+              if (source.readyState === "open") source.endOfStream();
+            })().catch(fail);
+          }, { once: true });
+          video.play().catch(function (error) {
+            if (error.name !== "NotAllowedError" && error.name !== "AbortError") fail();
+            else { button.disabled = false; button.removeAttribute("aria-busy"); active = false; }
+          });
+        } else {
+          (async function () {
+            var parts = [];
+            for (var i = 0; i < info.count; i++) parts.push(await fetchPart(key, i));
+            objectUrl = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+            video.src = objectUrl;
+            button.hidden = true;
+            video.play().catch(function () {});
+          })().catch(fail);
+        }
+      });
+    });
+  }
+
   function initLazyVideoPosters() {
     var videos = document.querySelectorAll("video[data-poster]");
     if (!videos.length) return;
@@ -903,6 +986,7 @@
     setLang(saved);
     initPhotoLightbox();
     initLazyVideoPosters();
+    initStreamPlayers();
     initFeatureVideos();
     initBackgroundVideos();
 

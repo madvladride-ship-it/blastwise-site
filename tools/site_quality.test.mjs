@@ -50,3 +50,20 @@ test('background videos and deferred posters resolve locally', () => {
   }
 });
 
+test('video overviews appear in the requested order and use local media', () => {
+  for (const page of ['index.html', 'en/index.html']) {
+    const html = read(page);
+    const planning = html.indexOf('id="planning-feature-video"');
+    const quarry = html.indexOf('id="quarry-overview-video"');
+    const layers = html.indexOf('id="layer-video"');
+    assert.ok(planning >= 0 && planning < quarry && quarry < layers, page);
+    assert.doesNotMatch(html, /sslip\.io\/site-media\/mine-planning/);
+  }
+  for (const [name, count] of [['planning-ru-1080',13],['planning-ru-720',7],['quarry-ru-1080',7],['quarry-ru-720',4]]) {
+    for (let i=0; i<count; i++) {
+      const file = 'assets/streams/'+name+'/part-'+String(i).padStart(3,'0')+'.bin';
+      assert.ok(existsSync(path.join(root,file)), file);
+    }
+  }
+  assert.ok(existsSync(path.join(root,'assets/quarry-overview/quarry-ru.jpg')));
+});

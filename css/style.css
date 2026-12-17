@@ -2812,3 +2812,15 @@ html[data-cloud-motion="off"] .blast-cloud { animation: none !important; }
   display: block; width: 100%; aspect-ratio: 16 / 9;
   background: #050b10; object-fit: contain;
 }
+
+.quarry-overview { position: relative; }
+.stream-play {
+  position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.75); background: rgba(8,17,24,.82); color: white;
+  cursor: pointer;
+}
+.stream-play svg { width: 28px; height: 28px; fill: currentColor; }
+.stream-play[hidden] { display: none; }
+.stream-play:focus-visible { outline: 2px solid #a9ffff; outline-offset: 3px; }
+.stream-play[aria-busy="true"] { opacity: .65; cursor: wait; }
