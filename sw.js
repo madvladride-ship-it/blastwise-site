@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'blastwise-static-v60';
-const PAGE_CACHE = 'blastwise-pages-v60';
+const STATIC_CACHE = 'blastwise-static-v61';
+const PAGE_CACHE = 'blastwise-pages-v61';
 const SCOPE = self.registration.scope;
 const BASE_PATH = new URL(SCOPE).pathname;
 const CORE = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png']
@@ -16,7 +16,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => ![STATIC_CACHE, PAGE_CACHE].includes(key)).map((key) => caches.delete(key)));
+    await Promise.all(keys.filter((key) => (key.startsWith("blastwise-static-") || key.startsWith("blastwise-pages-")) && ![STATIC_CACHE, PAGE_CACHE].includes(key)).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });

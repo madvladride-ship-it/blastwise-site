@@ -31,24 +31,25 @@
   <link rel="icon" href="https://blast-wise.ru/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" as="image" href="../assets/blast-cloud-loop-poster.jpg" fetchpriority="high">
   <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v60">
+  <link rel="stylesheet" href="../css/style.css?v61">
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":["БластВайс","BlastWise"],"url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","description":"BlastWise provides independent drilling and blasting expertise, open-pit audits, mine planning and modelling.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting","https://youtube.com/@v_vladislav_vs","https://www.linkedin.com/in/vladislav-ivanov-015a39b1/"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"},"alternateName":["БластВайс","BlastWise"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":["БластВайс","BlastWise"],"url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","description":"BlastWise provides independent drilling and blasting expertise, open-pit audits, mine planning and modelling.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting"],"image":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","knowsAbout":["Буровзрывные работы","Drilling and blasting","Горное планирование","Mine planning","Mine modelling"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"},"alternateName":["БластВайс","BlastWise"]},{"@type":"Service","@id":"https://blast-wise.ru/en/expertise.html#service","name":"Drilling and blasting expertise","url":"https://blast-wise.ru/en/expertise.html","provider":{"@id":"https://blast-wise.ru/#organization"},"inLanguage":"en"},{"@type":"Service","@id":"https://blast-wise.ru/en/services.html#service","name":"Drilling and blasting audit","url":"https://blast-wise.ru/en/services.html","provider":{"@id":"https://blast-wise.ru/#organization"},"inLanguage":"en"},{"@type":"Service","@id":"https://blast-wise.ru/en/mine-planning.html#service","name":"Mine planning and modelling","url":"https://blast-wise.ru/en/mine-planning.html","provider":{"@id":"https://blast-wise.ru/#organization"},"inLanguage":"en"},{"@type":"Service","@id":"https://blast-wise.ru/en/packages.html#service","name":"Consulting packages","url":"https://blast-wise.ru/en/packages.html","provider":{"@id":"https://blast-wise.ru/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://blast-wise.ru/en/#webpage","url":"https://blast-wise.ru/en/","inLanguage":"en","about":{"@id":"https://blast-wise.ru/#organization"}}]}</script>
 </head>
 <body data-title-key="doc_title_home" data-desc-key="doc_desc_home">
   <div class="blast-cloud-photo" aria-hidden="true"></div>
-  <video id="blast-video-bg" class="blast-video-bg" muted loop playsinline autoplay preload="metadata" data-autoplay-bg poster="../assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
-    <source src="../assets/blast-cloud-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-    <source src="../assets/hero-blast-1080.mp4" type="video/mp4">
+  <video id="blast-video-bg" class="blast-video-bg" muted loop playsinline preload="none" data-autoplay-bg poster="../assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
+    <source src="../assets/blast-cloud-mobile-fast.mp4" type="video/mp4" media="(max-width: 640px)">
+    <source src="../assets/hero-blast-1080-fast.mp4" type="video/mp4">
   </video>
   <canvas id="blast-cloud" class="blast-cloud" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header">
   <div class="container nav-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">BW</span>
+      <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">БВ</span>
       <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
     </a>
     <button class="burger" type="button" aria-label="Menu" data-i18n-aria="menu_aria" aria-controls="main-navigation" aria-expanded="false">
@@ -87,21 +88,23 @@
 
   <main id="main">
 <section class="hero hero--cover">
-  <video id="hero-blast-video" class="hero-cover-video" muted loop playsinline autoplay preload="metadata" data-autoplay-hero poster="../assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
-    <source src="../assets/blast-cloud-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-    <source src="../assets/hero-blast-1080.mp4" type="video/mp4">
+  <div class="hero-cloud-poster" aria-hidden="true"></div>
+  <video id="hero-blast-video" class="hero-cover-video" muted loop playsinline preload="none" data-autoplay-hero poster="../assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
+    <source src="../assets/blast-cloud-mobile-fast.mp4" type="video/mp4" media="(max-width: 640px)">
+    <source src="../assets/hero-blast-1080-fast.mp4" type="video/mp4">
   </video>
   <div class="hero-cover-veil" aria-hidden="true"></div>
   <div class="container hero-cover-inner">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow" data-i18n="hero_eyebrow">BVR consulting for mining companies</div>
-        <h1><span data-i18n="hero_title1">Blasts under control —</span> <em data-i18n="hero_title2">decisions backed by data</em></h1>
-        <p data-i18n="hero_lead" class="lead" >Independent audit, a pilot on a control block and support through to measured results. We work with blasting crews, engineers and BVR managers.</p>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Mine planning and consulting</div>
+        <h1 data-no-brand-mark><span data-i18n="hero_title1">BlastWise —</span> <em data-i18n="hero_title2">drilling and blasting expertise</em></h1>
+        <p data-i18n="hero_lead" class="lead" >Independent drilling and blasting audits, mine planning and modelling for mining companies. Explore our services and consulting packages.</p>
         <div class="hero-buttons">
           <button class="btn btn-accent" type="button" data-quick-order data-service="audit" data-i18n="hero_btn1">Request a site review</button>
         </div>
         <div class="hero-note" data-i18n="hero_note">No explosives supply · no drilling · no contractor affiliation</div>
+        <button type="button" class="cloud-motion-toggle" data-cloud-motion-toggle aria-pressed="true" data-i18n="cloud_motion_label">Background animation</button>
       </div>
     </div>
     <div class="stats">
@@ -111,6 +114,16 @@
         <div class="stat"><b data-i18n="stat4v">Blast-to-Mine</b><span data-i18n="stat4l">first level of the Mine-to-Mill chain</span></div>
         <a class="stat stat--link" href="#team-references"><b data-i18n="stat5v">7 experts</b><span data-i18n="stat5l">BlastWise team references</span></a>
     </div>
+  </div>
+</section>
+<section class="company-profile" aria-labelledby="company-profile-title">
+  <div class="container company-profile-grid">
+    <div><div class="eyebrow">BLASTWISE · БЛАСТВАЙС</div>
+      <h2 id="company-profile-title" data-no-brand-mark>About BlastWise</h2>
+      <p>BlastWise (БластВайс) is an independent team providing drilling and blasting expertise and audits for mining companies. Our work also covers mine planning and modelling, consulting, training and digital tools for mining professionals.</p>
+      <div class="company-profile-links"><a href="about.html">Our team</a><a href="services.html">Services</a><a href="mine-planning.html">Mine planning</a><a href="packages.html">Packages</a><a href="contacts.html">Contact</a></div>
+    </div>
+    <img src="../assets/blastwise-logo-cloud.png" width="900" height="900" loading="lazy" decoding="async" alt="BlastWise brand logo">
   </div>
 </section>
 <section class="bw-miniapp-links" id="blastwise-miniapp" aria-labelledby="bw-miniapp-title">
@@ -141,7 +154,7 @@
 
 
 <section class="section section--dark">
-  <span class="brand-watermark" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-watermark" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <div class="container">
     <span class="kicker" data-i18n="kicker_offer">BLASTWISE · OFFER</span>
     <span class="section-index" data-i18n="section_offer">02 / OFFER</span>
@@ -569,9 +582,9 @@
     <div class="showcase-grid showcase-grid--single">
       <article class="showcase-card showcase-card--wide reveal">
         <div class="showcase-video showcase-video--vertical">
-          <video id="layer-video" data-lang-src="en" controls playsinline preload="none" poster="../assets/reel-layers-en-poster.jpg">
+          <video id="layer-video" data-lang-src="en" controls playsinline preload="none" data-poster="../assets/reel-layers-en-poster.jpg">
             <source src="../assets/reel-layers-en.mp4" type="video/mp4">
-          </video>
+          </video><noscript><img class="video-noscript-poster" src="../assets/reel-layers-en-poster.jpg" alt="" loading="lazy"></noscript>
         </div>
         <div class="showcase-copy">
           <h3 data-i18n="video_layer_title">Production blasting in action</h3>
@@ -639,7 +652,7 @@
     </div>
     <div class="tt-grid"><button class="tt-card" type="button" data-presentation data-deck="deck1">
   <span class="tt-num">01</span>
-  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <b data-i18n="train_topic1t" >Blastability and BVR parameters</b>
   <p data-i18n="train_topic1d" >Classical school, distributed charges, pattern and stemming — reviewed on real benches.</p>
   <span class="tt-meta">
@@ -650,7 +663,7 @@
 
         <button class="tt-card" type="button" data-presentation data-deck="deck2">
   <span class="tt-num">02</span>
-  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <b data-i18n="train_topic2t" >Mine-to-Mill: fragmentation and economics</b>
   <p data-i18n="train_topic2d" >How P50 / P80 and oversize connect to the crusher and plant; target size windows.</p>
   <span class="tt-meta">
@@ -661,7 +674,7 @@
 
         <button class="tt-card" type="button" data-presentation data-deck="deck3">
   <span class="tt-num">03</span>
-  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <b data-i18n="train_topic3t" >Contour blasting and pit walls</b>
   <p data-i18n="train_topic3d" >Wall quality, pre-splitting, seismic safety and PPV control.</p>
   <span class="tt-meta">
@@ -672,7 +685,7 @@
 
         <button class="tt-card" type="button" data-presentation data-deck="deck4">
   <span class="tt-num">04</span>
-  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <b data-i18n="train_topic4t" >Electronic initiation systems</b>
   <p data-i18n="train_topic4d" >Timing accuracy, initiation patterns and fragmentation photo analysis.</p>
   <span class="tt-meta">
@@ -683,7 +696,7 @@
 
         <button class="tt-card" type="button" data-presentation data-deck="deck5">
   <span class="tt-num">05</span>
-  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <b data-i18n="train_topic5t" >AI-driven BVR economics · OES</b>
   <p data-i18n="train_topic5d" >Data, models and a pilot: how to calculate the effect from before/after measurements.</p>
   <span class="tt-meta">
@@ -694,7 +707,7 @@
 
         <button class="tt-card" type="button" data-presentation data-deck="deck6">
   <span class="tt-num">06</span>
-  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">BW</span>
+  <span class="brand-mark tt-brand" aria-hidden="true" data-i18n="brand_initials">БВ</span>
   <b data-i18n="train_topic6t" >Chain economics and client report</b>
   <p data-i18n="train_topic6d" >Slides on what stays with the site: a procedure, trained team, report and verification on control blocks.</p>
   <span class="tt-meta">
@@ -747,9 +760,9 @@
       <p data-i18n="video_lead" class="lead" >Fifteen short films: contour, stemming, seismics, digital twin, BVR economics and more. Russian and English versions switch with the site language.</p>
     </div>
     <div class="tv-grid"><article class="tv-card reveal">
-  <video class="topic-video" data-topic="contour" data-lang-src="en" data-i18n-aria="vtopic1t" controls preload="none" playsinline poster="../assets/topic-contour-en.jpg">
+  <video class="topic-video" data-topic="contour" data-lang-src="en" data-i18n-aria="vtopic1t" controls preload="none" playsinline data-poster="../assets/topic-contour-en.jpg">
     <source src="../assets/topic-contour-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-contour-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">01</span>
     <h3 data-i18n="vtopic1t" >AI contour: zone-based design</h3>
@@ -759,9 +772,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="stemming" data-lang-src="en" data-i18n-aria="vtopic2t" controls preload="none" playsinline poster="../assets/topic-stemming-en.jpg">
+  <video class="topic-video" data-topic="stemming" data-lang-src="en" data-i18n-aria="vtopic2t" controls preload="none" playsinline data-poster="../assets/topic-stemming-en.jpg">
     <source src="../assets/topic-stemming-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-stemming-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">02</span>
     <h3 data-i18n="vtopic2t" >Stemming</h3>
@@ -771,9 +784,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="seismic" data-lang-src="en" data-i18n-aria="vtopic3t" controls preload="none" playsinline poster="../assets/topic-seismic-en.jpg">
+  <video class="topic-video" data-topic="seismic" data-lang-src="en" data-i18n-aria="vtopic3t" controls preload="none" playsinline data-poster="../assets/topic-seismic-en.jpg">
     <source src="../assets/topic-seismic-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-seismic-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">03</span>
     <h3 data-i18n="vtopic3t" >Blast frequency and resonance</h3>
@@ -783,9 +796,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="digital" data-lang-src="en" data-i18n-aria="vtopic4t" controls preload="none" playsinline poster="../assets/topic-digital-en.jpg">
+  <video class="topic-video" data-topic="digital" data-lang-src="en" data-i18n-aria="vtopic4t" controls preload="none" playsinline data-poster="../assets/topic-digital-en.jpg">
     <source src="../assets/topic-digital-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-digital-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">04</span>
     <h3 data-i18n="vtopic4t" >Digital twin</h3>
@@ -795,9 +808,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="rockfactor" data-lang-src="en" data-i18n-aria="vtopic5t" controls preload="none" playsinline poster="../assets/topic-rockfactor-en.jpg">
+  <video class="topic-video" data-topic="rockfactor" data-lang-src="en" data-i18n-aria="vtopic5t" controls preload="none" playsinline data-poster="../assets/topic-rockfactor-en.jpg">
     <source src="../assets/topic-rockfactor-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-rockfactor-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">05</span>
     <h3 data-i18n="vtopic5t" >Blast quality control</h3>
@@ -807,9 +820,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="blastindex" data-lang-src="en" data-i18n-aria="vtopic6t" controls preload="none" playsinline poster="../assets/topic-blastindex-en.jpg">
+  <video class="topic-video" data-topic="blastindex" data-lang-src="en" data-i18n-aria="vtopic6t" controls preload="none" playsinline data-poster="../assets/topic-blastindex-en.jpg">
     <source src="../assets/topic-blastindex-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-blastindex-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">06</span>
     <h3 data-i18n="vtopic6t" >Electronic initiation</h3>
@@ -819,9 +832,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="airgap" data-lang-src="en" data-i18n-aria="vtopic7t" controls preload="none" playsinline poster="../assets/topic-airgap-en.jpg">
+  <video class="topic-video" data-topic="airgap" data-lang-src="en" data-i18n-aria="vtopic7t" controls preload="none" playsinline data-poster="../assets/topic-airgap-en.jpg">
     <source src="../assets/topic-airgap-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-airgap-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">07</span>
     <h3 data-i18n="vtopic7t" >Air gap</h3>
@@ -831,9 +844,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="exclusion" data-lang-src="en" data-i18n-aria="vtopic8t" controls preload="none" playsinline poster="../assets/topic-exclusion-en.jpg">
+  <video class="topic-video" data-topic="exclusion" data-lang-src="en" data-i18n-aria="vtopic8t" controls preload="none" playsinline data-poster="../assets/topic-exclusion-en.jpg">
     <source src="../assets/topic-exclusion-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-exclusion-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">08</span>
     <h3 data-i18n="vtopic8t" >Exclusion zone</h3>
@@ -843,9 +856,9 @@
 </article>
 
         <article class="tv-card reveal tv-card--feature">
-  <video class="topic-video" data-topic="closedtraining" data-lang-src="en" data-i18n-aria="vtopic9t" controls preload="none" playsinline poster="../assets/topic-closedtraining-en.jpg">
+  <video class="topic-video" data-topic="closedtraining" data-lang-src="en" data-i18n-aria="vtopic9t" controls preload="none" playsinline data-poster="../assets/topic-closedtraining-en.jpg">
     <source src="../assets/topic-closedtraining-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-closedtraining-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">09</span>
     <h3 data-i18n="vtopic9t" >Closed BVR training</h3>
@@ -855,9 +868,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="fracture" data-lang-src="en" data-i18n-aria="vtopic10t" controls preload="none" playsinline poster="../assets/topic-fracture-en.jpg">
+  <video class="topic-video" data-topic="fracture" data-lang-src="en" data-i18n-aria="vtopic10t" controls preload="none" playsinline data-poster="../assets/topic-fracture-en.jpg">
     <source src="../assets/topic-fracture-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-fracture-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">010</span>
     <h3 data-i18n="vtopic10t" >Fragmentation measurement</h3>
@@ -867,9 +880,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="oversize" data-lang-src="en" data-i18n-aria="vtopic11t" controls preload="none" playsinline poster="../assets/topic-oversize-en.jpg">
+  <video class="topic-video" data-topic="oversize" data-lang-src="en" data-i18n-aria="vtopic11t" controls preload="none" playsinline data-poster="../assets/topic-oversize-en.jpg">
     <source src="../assets/topic-oversize-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-oversize-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">011</span>
     <h3 data-i18n="vtopic11t" >Oversize</h3>
@@ -879,9 +892,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="blockiness" data-lang-src="en" data-i18n-aria="vtopic12t" controls preload="none" playsinline poster="../assets/topic-blockiness-en.jpg">
+  <video class="topic-video" data-topic="blockiness" data-lang-src="en" data-i18n-aria="vtopic12t" controls preload="none" playsinline data-poster="../assets/topic-blockiness-en.jpg">
     <source src="../assets/topic-blockiness-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-blockiness-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">012</span>
     <h3 data-i18n="vtopic12t" >Strength and blockiness</h3>
@@ -891,9 +904,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="passport" data-lang-src="en" data-i18n-aria="vtopic13t" controls preload="none" playsinline poster="../assets/topic-passport-en.jpg">
+  <video class="topic-video" data-topic="passport" data-lang-src="en" data-i18n-aria="vtopic13t" controls preload="none" playsinline data-poster="../assets/topic-passport-en.jpg">
     <source src="../assets/topic-passport-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-passport-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">013</span>
     <h3 data-i18n="vtopic13t" >One passport for the whole block</h3>
@@ -903,9 +916,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="drillingenergy" data-lang-src="en" data-i18n-aria="vtopic14t" controls preload="none" playsinline poster="../assets/topic-drillingenergy-en.jpg">
+  <video class="topic-video" data-topic="drillingenergy" data-lang-src="en" data-i18n-aria="vtopic14t" controls preload="none" playsinline data-poster="../assets/topic-drillingenergy-en.jpg">
     <source src="../assets/topic-drillingenergy-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-drillingenergy-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">014</span>
     <h3 data-i18n="vtopic14t" >Drilling, blasting and energy</h3>
@@ -915,9 +928,9 @@
 </article>
 
         <article class="tv-card reveal">
-  <video class="topic-video" data-topic="miningcost" data-lang-src="en" data-i18n-aria="vtopic15t" controls preload="none" playsinline poster="../assets/topic-miningcost-en.jpg">
+  <video class="topic-video" data-topic="miningcost" data-lang-src="en" data-i18n-aria="vtopic15t" controls preload="none" playsinline data-poster="../assets/topic-miningcost-en.jpg">
     <source src="../assets/topic-miningcost-en.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/topic-miningcost-en.jpg" alt="" loading="lazy"></noscript>
   <div class="tv-body">
     <span class="tv-num">015</span>
     <h3 data-i18n="vtopic15t" >What the whole operation costs</h3>
@@ -1147,7 +1160,7 @@
         <img width="1920" height="1080" src="../assets/hero-blast-full-poster.jpg" alt="Aerial view of a blast block — BlastWise branded panel" data-i18n-alt="ent_image_alt" loading="lazy">
         <div class="enterprise-brand">
           <div class="enterprise-brand-lockup">
-            <span class="brand-mark brand-mark--large" aria-hidden="true" data-i18n="brand_initials">BW</span>
+            <span class="brand-mark brand-mark--large" aria-hidden="true" data-i18n="brand_initials">БВ</span>
             <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
           </div>
           <div class="enterprise-brand-statement">
@@ -1226,7 +1239,7 @@
       <span class="biz-card-slogan" data-i18n="brand_slogan">BLASTWISE</span>
       <div class="biz-card-main">
         <div class="biz-logo-lockup">
-          <span class="brand-mark brand-mark--large" aria-hidden="true" data-i18n="brand_initials">BW</span>
+          <span class="brand-mark brand-mark--large" aria-hidden="true" data-i18n="brand_initials">БВ</span>
           <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
         </div>
         <h3 data-i18n="card_name">Vladislav Viktorovich</h3>
@@ -1281,7 +1294,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-lockup">
-          <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">BW</span>
+          <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">БВ</span>
           <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
         </div>
         <p data-i18n="footer_tagline" >Independent drilling and blasting expertise. Measured facts instead of guesswork.</p>
@@ -1290,7 +1303,7 @@
           <a href="https://youtube.com/@v_vladislav_vs" rel="noopener"><span class="soc-icon soc-yt">YT</span>YouTube</a>
           <a href="https://t.me/VladislavVVS" rel="noopener"><span class="soc-icon soc-tg">TG</span>Telegram</a>
           <a href="https://www.linkedin.com/in/vladislav-ivanov-015a39b1/" rel="noopener"><span class="soc-icon soc-in">in</span>LinkedIn</a>
-          <a href="https://t.me/miningBooksBbot" rel="noopener"><span class="soc-icon soc-bot" data-i18n="brand_initials">BW</span><span data-i18n="bot_label">Bot</span></a>
+          <a href="https://t.me/miningBooksBbot" rel="noopener"><span class="soc-icon soc-bot" data-i18n="brand_initials">БВ</span><span data-i18n="bot_label">Bot</span></a>
         </p>
       </div>
       <div class="footer-col">
@@ -1360,10 +1373,10 @@
   <button type="button" data-i18n="cookie_btn">Accept</button>
 </div>
 
-  <script src="../js/i18n.js?v60"></script>
+  <script defer src="../js/i18n.js?v61"></script>
   
-  <script src="../js/analytics.js?v53"></script>
-  <script src="../js/main.js?v60"></script>
-  <script src="../js/cloud.js?v53"></script>
+  <script defer src="../js/analytics.js?v53"></script>
+  <script defer src="../js/main.js?v61"></script>
+  <script defer src="../js/cloud.js?v61"></script>
 </body>
 </html>

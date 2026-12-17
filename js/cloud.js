@@ -9,6 +9,12 @@
   if (!ctx) return;
 
   var dpr = 1, w = 0, h = 0, raf = null, last = 0;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var small = window.matchMedia("(max-width: 640px)");
+  function enabled() {
+    var state = document.documentElement.dataset.cloudMotion;
+    return state ? state === "on" : !reduced.matches;
+  }
   var particles = [];
 
   function sprite(color) {
@@ -49,7 +55,7 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, small.matches ? 1 : 2);
     w = window.innerWidth;
     h = Math.max(window.innerHeight, document.documentElement.scrollHeight < window.innerHeight ? window.innerHeight : window.innerHeight);
     canvas.width = Math.round(w * dpr);
@@ -92,23 +98,30 @@
   }
 
   function loop(now) {
-    var dt = Math.min(34, now - last || 16);
+    if (small.matches && last && now - last < 40) {
+      raf = requestAnimationFrame(loop);
+      return;
+    }
+    var dt = Math.min(50, now - last || 16);
     last = now;
     draw(dt);
     raf = requestAnimationFrame(loop);
   }
 
-  resize();
-  raf = requestAnimationFrame(loop);
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
+  function syncMotion() {
+    if (document.hidden || !enabled()) {
       if (raf) cancelAnimationFrame(raf);
       raf = null;
+      last = 0;
     } else if (!raf) {
-      last = performance.now();
+      last = 0;
       raf = requestAnimationFrame(loop);
     }
-  });
+  }
+  resize();
+  syncMotion();
+  document.addEventListener("visibilitychange", syncMotion);
+  document.addEventListener("bw:cloudmotionchange", syncMotion);
 
   var resizeTimer;
   window.addEventListener("resize", function () {
@@ -116,27 +129,4 @@
     resizeTimer = setTimeout(resize, 180);
   });
 
-  var video = document.getElementById("blast-video-bg");
-  if (video) {
-    function startVideo() {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      var play;
-      try { play = video.play(); } catch (e) { return; }
-      if (play && play.catch) play.catch(function () {});
-    }
-    startVideo();
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        video.pause();
-      } else {
-        startVideo();
-      }
-    });
-    document.addEventListener("touchstart", startVideo, { passive: true, once: true });
-    document.addEventListener("pointerdown", startVideo, { passive: true, once: true });
-  }
 })();

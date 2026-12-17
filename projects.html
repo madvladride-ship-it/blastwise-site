@@ -33,15 +33,15 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v60">
+  <link rel="stylesheet" href="css/style.css?v61">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":["БластВайс","BlastWise"],"url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","description":"BlastWise (БластВайс) — независимая экспертиза буровзрывных работ, аудит и консалтинг для карьеров, горное планирование и моделирование.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting","https://youtube.com/@v_vladislav_vs","https://www.linkedin.com/in/vladislav-ivanov-015a39b1/"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"},"alternateName":["БластВайс","BlastWise"]}]}</script>
 </head>
 <body data-title-key="doc_title_projects" data-desc-key="doc_desc_projects">
   <div class="blast-cloud-photo" aria-hidden="true"></div>
-  <video id="blast-video-bg" class="blast-video-bg" muted loop playsinline autoplay preload="metadata" data-autoplay-bg poster="assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
-    <source src="assets/blast-cloud-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-    <source src="assets/hero-blast-1080.mp4" type="video/mp4">
+  <video id="blast-video-bg" class="blast-video-bg" muted loop playsinline preload="none" data-autoplay-bg poster="assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
+    <source src="assets/blast-cloud-mobile-fast.mp4" type="video/mp4" media="(max-width: 640px)">
+    <source src="assets/hero-blast-1080-fast.mp4" type="video/mp4">
   </video>
   <canvas id="blast-cloud" class="blast-cloud" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
@@ -104,9 +104,9 @@
     <h2 class="sr-only" data-i18n="nav_formats">Форматы работ</h2>
     <div class="grid grid-3"><article class="card project-card reveal">
   <div class="project-media">
-  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" poster="assets/package-pilot-poster.jpg" data-i18n-aria="video_package1" aria-label="Видео: взрыв контрольного блока, вид с дрона">
+  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" data-poster="assets/package-pilot-poster.jpg" data-i18n-aria="video_package1" aria-label="Видео: взрыв контрольного блока, вид с дрона">
     <source src="assets/package-pilot.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="assets/package-pilot-poster.jpg" alt="" loading="lazy"></noscript>
 </div>
 
   <div class="project-body">
@@ -119,9 +119,9 @@
 
         <article class="card project-card reveal">
   <div class="project-media">
-  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" poster="assets/package-audit-poster.jpg" data-i18n-aria="video_package2" aria-label="Видео: блок БВР — бурение, взрыв и аэросъёмка">
+  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" data-poster="assets/package-audit-poster.jpg" data-i18n-aria="video_package2" aria-label="Видео: блок БВР — бурение, взрыв и аэросъёмка">
     <source src="assets/package-audit.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="assets/package-audit-poster.jpg" alt="" loading="lazy"></noscript>
 </div>
 
   <div class="project-body">
@@ -134,9 +134,9 @@
 
         <article class="card project-card reveal">
   <div class="project-media">
-  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" poster="assets/package-cycle-poster.jpg" data-i18n-aria="video_package3" aria-label="Видео: выгрузка взорванной горной массы в дробилку и её работа">
+  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" data-poster="assets/package-cycle-poster.jpg" data-i18n-aria="video_package3" aria-label="Видео: выгрузка взорванной горной массы в дробилку и её работа">
     <source src="assets/package-cycle.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="assets/package-cycle-poster.jpg" alt="" loading="lazy"></noscript>
 </div>
 
   <div class="project-body">
@@ -168,10 +168,10 @@
 </figure>
 
         <figure class="evidence-card evidence-card--video reveal">
-  <video class="evidence-video" data-feature-video controls muted loop playsinline preload="none" poster="assets/blast-result-poster.jpg" data-i18n-aria="video_blast_result" aria-label="Видео: взрыв блока на карьере, замедленная съёмка">
-  <source src="assets/blast-cloud-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-    <source src="assets/hero-blast-1080.mp4" type="video/mp4">
-</video>
+  <video class="evidence-video" data-feature-video controls muted loop playsinline preload="none" data-poster="assets/blast-result-poster.jpg" data-i18n-aria="video_blast_result" aria-label="Видео: взрыв блока на карьере, замедленная съёмка">
+  <source src="assets/blast-cloud-mobile-fast.mp4" type="video/mp4" media="(max-width: 640px)">
+    <source src="assets/hero-blast-1080-fast.mp4" type="video/mp4">
+</video><noscript><img class="video-noscript-poster" src="assets/blast-result-poster.jpg" alt="" loading="lazy"></noscript>
 
   <figcaption><span class="evidence-num">03</span><span data-i18n="evidence_c3">Момент взрыва: видеофиксация</span></figcaption>
 </figure>
@@ -367,9 +367,9 @@
     <div class="showcase-grid showcase-grid--single">
       <article class="showcase-card showcase-card--wide reveal">
         <div class="showcase-video showcase-video--vertical">
-          <video id="layer-video" data-lang-src="ru" controls playsinline preload="none" poster="assets/reel-layers-ru-poster.jpg">
+          <video id="layer-video" data-lang-src="ru" controls playsinline preload="none" data-poster="assets/reel-layers-ru-poster.jpg">
             <source src="assets/reel-layers-ru.mp4" type="video/mp4">
-          </video>
+          </video><noscript><img class="video-noscript-poster" src="assets/reel-layers-ru-poster.jpg" alt="" loading="lazy"></noscript>
         </div>
         <div class="showcase-copy">
           <h3 data-i18n="video_layer_title">Послойное взрывание</h3>
@@ -524,10 +524,10 @@
   <button type="button" data-i18n="cookie_btn">Принять</button>
 </div>
 
-  <script src="js/i18n.js?v60"></script>
+  <script defer src="js/i18n.js?v61"></script>
   
-  <script src="js/analytics.js?v53"></script>
-  <script src="js/main.js?v60"></script>
-  <script src="js/cloud.js?v53"></script>
+  <script defer src="js/analytics.js?v53"></script>
+  <script defer src="js/main.js?v61"></script>
+  <script defer src="js/cloud.js?v61"></script>
 </body>
 </html>

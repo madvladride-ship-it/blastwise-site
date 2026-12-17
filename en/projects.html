@@ -33,22 +33,22 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v60">
+  <link rel="stylesheet" href="../css/style.css?v61">
   
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blast-wise.ru/#organization","name":"BlastWise","alternateName":["БластВайс","BlastWise"],"url":"https://blast-wise.ru/","logo":"https://blast-wise.ru/assets/blastwise-logo-cloud.png","description":"BlastWise provides independent drilling and blasting expertise, open-pit audits, mine planning and modelling.","contactPoint":{"@type":"ContactPoint","telephone":"+7-914-009-66-14","email":"info@blastwise.ru","contactType":"sales","availableLanguage":["Russian","English"]},"sameAs":["https://t.me/DrillingandBlasting","https://youtube.com/@v_vladislav_vs","https://www.linkedin.com/in/vladislav-ivanov-015a39b1/"]},{"@type":"WebSite","@id":"https://blast-wise.ru/#website","url":"https://blast-wise.ru/","name":"BlastWise","inLanguage":["ru","en"],"publisher":{"@id":"https://blast-wise.ru/#organization"},"alternateName":["БластВайс","BlastWise"]}]}</script>
 </head>
 <body data-title-key="doc_title_projects" data-desc-key="doc_desc_projects">
   <div class="blast-cloud-photo" aria-hidden="true"></div>
-  <video id="blast-video-bg" class="blast-video-bg" muted loop playsinline autoplay preload="metadata" data-autoplay-bg poster="../assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
-    <source src="../assets/blast-cloud-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-    <source src="../assets/hero-blast-1080.mp4" type="video/mp4">
+  <video id="blast-video-bg" class="blast-video-bg" muted loop playsinline preload="none" data-autoplay-bg poster="../assets/blast-cloud-loop-poster.jpg" aria-hidden="true">
+    <source src="../assets/blast-cloud-mobile-fast.mp4" type="video/mp4" media="(max-width: 640px)">
+    <source src="../assets/hero-blast-1080-fast.mp4" type="video/mp4">
   </video>
   <canvas id="blast-cloud" class="blast-cloud" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header">
   <div class="container nav-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">BW</span>
+      <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">БВ</span>
       <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
     </a>
     <button class="burger" type="button" aria-label="Menu" data-i18n-aria="menu_aria" aria-controls="main-navigation" aria-expanded="false">
@@ -104,9 +104,9 @@
     <h2 class="sr-only" data-i18n="nav_formats">Engagements</h2>
     <div class="grid grid-3"><article class="card project-card reveal">
   <div class="project-media">
-  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" poster="../assets/package-pilot-poster.jpg" data-i18n-aria="video_package1" aria-label="Video: control block blast, aerial view">
+  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" data-poster="../assets/package-pilot-poster.jpg" data-i18n-aria="video_package1" aria-label="Video: control block blast, aerial view">
     <source src="../assets/package-pilot.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/package-pilot-poster.jpg" alt="" loading="lazy"></noscript>
 </div>
 
   <div class="project-body">
@@ -119,9 +119,9 @@
 
         <article class="card project-card reveal">
   <div class="project-media">
-  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" poster="../assets/package-audit-poster.jpg" data-i18n-aria="video_package2" aria-label="Video: D&amp;B block — drilling, blasting and aerial survey">
+  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" data-poster="../assets/package-audit-poster.jpg" data-i18n-aria="video_package2" aria-label="Video: D&amp;B block — drilling, blasting and aerial survey">
     <source src="../assets/package-audit.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/package-audit-poster.jpg" alt="" loading="lazy"></noscript>
 </div>
 
   <div class="project-body">
@@ -134,9 +134,9 @@
 
         <article class="card project-card reveal">
   <div class="project-media">
-  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" poster="../assets/package-cycle-poster.jpg" data-i18n-aria="video_package3" aria-label="Video: blasted rock dumped into the crusher, crusher in operation">
+  <video class="feature-video" data-feature-video controls muted loop playsinline preload="none" data-poster="../assets/package-cycle-poster.jpg" data-i18n-aria="video_package3" aria-label="Video: blasted rock dumped into the crusher, crusher in operation">
     <source src="../assets/package-cycle.mp4" type="video/mp4">
-  </video>
+  </video><noscript><img class="video-noscript-poster" src="../assets/package-cycle-poster.jpg" alt="" loading="lazy"></noscript>
 </div>
 
   <div class="project-body">
@@ -168,10 +168,10 @@
 </figure>
 
         <figure class="evidence-card evidence-card--video reveal">
-  <video class="evidence-video" data-feature-video controls muted loop playsinline preload="none" poster="../assets/blast-result-poster.jpg" data-i18n-aria="video_blast_result" aria-label="Video: block blast at the quarry, slow motion">
-  <source src="../assets/blast-cloud-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-    <source src="../assets/hero-blast-1080.mp4" type="video/mp4">
-</video>
+  <video class="evidence-video" data-feature-video controls muted loop playsinline preload="none" data-poster="../assets/blast-result-poster.jpg" data-i18n-aria="video_blast_result" aria-label="Video: block blast at the quarry, slow motion">
+  <source src="../assets/blast-cloud-mobile-fast.mp4" type="video/mp4" media="(max-width: 640px)">
+    <source src="../assets/hero-blast-1080-fast.mp4" type="video/mp4">
+</video><noscript><img class="video-noscript-poster" src="../assets/blast-result-poster.jpg" alt="" loading="lazy"></noscript>
 
   <figcaption><span class="evidence-num">03</span><span data-i18n="evidence_c3">The blast moment: video evidence</span></figcaption>
 </figure>
@@ -367,9 +367,9 @@
     <div class="showcase-grid showcase-grid--single">
       <article class="showcase-card showcase-card--wide reveal">
         <div class="showcase-video showcase-video--vertical">
-          <video id="layer-video" data-lang-src="en" controls playsinline preload="none" poster="../assets/reel-layers-en-poster.jpg">
+          <video id="layer-video" data-lang-src="en" controls playsinline preload="none" data-poster="../assets/reel-layers-en-poster.jpg">
             <source src="../assets/reel-layers-en.mp4" type="video/mp4">
-          </video>
+          </video><noscript><img class="video-noscript-poster" src="../assets/reel-layers-en-poster.jpg" alt="" loading="lazy"></noscript>
         </div>
         <div class="showcase-copy">
           <h3 data-i18n="video_layer_title">Production blasting in action</h3>
@@ -391,7 +391,7 @@
       <span class="biz-card-slogan" data-i18n="brand_slogan">BLASTWISE</span>
       <div class="biz-card-main">
         <div class="biz-logo-lockup">
-          <span class="brand-mark brand-mark--large" aria-hidden="true" data-i18n="brand_initials">BW</span>
+          <span class="brand-mark brand-mark--large" aria-hidden="true" data-i18n="brand_initials">БВ</span>
           <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
         </div>
         <h3 data-i18n="card_name">Vladislav Viktorovich</h3>
@@ -445,7 +445,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-lockup">
-          <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">BW</span>
+          <span class="brand-mark" aria-hidden="true" data-i18n="brand_initials">БВ</span>
           <span class="brand-text"><b><span class="brand-a" data-i18n="brand_a">Blast</span><span class="brand-b" data-i18n="brand_b">Wise</span></b><span data-i18n="brand_tag">DRILLING &amp; BLASTING EXPERTISE</span></span>
         </div>
         <p data-i18n="footer_tagline" >Independent drilling and blasting expertise. Measured facts instead of guesswork.</p>
@@ -454,7 +454,7 @@
           <a href="https://youtube.com/@v_vladislav_vs" rel="noopener"><span class="soc-icon soc-yt">YT</span>YouTube</a>
           <a href="https://t.me/VladislavVVS" rel="noopener"><span class="soc-icon soc-tg">TG</span>Telegram</a>
           <a href="https://www.linkedin.com/in/vladislav-ivanov-015a39b1/" rel="noopener"><span class="soc-icon soc-in">in</span>LinkedIn</a>
-          <a href="https://t.me/miningBooksBbot" rel="noopener"><span class="soc-icon soc-bot" data-i18n="brand_initials">BW</span><span data-i18n="bot_label">Bot</span></a>
+          <a href="https://t.me/miningBooksBbot" rel="noopener"><span class="soc-icon soc-bot" data-i18n="brand_initials">БВ</span><span data-i18n="bot_label">Bot</span></a>
         </p>
       </div>
       <div class="footer-col">
@@ -524,10 +524,10 @@
   <button type="button" data-i18n="cookie_btn">Accept</button>
 </div>
 
-  <script src="../js/i18n.js?v60"></script>
+  <script defer src="../js/i18n.js?v61"></script>
   
-  <script src="../js/analytics.js?v53"></script>
-  <script src="../js/main.js?v60"></script>
-  <script src="../js/cloud.js?v53"></script>
+  <script defer src="../js/analytics.js?v53"></script>
+  <script defer src="../js/main.js?v61"></script>
+  <script defer src="../js/cloud.js?v61"></script>
 </body>
 </html>

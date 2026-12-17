@@ -1,4 +1,12 @@
+# Public search crawlers can access the same public pages.
 User-agent: *
+Allow: /
+Disallow: /assets/original/
+Disallow: /export/
+Disallow: /tools/
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 Allow: /
 Disallow: /assets/original/
 Disallow: /export/
