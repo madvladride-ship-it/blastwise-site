@@ -770,50 +770,53 @@
     var hero = document.getElementById("hero-blast-video");
     var background = document.getElementById("blast-video-bg");
     var targets = [hero, background];
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var heroInView = true;
     function playVideo(video) {
-      if (!video) return;
+      if (!video || document.hidden || (video === hero && !heroInView)) return;
+      if (motion.matches) {
+        video.pause();
+        video.classList.remove("is-video-fallback");
+        return;
+      }
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
-      var play;
-      try { play = video.play(); } catch (e) { return; }
-      if (play && play.catch) play.catch(function () {});
+      video.classList.add("is-video-fallback");
+      try {
+        var play = video.play();
+        if (play && play.catch) play.catch(function () {});
+      } catch (e) {}
     }
-    function start() {
-      targets.forEach(playVideo);
-      targets.forEach(function (video) {
-        if (!video) return;
-        video.addEventListener("canplay", function () { playVideo(video); });
-      });
-      if (hero && "IntersectionObserver" in window) {
-        var heroObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.target !== hero) return;
-            heroInView = entry.isIntersecting;
-            if (!heroInView) hero.pause();
-            else if (!document.hidden) playVideo(hero);
-          });
-        }, { threshold: 0 });
-        heroObserver.observe(hero);
-      }
-      if (hero) {
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) hero.pause();
-          else if (heroInView) playVideo(hero);
+    function resume() { targets.forEach(playVideo); }
+    targets.forEach(function (video) {
+      if (!video) return;
+      video.addEventListener("playing", function () { video.classList.remove("is-video-fallback"); });
+      video.addEventListener("canplay", function () { playVideo(video); });
+      video.addEventListener("error", function () { video.classList.add("is-video-fallback"); });
+    });
+    if (hero && "IntersectionObserver" in window) {
+      var heroObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.target !== hero) return;
+          heroInView = entry.isIntersecting;
+          if (!heroInView) hero.pause();
+          else playVideo(hero);
         });
-      }
-      if (background) {
-        document.addEventListener("visibilitychange", function () {
-          if (!document.hidden) playVideo(background);
-        });
-        window.addEventListener("pageshow", function () { playVideo(background); });
-        window.addEventListener("online", function () { playVideo(background); });
-      }
+      }, { threshold: 0 });
+      heroObserver.observe(hero);
     }
-    start();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) targets.forEach(function (video) { if (video) video.pause(); });
+      else resume();
+    });
+    window.addEventListener("pageshow", resume);
+    window.addEventListener("online", resume);
+    if (motion.addEventListener) motion.addEventListener("change", resume);
+    else if (motion.addListener) motion.addListener(resume);
+    resume();
   }
 
   document.addEventListener("DOMContentLoaded", function () {

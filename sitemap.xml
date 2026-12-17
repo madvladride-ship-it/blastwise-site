@@ -235,4 +235,28 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/telegram/calculator/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/telegram/calculator/"/>
 </url>
+<url>
+  <loc>https://blast-wise.ru/mine-planning.html</loc><lastmod>2026-12-17</lastmod>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/mine-planning.html"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/mine-planning.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/mine-planning.html"/>
+</url>
+<url>
+  <loc>https://blast-wise.ru/en/mine-planning.html</loc><lastmod>2026-12-17</lastmod>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/mine-planning.html"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/mine-planning.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/mine-planning.html"/>
+</url>
+<url>
+  <loc>https://blast-wise.ru/press.html</loc><lastmod>2026-12-17</lastmod>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/press.html"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/press.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/press.html"/>
+</url>
+<url>
+  <loc>https://blast-wise.ru/en/press.html</loc><lastmod>2026-12-17</lastmod>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://blast-wise.ru/press.html"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://blast-wise.ru/en/press.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blast-wise.ru/press.html"/>
+</url>
 </urlset>

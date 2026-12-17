@@ -1,3 +1,5 @@
+import { loadSearchConsole } from "./search_console.mjs";
+
 const number = new Intl.NumberFormat("ru-RU");
 const percent = value => `${value.toFixed(1).replace(".", ",")}%`;
 const list = (title, rows, unit) => [
@@ -32,7 +34,7 @@ export function splitTelegram(text, limit = 4000) {
 
 export function formatDaily(data) {
   const totals = data.totals;
-  const visits = data.visits.slice(0, 20).map((visit, index) => {
+  const visits = data.visits.map((visit, index) => {
     const pages = visit.pages.slice(0, 10);
     const rest = visit.pages.length - pages.length;
     return `${index + 1}. ${visit.time} · ${visit.city || "город не определён"} · ${visit.device || "устройство не определено"}\nИсточник: ${visit.source || "не определён"} · глубина ${visit.depth} · ${visit.duration} c\nСтраницы: ${pages.join(" → ") || "—"}${rest > 0 ? ` → и ещё ${rest} страницы` : ""}`;
@@ -47,9 +49,12 @@ export function formatDaily(data) {
     ...(data.siteHealth ? formatSiteHealth(data.siteHealth) : []),
     list("Источники:", data.sources, "визитов"),
     list("Страницы:", data.pages, "просмотров"),
+    ...formatBreakdowns(data.breakdowns),
+    ...formatSearchConsole(data.searchConsole),
     "Детализация визитов:",
-    ...(visits.length ? visits : ["Визитов не было."]),
-    data.omittedVisits > 0 ? `Показаны первые 20; и ещё ${data.omittedVisits} визит.` : ""
+    ...(visits.length ? visits : [data.detailWarning ? "Детализация недоступна." : "Визитов не было."]),
+    data.detailWarning || "",
+    data.omittedVisits > 0 ? `Не показано визитов: ${data.omittedVisits}.` : ""
   ].filter(Boolean).join("\n");
 }
 
@@ -60,6 +65,8 @@ const SITE_CHECKS = [
   { path: "/en/", label: "EN home", metadata: true },
   { path: "/en/services.html", label: "EN services", metadata: true },
   { path: "/en/expertise.html", label: "EN expertise", metadata: true },
+  { path: "/mine-planning.html", label: "RU планирование", metadata: true },
+  { path: "/press.html", label: "RU пресса", metadata: true },
   { path: "/robots.txt", label: "robots.txt" },
   { path: "/sitemap.xml", label: "sitemap.xml" }
 ];
@@ -121,12 +128,44 @@ export function formatWeekly(data) {
     `Конверсия: ${percent(conversion)} · предыдущая неделя ${percent(previousConversion)}`,
     list("Источники:", data.sources, "визитов"),
     list("Страницы:", data.pages, "просмотров"),
-    list("Города:", data.cities, "визитов"),
-    list("Устройства:", data.devices, "визитов")
+    ...formatBreakdowns(data.breakdowns),
+    ...formatSearchConsole(data.searchConsole)
   ].join("\n");
 }
 
-const DEFAULT_METRICS = "ym:s:users,ym:s:visits,ym:s:pageviews,ym:s:goal<goal_id>reaches";
+function formatSearchConsole(consoles) {
+  if (!consoles) return [];
+  return [["Google Search Console", consoles.google], ["Яндекс Вебмастер", consoles.yandex]].flatMap(([label, result]) => {
+    if (!result || result.status === "unconfigured") return [label + ": не подключён к отчёту."];
+    if (result.status !== "ok") return [label + ": данные временно недоступны."];
+    const rows = result.rows.map(row => ({ ...row, name: safeDimensionName(row.name) })).filter(row => row.name);
+    return [label + " · запросы (данные могут запаздывать):",
+      ...(rows.length ? rows.slice(0, 10).map((row, i) =>
+        `${i + 1}. ${row.name} · клики ${number.format(row.clicks)} · показы ${number.format(row.impressions)}`) : ["—"])];
+  });
+}
+
+function formatBreakdowns(breakdowns) {
+  if (!breakdowns) return [];
+  const sections = [
+    ["Страны:", breakdowns.countries],
+    ["Регионы:", breakdowns.regions],
+    ["Города:", breakdowns.cities],
+    ["Устройства:", breakdowns.devices],
+    ["Операционные системы:", breakdowns.systems],
+    ["Браузеры:", breakdowns.browsers],
+    ["Домены переходов:", breakdowns.referrers],
+    ["Поисковики:", breakdowns.engines],
+    ["Поисковые запросы:", breakdowns.phrases]
+  ];
+  return [
+    ...sections.filter(([, rows]) => rows?.length).map(([title, rows]) => list(title, rows, "визитов")),
+    ...(breakdowns.unavailable?.length ? ["Часть разрезов недоступна: " + breakdowns.unavailable.join(", ")] : []),
+    "География приблизительна. Поисковые фразы отображаются, когда поисковик их передаёт."
+  ];
+}
+
+const BASE_METRICS = "ym:s:users,ym:s:visits,ym:s:pageviews";
 const FORBIDDEN_LOG_FIELDS = /^(?:ym:[a-z]+:)?(?:ipAddress|clientID|counterUserIDHash)$/i;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -184,16 +223,18 @@ function metrikaHeaders(env) {
   return { Authorization: `OAuth ${env.YANDEX_METRIKA_OAUTH_TOKEN}`, Accept: "application/json" };
 }
 
-export async function report(period, dimensions = "", env = process.env, metrics = DEFAULT_METRICS) {
+export async function report(period, dimensions = "", env = process.env, metrics = null, limit = "10000") {
+  const goalId = String(env.YANDEX_METRIKA_GOAL_ID || "");
+  if (!/^\d+$/.test(goalId)) throw new Error("Invalid Yandex Metrica goal ID");
+  if (!metrics) metrics = `${BASE_METRICS},ym:s:goal${goalId}reaches`;
   const params = new URLSearchParams({
     ids: env.YANDEX_METRIKA_COUNTER_ID,
     date1: period.date1,
     date2: period.date2,
     metrics,
-    goal_id: env.YANDEX_METRIKA_GOAL_ID,
     dimensions: dimensions || "",
     lang: "ru",
-    limit: "10000",
+    limit,
     accuracy: "full"
   });
   return fetchJson(`https://api-metrika.yandex.net/stat/v1/data.json?${params}`, {
@@ -275,6 +316,47 @@ function dimensionRows(json) {
   })).sort((a, b) => b.value - a.value);
 }
 
+export function safeDimensionName(value) {
+  const text = String(value || "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+  if (!text || /@|https?:\/\/|\+?\d[\d ()-]{7,}\d/i.test(text)) return "";
+  return text.slice(0, 100);
+}
+
+async function loadBreakdowns(period, env) {
+  const dimensions = {
+    countries: "ym:s:regionCountry",
+    regions: "ym:s:regionArea",
+    cities: "ym:s:regionCity",
+    devices: "ym:s:deviceCategory",
+    systems: "ym:s:operatingSystemRoot",
+    browsers: "ym:s:browser",
+    referrers: "ym:s:refererDomain",
+    engines: "ym:s:lastSearchEngineRoot",
+    phrases: "ym:s:lastSearchPhrase,ym:s:lastSearchEngineRoot"
+  };
+  const labels = {
+    countries: "страны", regions: "регионы", cities: "города", devices: "устройства",
+    systems: "ОС", browsers: "браузеры", referrers: "домены", engines: "поисковики", phrases: "фразы"
+  };
+  const result = { unavailable: [] };
+  // Keep the number of simultaneous requests low for the reporting API.
+  const entries = Object.entries(dimensions);
+  for (let i = 0; i < entries.length; i += 2) {
+    await Promise.all(entries.slice(i, i + 2).map(async ([key, dimension]) => {
+      try {
+        const json = await report(period, dimension, env, "ym:s:visits", "30");
+        result[key] = dimensionRows(json).map(row => ({
+          name: safeDimensionName(row.name), value: row.value
+        })).filter(row => row.name && row.value > 0).slice(0, 10);
+      } catch {
+        result[key] = [];
+        result.unavailable.push(labels[key]);
+      }
+    }));
+  }
+  return result;
+}
+
 function watchIds(value) {
   return String(value || "").match(/\d+/g) || [];
 }
@@ -296,11 +378,11 @@ function dailyVisits(visitRows, hitRows) {
     if (!hitsByWatch.has(id)) hitsByWatch.set(id, []);
     hitsByWatch.get(id).push({
       time: String(hit["ym:pv:dateTime"] || ""),
-      page: safePagePath(hit["ym:pv:URL"])
+      page: safePagePath(hit["ym:pv:URL"]).slice(0, 120)
     });
   }
   const sorted = [...visitRows].sort((a, b) => String(a["ym:s:dateTime"] || "").localeCompare(String(b["ym:s:dateTime"] || "")));
-  const visits = sorted.slice(0, 20).map(row => {
+  const visits = sorted.map(row => {
     const pages = watchIds(row["ym:s:watchIDs"])
       .flatMap(id => hitsByWatch.get(id) || [])
       .sort((a, b) => a.time.localeCompare(b.time))
@@ -322,20 +404,30 @@ export async function loadDaily(period, env = process.env) {
   const totalsJson = await report(period, "", env);
   const sourcesJson = await report(period, "ym:s:lastTrafficSource", env, "ym:s:visits");
   const pagesJson = await report(period, "ym:s:startURLPath", env, "ym:s:pageviews");
-  const visitRows = await downloadLogs("visits", period.date1, period.date2, [
-    "ym:s:visitID", "ym:s:dateTime", "ym:s:watchIDs", "ym:s:regionCity",
-    "ym:s:deviceCategory", "ym:s:lastTrafficSource", "ym:s:pageViews", "ym:s:visitDuration"
-  ], env);
-  const hitRows = await downloadLogs("hits", period.date1, period.date2, [
-    "ym:pv:watchID", "ym:pv:dateTime", "ym:pv:URL"
-  ], env);
+  let details = { visits: [], omittedVisits: 0 };
+  let detailWarning = "";
+  try {
+    const visitRows = await downloadLogs("visits", period.date1, period.date2, [
+      "ym:s:visitID", "ym:s:dateTime", "ym:s:watchIDs", "ym:s:regionCity",
+      "ym:s:deviceCategory", "ym:s:lastTrafficSource", "ym:s:pageViews", "ym:s:visitDuration"
+    ], env);
+    const hitRows = await downloadLogs("hits", period.date1, period.date2, [
+      "ym:pv:watchID", "ym:pv:dateTime", "ym:pv:URL"
+    ], env);
+    details = dailyVisits(visitRows, hitRows);
+  } catch {
+    detailWarning = "Детализация отдельных визитов недоступна. Сводные данные показаны выше.";
+  }
   return {
     from: period.from,
     to: period.to,
     totals: metricTotals(totalsJson),
     sources: dimensionRows(sourcesJson),
     pages: dimensionRows(pagesJson),
-    ...dailyVisits(visitRows, hitRows)
+    breakdowns: await loadBreakdowns(period, env),
+    searchConsole: await loadSearchConsole(period, env),
+    ...details,
+    detailWarning
   };
 }
 
@@ -345,8 +437,7 @@ export async function loadWeekly(period, env = process.env) {
   const previousJson = await report(previousPeriod, "", env);
   const sourcesJson = await report(period, "ym:s:lastTrafficSource", env, "ym:s:visits");
   const pagesJson = await report(period, "ym:s:startURLPath", env, "ym:s:pageviews");
-  const citiesJson = await report(period, "ym:s:regionCityName", env, "ym:s:visits");
-  const devicesJson = await report(period, "ym:s:deviceCategory", env, "ym:s:visits");
+  const breakdowns = await loadBreakdowns(period, env);
   return {
     from: period.from,
     to: period.to,
@@ -354,8 +445,10 @@ export async function loadWeekly(period, env = process.env) {
     previous: metricTotals(previousJson),
     sources: dimensionRows(sourcesJson),
     pages: dimensionRows(pagesJson),
-    cities: dimensionRows(citiesJson),
-    devices: dimensionRows(devicesJson)
+    cities: breakdowns.cities,
+    devices: breakdowns.devices,
+    searchConsole: await loadSearchConsole(period, env),
+    breakdowns
   };
 }
 
@@ -381,6 +474,17 @@ export async function main(env = process.env) {
   const period = reportPeriod(type);
   const data = type === "daily" ? await loadDaily(period, env) : await loadWeekly(period, env);
   if (type === "daily") data.siteHealth = await checkSiteHealth();
+  if (process.argv.includes("--check")) {
+    console.log(JSON.stringify({
+      type, metricsAvailable: true,
+      detailAvailable: type !== "daily" || !data.detailWarning,
+      breakdownsUnavailable: data.breakdowns?.unavailable || [],
+      googleSearchConsole: data.searchConsole?.google?.status || "unconfigured",
+      yandexWebmaster: data.searchConsole?.yandex?.status || "unconfigured",
+      siteHealthFailures: data.siteHealth?.filter(item => !item.ok).map(item => item.label) || []
+    }));
+    return;
+  }
   const text = type === "daily" ? formatDaily(data) : formatWeekly(data);
   await sendTelegram(text, env);
   console.log(`BlastWise ${type} report delivered`);
