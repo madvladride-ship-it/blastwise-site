@@ -199,13 +199,38 @@ function drawCurve(r){
  out.append(svg('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#a9ffff','stroke-width':3}));
  for(const [x,y] of pts)out.append(svg('circle',{cx:x,cy:y,r:4,fill:'#ffc72c'}));
 }
+function drawBackendVisual(source){
+ const box=$('backend-visual');box.replaceChildren();box.hidden=true;if(!source||source.length>12000)return;
+ let root;try{root=new DOMParser().parseFromString(source,'image/svg+xml').documentElement}catch{return}
+ if(root.localName!=='svg'||root.querySelector('parsererror'))return;
+ const tags=new Set(['svg','g','path','line','rect','circle','ellipse','polyline','polygon']);
+ const nums=new Set(['x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','width','height','stroke-width','opacity']);
+ let count=0;
+ function copy(n){
+  if(++count>300||!tags.has(n.localName)||!['http://www.w3.org/2000/svg',null].includes(n.namespaceURI))return null;
+  const out=svg(n.localName);
+  for(const a of n.attributes){
+   if(a.namespaceURI)continue;const k=a.name,v=a.value;
+   if((nums.has(k)&&v.length<32&&/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v)&&Math.abs(Number(v))<=1e7)||
+      (['fill','stroke'].includes(k)&&/^(?:none|#[\da-f]{3}|#[\da-f]{6})$/i.test(v))||
+      (k==='viewBox'&&v.length<100&&/^[\d\s.,+-]+$/.test(v)&&v.trim().split(/[\s,]+/).length===4)||
+      (k==='points'&&v.length<4000&&/^[\d\s.,+-]+$/.test(v))||
+      (k==='d'&&v.length<8000&&/^[MmZzLlHhVvCcSsQqTtAa\d\s.,+-]+$/.test(v)))out.setAttribute(k,v);
+  }
+  for(const child of n.children){const c=copy(child);if(c)out.append(c)}return out;
+ }
+ const safe=copy(root);if(!safe||!safe.querySelector('path,line,rect,circle,ellipse,polyline,polygon'))return;
+ if(!safe.hasAttribute('viewBox'))safe.setAttribute('viewBox','0 0 480 240');
+ safe.removeAttribute('width');safe.removeAttribute('height');safe.setAttribute('role','img');safe.setAttribute('aria-label',tr('Визуализация'));
+ box.append(safe);box.hidden=false;
+}
 function renderResult(r){
  $('result').hidden=false;$('result-source').textContent=tr(r.source==='demo'?'Демонстрационный отчёт':'Отчёт API');
  const box=$('metrics');box.replaceChildren();const fmt=new Intl.NumberFormat(lang,{maximumFractionDigits:3});
  for(const m of r.metrics){const c=el('div','metric');c.append(el('b','',fmt.format(m.value)+' '+tr(m.unit)),el('span','',tr(m.label)));box.append(c)}
  const notes=$('report-notes');notes.replaceChildren();
  for(const text of [...(r.notes||[]),r.resultText,r.ai].filter(Boolean))notes.append(el('p','',text));
- drawCurve(r);
+ drawCurve(r);drawBackendVisual(r.svgSource);
 }
 function panel(p){
  state.panel=p;document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===p)));
@@ -233,7 +258,7 @@ $('fields').oninput=()=>{state.result=null;$('result').hidden=true;clearError();
 $('example').onclick=()=>{renderFields();state.result=null;$('result').hidden=true;clearError()};
 $('demo').onclick=()=>{state.demo=!state.demo;state.result=null;$('result').hidden=true;clearError();updateConnection()};
 $('excel').onclick=()=>{if(state.result)BWReport.download(state.result,tr,lang==='ru'?'ru-RU':'en-GB')};
-$('pdf').onclick=()=>{if(state.result)BWReport.print(state.result,state.result.mode==='granulometry'?$('curve'):['volume','check'].includes(state.result.mode)?$('model'):null,tr,lang==='ru'?'ru-RU':'en-GB')};
+$('pdf').onclick=()=>{if(state.result)BWReport.print(state.result,$('backend-visual').querySelector('svg')||(state.result.mode==='granulometry'?$('curve'):['volume','check'].includes(state.result.mode)?$('model'):null),tr,lang==='ru'?'ru-RU':'en-GB')};
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));
 $('model-fields').oninput=()=>{for(const i of $('model-fields').querySelectorAll('input'))state.model[i.dataset.key]=i.valueAsNumber;
  if(['volume','check'].includes(state.mode)){for(const i of $('fields').querySelectorAll('[data-key]'))if(Object.hasOwn(state.model,i.dataset.key))i.value=state.model[i.dataset.key];state.result=null;$('result').hidden=true}
