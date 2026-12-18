@@ -67,3 +67,34 @@ test('video overviews appear in the requested order and use local media', () => 
   }
   assert.ok(existsSync(path.join(root,'assets/quarry-overview/quarry-ru.jpg')));
 });
+
+test('narrated widescreen planning videos match the page language', () => {
+  for (const [page, lang] of [
+    ['index.html', 'ru'], ['projects.html', 'ru'],
+    ['en/index.html', 'en'], ['en/projects.html', 'en']
+  ]) {
+    const html = read(page);
+    const video = html.match(/<video id="planning-feature-video"[\s\S]*?<\/video>/)?.[0];
+    assert.ok(video, page);
+    for (const quality of [720, 1080]) {
+      assert.ok(video.includes(`mine-planning-${lang}-sound-${quality}.mp4`), page);
+    }
+    assert.doesNotMatch(html, /Video without audio|Видео без звука/, page);
+  }
+  const en = read('en/index.html').match(/<video id="quarry-overview-video"[\s\S]*?<\/video>/)?.[0];
+  assert.ok(en?.includes('quarry-en-1080.mp4'));
+  assert.ok(en?.includes('quarry-en-720.mp4'));
+});
+
+test('new video files include audio and progressive playback metadata', () => {
+  const files = [
+    ...['ru', 'en'].flatMap(lang => [720, 1080].map(q => `assets/planning/mine-planning-${lang}-sound-${q}.mp4`)),
+    ...[720, 1080].map(q => `assets/quarry-overview/quarry-en-${q}.mp4`)
+  ];
+  for (const file of files) {
+    const bytes = readFileSync(path.join(root, file));
+    assert.ok(bytes.includes(Buffer.from('vide')), file);
+    assert.ok(bytes.includes(Buffer.from('soun')), file);
+    assert.ok(bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), file);
+  }
+});
