@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { handlePitface } from "./pitface-mail.mjs";
 
 const env = process.env;
 const spool = env.SPOOL_DIR || "/var/lib/blastwise-site-events";
@@ -92,6 +93,7 @@ if (!env.FORMTOMAIL_KEY || !env.TELEGRAM_BOT_TOKEN || !env.ADMIN_TELEGRAM_ID) {
 }
 await fs.mkdir(spool,{recursive:true,mode:0o700});
 const server=http.createServer(async (req,res)=>{
+  if (req.url==="/pitface-report") return handlePitface(req,res,env).catch(()=>{if(!res.headersSent)reply(res,500,{ok:false});});
   const origin=req.headers.origin;
   if (req.url!=="/site-events" || !origins.has(origin)) return reply(res,403,{ok:false});
   if (req.method==="OPTIONS") {
