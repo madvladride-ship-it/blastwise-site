@@ -4,33 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1118">
-<title>BlastWise · PitFace — фотоанализ гранулометрии</title>
+<title>BlastVision PitFace — фотоанализ гранулометрии | BlastWise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="https://blast-wise.ru/favicon.ico">
 <style>
 :root{--bg:#0a1118;--card:#15222e;--card2:#1a2a35;--border:#2b4152;--cyan:#a9ffff;--gold:#ffc72c;--text:#eef4f7;--muted:#a9b8c2;--red:#ff4d4d;--green:#4caf50}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;position:relative}
-body::before{content:'';position:fixed;inset:0;background:url('https://blast-wise.ru/assets/blast-cloud.jpg') center/cover no-repeat;opacity:.06;pointer-events:none;z-index:0}
-body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(169,255,255,.05),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(255,199,44,.03),transparent 50%);pointer-events:none;z-index:0}
-.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;position:relative;z-index:1}
-.sidebar{background:rgba(13,23,32,.95);border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(8px)}
-.sidebar .brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.sidebar .brand img{width:36px;height:36px;border-radius:6px}
-.sidebar .brand b{font-size:18px;color:var(--cyan)}
-.sidebar .brand small{font-size:9px;color:var(--muted);letter-spacing:.12em;display:block}
-.nav-item{padding:10px 14px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:.2s;display:flex;align-items:center;gap:8px}
-.nav-item:hover,.nav-item.active{background:rgba(26,42,53,.8);color:var(--cyan)}
-.nav-item i{font-size:16px}
+body::before{content:'';position:fixed;inset:0;background:url('https://blast-wise.ru/assets/blast-cloud.jpg') center/cover no-repeat;opacity:.07;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(169,255,255,.06),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,199,44,.04),transparent 50%);pointer-events:none;z-index:0}
+.shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;position:relative;z-index:1}
+.sidebar{background:rgba(13,23,32,.95);border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(8px)}
+.sidebar .brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sidebar .brand img{width:40px;height:40px;border-radius:8px}
+.sidebar .brand b{font-size:16px;color:var(--text);display:block}
+.sidebar .brand small{font-size:9px;color:var(--muted);letter-spacing:.12em;display:block;margin-top:2px}
+.nav-item{padding:10px 14px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:.2s;display:flex;align-items:center;gap:10px;border:1px solid transparent}
+.nav-item:hover{background:rgba(26,42,53,.6);color:var(--text)}
+.nav-item.active{background:rgba(169,255,255,.08);color:var(--cyan);border-color:rgba(169,255,255,.2)}
+.nav-item i{font-size:16px;width:20px;text-align:center}
 .main{padding:24px 32px;overflow:auto}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .header h1{font-size:22px;font-weight:800;color:var(--cyan)}
-.header .user{font-size:13px;color:var(--muted)}
+.header .user{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .card{background:rgba(21,34,46,.92);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;backdrop-filter:blur(4px)}
 .card h2{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.card h2::before{content:'';width:4px;height:16px;background:var(--cyan);border-radius:2px}
+.card h2::before{content:'';width:4px;height:16px;background:linear-gradient(180deg,var(--cyan),var(--gold));border-radius:2px}
 .config-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .field{display:grid;gap:4px}
 .field label{font-size:12px;color:var(--muted);font-weight:600}
@@ -68,23 +69,22 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 <div class="shell">
   <aside class="sidebar">
     <div class="brand">
-      <div style="width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a1118;font-size:14px">БВ</div>
-      <div><b>BlastWise</b><small>PITFACE · ФОТОАНАЛИЗ</small></div>
+      <img src="https://blast-wise.ru/assets/blastwise_hex_mark.png" alt="BlastWise" onerror="this.style.display='none'">
+      <div><b>BlastVision</b><small>PITFACE · ФОТОАНАЛИЗ</small></div>
     </div>
     <div class="nav-item active" data-section="config"><i>⚙</i>Конфигурация</div>
     <div class="nav-item" data-section="reports"><i>📊</i>Отчёты</div>
     <div class="nav-item" data-section="photo"><i>📷</i>Фоторендер</div>
     <div class="nav-item" data-section="metrics"><i>📈</i>Метрики</div>
     <div class="nav-item" data-section="users"><i>👥</i>Пользователи</div>
-    <div style="margin-top:auto;font-size:11px;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)">© БластВайс, 2026<br>Version v1.0.0</div>
+    <div style="margin-top:auto;font-size:11px;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)">© БластВайс, 2026<br>BlastVision PitFace v1.0.0</div>
   </aside>
   <main class="main">
     <div class="header">
-      <h1>CVision.PitFace — фотоанализ гранулометрии</h1>
+      <h1>BlastVision PitFace — фотоанализ гранулометрии</h1>
       <div class="user">ИВАНОВ В. <span style="color:var(--muted);margin-left:8px">expand_more</span></div>
     </div>
 
-    <!-- CONFIG -->
     <div class="section active" id="sec-config">
       <div class="card">
         <h2>Конфигурация</h2>
@@ -107,7 +107,6 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
       </div>
     </div>
 
-    <!-- REPORTS -->
     <div class="section" id="sec-reports">
       <div class="card">
         <h2>Отчёты</h2>
@@ -129,7 +128,6 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
       </div>
     </div>
 
-    <!-- PHOTO -->
     <div class="section" id="sec-photo">
       <div class="card">
         <h2>Фоторендер</h2>
@@ -149,7 +147,6 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
       </div>
     </div>
 
-    <!-- METRICS -->
     <div class="section" id="sec-metrics">
       <div class="card">
         <h2>Метрики</h2>
@@ -162,7 +159,6 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
       </div>
     </div>
 
-    <!-- USERS -->
     <div class="section" id="sec-users">
       <div class="card">
         <h2>Пользователи</h2>
@@ -175,7 +171,6 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
   </main>
 </div>
 <script>
-// Tab navigation
 document.querySelectorAll('.nav-item').forEach(item=>{
   item.addEventListener('click',()=>{
     document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -185,27 +180,12 @@ document.querySelectorAll('.nav-item').forEach(item=>{
     document.getElementById('sec-'+sec).classList.add('active');
   });
 });
-
-// Config
 function saveConfig(){
-  const cfg={
-    objectType:document.getElementById('cfg-object').value,
-    diameter:document.getElementById('cfg-diameter').value,
-    oversize:document.getElementById('cfg-oversize').value,
-    step:document.getElementById('cfg-step').value,
-    recipients:document.getElementById('cfg-recipients').value,
-    edge:document.getElementById('cfg-edge').checked,
-    exclude:document.getElementById('cfg-exclude').checked,
-    dedup:document.getElementById('cfg-dedup').checked,
-    autoExclude:document.getElementById('cfg-auto-exclude').checked,
-    autoFine:document.getElementById('cfg-auto-fine').checked,
-    email:document.getElementById('cfg-email').checked,
-  };
+  const cfg={objectType:document.getElementById('cfg-object').value,diameter:document.getElementById('cfg-diameter').value,oversize:document.getElementById('cfg-oversize').value,step:document.getElementById('cfg-step').value,recipients:document.getElementById('cfg-recipients').value,edge:document.getElementById('cfg-edge').checked,exclude:document.getElementById('cfg-exclude').checked,dedup:document.getElementById('cfg-dedup').checked,autoExclude:document.getElementById('cfg-auto-exclude').checked,autoFine:document.getElementById('cfg-auto-fine').checked,email:document.getElementById('cfg-email').checked};
   localStorage.setItem('pitface-config',JSON.stringify(cfg));
   document.getElementById('cfg-status').textContent='Сохранено ✓';
   setTimeout(()=>document.getElementById('cfg-status').textContent='',2000);
 }
-// Load saved config
 try{
   const saved=JSON.parse(localStorage.getItem('pitface-config')||'{}');
   if(saved.objectType)document.getElementById('cfg-object').value=saved.objectType;
@@ -220,30 +200,23 @@ try{
   if(saved.autoFine!==undefined)document.getElementById('cfg-auto-fine').checked=saved.autoFine;
   if(saved.email!==undefined)document.getElementById('cfg-email').checked=saved.email;
 }catch{}
-
-// Photo handling
 function handlePhoto(input){
   const file=input.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=e=>{
     const area=document.getElementById('photo-area');
     area.innerHTML='<img src="'+e.target.result+'" alt="Фото">';
-    // Simulate analysis
     setTimeout(()=>{
       const metrics=document.getElementById('metrics');
       metrics.innerHTML='<div class="metric"><b>42%</b><span>Фракция < 100 мм</span></div><div class="metric"><b>33%</b><span>Фракция 100–300 мм</span></div><div class="metric"><b>17%</b><span>Фракция 300–700 мм</span></div><div class="metric"><b>8%</b><span>Негабарит > 700 мм</span></div><div class="metric"><b>92 мм</b><span>P50</span></div><div class="metric"><b>225 мм</b><span>P80</span></div>';
-      // Save report
       const reports=JSON.parse(localStorage.getItem('pitface-reports')||'[]');
       reports.unshift({date:new Date().toLocaleString('ru-RU'),area:'Участок 1',type:'Фотоанализ',number:reports.length+1,status:'Готов'});
       localStorage.setItem('pitface-reports',JSON.stringify(reports));
-      renderReports();
-      updateMetrics();
+      renderReports();updateMetrics();
     },1500);
   };
   reader.readAsDataURL(file);
 }
-
-// Reports
 let currentFilter='active';
 function generateReport(type){
   const reports=JSON.parse(localStorage.getItem('pitface-reports')||'[]');
@@ -266,8 +239,6 @@ function viewReport(n){alert('Отчёт №'+n+' — просмотр (маке
 function prevPage(){/* pagination placeholder */}
 function nextPage(){/* pagination placeholder */}
 function editPhoto(){document.getElementById('photo-input').click();}
-
-// Metrics
 function updateMetrics(){
   const reports=JSON.parse(localStorage.getItem('pitface-reports')||'[]');
   document.getElementById('m-total').textContent=reports.length;
@@ -275,11 +246,8 @@ function updateMetrics(){
   document.getElementById('m-oversize').textContent='8%';
   document.getElementById('m-p80').textContent='210 мм';
 }
-
-// Users
 const users=[{name:'Иванова В.',role:'Администратор',last:'Сегодня'},{name:'Владислав',role:'Эксперт',last:'Вчера'}];
 document.getElementById('users-table').innerHTML=users.map(u=>'<tr><td>'+u.name+'</td><td>'+u.role+'</td><td>'+u.last+'</td><td><button class="btn btn-secondary" style="padding:4px 8px;font-size:11px">Редактировать</button></td></tr>').join('');
-
 renderReports();updateMetrics();
 </script>
 </body>
