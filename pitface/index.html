@@ -4,67 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1118">
-<title>BlastWise · CVision.PitFace — фотоанализ гранулометрии</title>
+<title>BlastWise · PitFace — фотоанализ гранулометрии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico">
 <style>
 :root{--bg:#0a1118;--card:#15222e;--card2:#1a2a35;--border:#2b4152;--cyan:#a9ffff;--gold:#ffc72c;--text:#eef4f7;--muted:#a9b8c2;--red:#ff4d4d;--green:#4caf50}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-.sidebar{background:#0d1720;border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:8px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;position:relative}
+body::before{content:'';position:fixed;inset:0;background:url('https://blast-wise.ru/assets/blast-cloud.jpg') center/cover no-repeat;opacity:.08;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(169,255,255,.06),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(255,199,44,.04),transparent 50%);pointer-events:none;z-index:0}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;position:relative;z-index:1}
+.sidebar{background:rgba(13,23,32,.95);border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(8px)}
 .sidebar .brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.sidebar .brand b{font-size:18px;color:var(--cyan)}
-.sidebar .brand small{font-size:10px;color:var(--muted);letter-spacing:.1em}
-.nav-item{padding:10px 14px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
-.nav-item:hover,.nav-item.active{background:#1a2a35;color:var(--cyan)}
-.nav-item i{margin-right:8px}
+.sidebar .brand img{width:36px;height:36px;border-radius:6px}
+.sidebar .brand b{font-size:18px;color:var(--text)}
+.sidebar .brand small{font-size:9px;color:var(--muted);letter-spacing:.12em;display:block}
+.nav-item{padding:10px 14px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:.2s;display:flex;align-items:center;gap:8px}
+.nav-item:hover,.nav-item.active{background:rgba(26,42,53,.8);color:var(--cyan)}
+.nav-item i{font-size:16px}
 .main{padding:24px 32px;overflow:auto}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .header h1{font-size:22px;font-weight:800;color:var(--cyan)}
 .header .user{font-size:13px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
-.card h2{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:12px}
+.card{background:rgba(21,34,46,.92);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;backdrop-filter:blur(4px)}
+.card h2{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:'';width:4px;height:16px;background:var(--cyan);border-radius:2px}
 .config-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .field{display:grid;gap:4px}
 .field label{font-size:12px;color:var(--muted);font-weight:600}
 .field input,.field select{background:#0b1620;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px 10px;font-size:13px}
 .field input:focus,.field select:focus{border-color:var(--cyan);outline:none}
-.btn{background:var(--cyan);color:#0a1118;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer}
-.btn:hover{opacity:.9}
+.btn{background:var(--cyan);color:#0a1118;border:none;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
 .btn-secondary{background:#1a2a35;color:var(--cyan);border:1px solid var(--border)}
 .table{width:100%;border-collapse:collapse;font-size:13px}
 .table th,.table td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
 .table th{color:var(--cyan);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-.table tr:hover{background:#1a2a35}
+.table tr:hover{background:rgba(26,42,53,.6)}
 .status{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
 .status.active{background:rgba(76,175,80,.2);color:var(--green)}
 .status.pending{background:rgba(255,199,44,.2);color:var(--gold)}
-.photo-area{background:#0b1620;border:1px dashed var(--border);border-radius:12px;padding:40px;text-align:center;color:var(--muted);min-height:200px;display:flex;align-items:center;justify-content:center}
+.photo-area{background:#0b1620;border:1px dashed var(--border);border-radius:12px;padding:40px;text-align:center;color:var(--muted);min-height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.photo-area::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(169,255,255,.03),transparent 70%)}
 .metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
-.metric{background:#0b1620;border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+.metric{background:#0b1620;border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;position:relative;overflow:hidden}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
 .metric b{display:block;font-size:22px;font-weight:800;color:var(--gold)}
 .metric span{font-size:11px;color:var(--muted)}
 .checkbox-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.checkbox-row label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.checkbox-row label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+.checkbox-row label:hover{color:var(--text)}
 .pagination{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .pagination button{background:#1a2a35;color:var(--cyan);border:1px solid var(--border);border-radius:6px;padding:6px 12px;cursor:pointer}
+.pagination button:hover{border-color:var(--cyan)}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow-x:auto;padding:12px}.nav-item{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><b>BlastWise</b><small>PITFACE · ФОТОАНАЛИЗ</small></div>
+    <div class="brand">
+      <img src="https://blast-wise.ru/assets/blastwise_hex_mark.png" alt="BlastWise" onerror="this.style.display='none'">
+      <div><b>BlastWise</b><small>PITFACE · ФОТОАНАЛИЗ</small></div>
+    </div>
     <div class="nav-item active"><i>⚙</i>Конфигурация</div>
     <div class="nav-item"><i>📊</i>Отчёты</div>
     <div class="nav-item"><i>📷</i>Фоторендер</div>
     <div class="nav-item"><i>📈</i>Метрики</div>
     <div class="nav-item"><i>👥</i>Пользователи</div>
-    <div style="margin-top:auto;font-size:11px;color:var(--muted)">© PIKLEMA PREDICTIVE, 2026<br>Version v1.0.0 (макет)</div>
+    <div style="margin-top:auto;font-size:11px;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)">© БластВайс, 2026<br>Version v1.0.0 (макет)</div>
   </aside>
   <main class="main">
     <div class="header">
       <h1>CVision.PitFace — фотоанализ гранулометрии</h1>
-      <div class="user">ИВАНОВА В. <span style="color:var(--muted);margin-left:8px">expand_more</span></div>
+      <div class="user">ИВАНОВ В. <span style="color:var(--muted);margin-left:8px">expand_more</span></div>
     </div>
 
     <div class="card">
