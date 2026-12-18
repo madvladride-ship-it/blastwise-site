@@ -67,10 +67,35 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 </style>
 </head>
 <body>
+<!-- Paywall overlay -->
+<div id="paywall" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(8px)">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:420px;width:90%;text-align:center">
+    <h2 style="color:var(--cyan);margin-bottom:8px">Лимит бесплатных анализов исчерпан</h2>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:20px">Вы использовали 5 бесплатных фотоанализов. Для продолжения оформите подписку.</p>
+    <div style="background:#0b1620;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px">
+      <div style="font-size:24px;font-weight:800;color:var(--gold)">5 000 ₽ / месяц</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Безлимитный фотоанализ · Отчёты · Метрики</div>
+    </div>
+    <button class="btn" style="width:100%;margin-bottom:8px" onclick="alert('Оплата будет подключена позже')">Оформить подписку</button>
+    <button class="btn btn-secondary" style="width:100%" onclick="document.getElementById('paywall').style.display='none'">Закрыть</button>
+  </div>
+</div>
+<!-- Login overlay -->
+<div id="login-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:380px;width:90%;text-align:center">
+    <img src="https://blast-wise.ru/assets/blastwise_hex_mark.png" alt="BlastWise" style="width:60px;height:60px;border-radius:12px;margin-bottom:16px" onerror="this.style.display='none'">
+    <h2 style="color:var(--cyan);margin-bottom:4px">BlastVision PitFace</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:20px">Фотоанализ гранулометрии · BlastWise</p>
+    <input type="text" id="login-user" placeholder="Имя пользователя" style="width:100%;background:#0b1620;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px;margin-bottom:8px;font-size:13px">
+    <input type="password" id="login-pass" placeholder="Пароль" style="width:100%;background:#0b1620;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px;margin-bottom:16px;font-size:13px">
+    <button class="btn" style="width:100%" onclick="doLogin()">Войти</button>
+    <p style="color:var(--muted);font-size:11px;margin-top:12px">Демо: admin / admin</p>
+  </div>
+</div>
 <div class="shell">
   <aside class="sidebar">
     <div class="brand">
-      <div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a1118;font-size:14px">БВ</div>
+      <img src="https://blast-wise.ru/assets/blastwise_hex_mark.png" alt="BlastWise" style="width:40px;height:40px;border-radius:8px" onerror="this.style.display='none'">
       <div><b>BlastVision</b><small>PITFACE · ФОТОАНАЛИЗ</small></div>
     </div>
     <div class="nav-item active" data-section="config"><i>⚙</i>Конфигурация</div>
@@ -136,6 +161,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
           Перетащите фото или нажмите для загрузки
           <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handlePhoto(this)">
         </div>
+        <div id="usage-counter" style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center"></div>
         <div class="metrics" id="metrics">
           <div class="metric"><b>45%</b><span>Фракция < 100 мм</span></div>
           <div class="metric"><b>30%</b><span>Фракция 100–300 мм</span></div>
@@ -201,7 +227,18 @@ try{
   if(saved.autoFine!==undefined)document.getElementById('cfg-auto-fine').checked=saved.autoFine;
   if(saved.email!==undefined)document.getElementById('cfg-email').checked=saved.email;
 }catch{}
+const FREE_USES=5;
+function getUses(){return Number(localStorage.getItem('pitface-uses')||'0')}
+function setUses(v){localStorage.setItem('pitface-uses',String(v))}
+function checkPaywall(){
+  if(getUses()>=FREE_USES){
+    document.getElementById('paywall').style.display='flex';
+    return false;
+  }
+  return true;
+}
 function handlePhoto(input){
+  if(!checkPaywall())return;
   const file=input.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=e=>{
@@ -213,10 +250,15 @@ function handlePhoto(input){
       const reports=JSON.parse(localStorage.getItem('pitface-reports')||'[]');
       reports.unshift({date:new Date().toLocaleString('ru-RU'),area:'Участок 1',type:'Фотоанализ',number:reports.length+1,status:'Готов'});
       localStorage.setItem('pitface-reports',JSON.stringify(reports));
-      renderReports();updateMetrics();
+      setUses(getUses()+1);
+      renderReports();updateMetrics();updateUsageCounter();
     },1500);
   };
   reader.readAsDataURL(file);
+}
+function updateUsageCounter(){
+  const el=document.getElementById('usage-counter');
+  if(el)el.textContent='Использовано: '+getUses()+' / '+FREE_USES+' бесплатных';
 }
 let currentFilter='active';
 function generateReport(type){
@@ -249,7 +291,22 @@ function updateMetrics(){
 }
 const users=[{name:'Иванова В.',role:'Администратор',last:'Сегодня'},{name:'Владислав',role:'Эксперт',last:'Вчера'}];
 document.getElementById('users-table').innerHTML=users.map(u=>'<tr><td>'+u.name+'</td><td>'+u.role+'</td><td>'+u.last+'</td><td><button class="btn btn-secondary" style="padding:4px 8px;font-size:11px">Редактировать</button></td></tr>').join('');
-renderReports();updateMetrics();
+renderReports();updateMetrics();updateUsageCounter();
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value.trim();
+  const users={admin:'admin',vladislav:'blastwise',expert:'expert'};
+  if(users[u]&&users[u]===p){
+    localStorage.setItem('pitface-user',u);
+    document.getElementById('login-overlay').style.display='none';
+    document.querySelector('.user').textContent=u.toUpperCase();
+  }else{
+    alert('Неверный логин или пароль. Демо: admin/admin');
+  }
+}
+// Auto-login if saved
+const savedUser=localStorage.getItem('pitface-user');
+if(savedUser){document.getElementById('login-overlay').style.display='none';document.querySelector('.user').textContent=savedUser.toUpperCase();}
 </script>
 </body>
 </html>
