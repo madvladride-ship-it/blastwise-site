@@ -1,0 +1,20 @@
+[Unit]
+Description=BlastWise website notifications
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=blastwise
+Group=blastwise
+EnvironmentFile=/etc/blastwise-site-events.env
+Environment=PORT=3101
+Environment=SPOOL_DIR=/var/lib/blastwise-site-events
+ExecStart=/usr/bin/node /opt/blastwise-site-events/site-events.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/blastwise-site-events
+[Install]
+WantedBy=multi-user.target
