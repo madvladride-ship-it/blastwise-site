@@ -2,6 +2,17 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const en={
+ 'Параметры БВР (скважина)':'BVR parameters (hole)','План блока':'Block plan','Кусковатость (Куз-Рам)':'Fragmentation (Kuz-Ram)',
+ 'Журнал скважин (факт)':'Borehole log (actual)','Объём блока (геометрия)':'Block volume (geometry)','Гранулометрия (замеры)':'Granulometry (measured)','Быстрая сверка объёмов':'Quick volume check',
+ 'Диаметр долота, мм':'Bit diameter, mm','Коэффициент разбуривания k':'Overdrill factor k','Плотность ВВ, кг/м³':'Explosive density, kg/m³','Высота уступа H, м':'Bench height H, m','Перебур, м':'Subdrill, m','Сетка a (между скважинами), м':'Spacing a (between holes), m','Удельный расход q, кг/м³':'Powder factor q, kg/m³','Спаренные/смещённые, %':'Paired/offset, %','Потери скважин, %':'Hole losses, %',
+ 'Объём блока, м³':'Block volume, m³','Сетка a, м':'Spacing a, m','Станков, шт.':'Rigs, pcs','Проходка станка, м/смену':'Rig rate, m/shift','Смен в сутки':'Shifts per day',
+ 'Индекс BI':'BI index','Удельный расход q0, кг/м³':'Powder factor q0, kg/m³','Забойка, диаметров':'Stemming, diameters','Сближение рядов m=a/b':'Row ratio m=a/b','Плотность ВВ, г/см³':'Explosive density, g/cm³','Точность бурения, м':'Drilling accuracy, m',
+ 'Диаметр заряда':'Charge diameter','Ёмкость 1 п.м.':'Linear charge','Глубина скважины':'Hole depth','Расстояние между рядами b':'Row spacing b','Масса заряда':'Charge mass','Длина заряда':'Charge length','Забойка':'Stemming','Забойка в диаметрах':'Stemming in diameters','Выход ВГМ на скважину':'Rock volume per hole','Выход ВГМ на 1 п.м.':'Rock volume per meter',
+ 'Скважин (без потерь)':'Holes (no losses)','Метраж (без потерь)':'Meters (no losses)','Скважин (с потерями)':'Holes (with losses)','Метраж (с потерями)':'Meters (with losses)','ВВ на блок':'Explosives per block','Смен (с потерями)':'Shifts (with losses)','Дней (с потерями)':'Days (with losses)',
+ 'Диаметр скважины':'Hole diameter','Сетка a × b':'Pattern a × b','q факт (с перебуром)':'Actual q (with subdrill)','Средний кусок Xm':'Mean fragment Xm','Однородность n':'Uniformity n',
+ 'кг/м':'kg/m','кг':'kg','дн.':'days','смен':'shifts','п.м.':'m','кг/м³':'kg/m³','г/см³':'g/cm³',
+ 'Показать оплату':'Show payment options','Оплата / подписка':'Payment / subscription','Связаться':'Contact','Открыть бота':'Open bot','Тарифы':'Plans',
+
  'Главная':'Home','Калькулятор':'Calculator','Экспертиза':'Expertise','Калькулятор БВР':'BVR Calculator',
  'Горное рабочее пространство':'Mining workspace','Выберите направление':'Choose a workspace',
  'Замеры, геометрия блока и отчёты':'Measurements, block geometry and reports',
@@ -75,13 +86,16 @@ const path=location.pathname,section=path.includes('/calc/')?'calc':path.include
 const params=new URLSearchParams(location.search),source=['bvr','calc'].includes(params.get('source'))?params.get('source'):'bvr';
 const tg=window.Telegram?.WebApp,initData=tg?.initData||'';
 const appName=source==='calc'?'tma-calc':'tma-bvr';
-const state={config:null,session:null,demo:false,mode:'boreholes',panel:'form',result:null,demoHistory:[],model:{length:120,width:80,topWidth:55,height:12},angle:.6};
+const state={config:null,session:null,demo:false,mode:'bvr',panel:'form',result:null,demoHistory:[],model:{length:120,width:80,topWidth:55,height:12},angle:.6};
 const modes={
- boreholes:{name:'Параметры скважин',icon:'▤',fields:[['count','Количество скважин, шт.',20,1,1000000],['diameter','Средний диаметр, мм',215,.01,5000],['drilledMeters','Суммарная длина, м',270,.01,1e8],['measuredVolume','Объём по замерам, м³',7200,0,1e10]]},
- volume:{name:'Объём блока',icon:'▧',fields:[['length','Длина, м',120,.01,100000],['width','Ширина основания, м',80,.01,100000],['topWidth','Ширина верха, м',55,.01,100000],['height','Высота, м',12,.01,100000],['density','Плотность, т/м³ · необязательно',2.7,.01,20,true]]},
- granulometry:{name:'Гранулометрия',icon:'◩'},
+ bvr:{name:'Параметры БВР (скважина)',icon:'◉',fields:[['bit_d_mm','Диаметр долота, мм',216,50,500],['overdrill_k','Коэффициент разбуривания k',1.05,.5,2],['evv_density','Плотность ВВ, кг/м³',800,200,2000],['bench_h','Высота уступа H, м',15,1,100],['subdrill','Перебур, м',1.5,0,30],['hole_spacing','Сетка a (между скважинами), м',5,.5,50],['spec_q','Удельный расход q, кг/м³',0.45,.05,5],['paired_pct','Спаренные/смещённые, %',1,0,100],['loss_pct','Потери скважин, %',5,0,100]]},
+ block_plan:{name:'План блока',icon:'▦',fields:[['volume','Объём блока, м³',200000,1,1e9],['bench_h','Высота уступа H, м',15,1,100],['subdrill','Перебур, м',1.5,0,30],['hole_spacing','Сетка a, м',5,.5,50],['spec_q','Удельный расход q, кг/м³',0.45,.05,5],['rigs','Станков, шт.',2,0,500],['rig_m_per_shift','Проходка станка, м/смену',120,0,10000],['shifts_per_day','Смен в сутки',2,.1,24],['paired_pct','Спаренные/смещённые, %',1,0,100],['loss_pct','Потери скважин, %',5,0,100]]},
+ kuzram:{name:'Кусковатость (Куз-Рам)',icon:'◩',fields:[['bit_d_mm','Диаметр долота, мм',216,50,500],['bench_h','Высота уступа H, м',15,1,100],['bi','Индекс BI',55,5,200],['q0','Удельный расход q0, кг/м³',0.45,.05,5],['overdrill_k','Коэффициент разбуривания k',1.05,.5,2],['stem_k','Забойка, диаметров',10,1,40],['m','Сближение рядов m=a/b',1.15,.5,3],['density_g_cm3','Плотность ВВ, г/см³',1.2,.3,2],['rws','RWS',72,10,200],['drill_error','Точность бурения, м',0.1,0,1]]},
+ boreholes:{name:'Журнал скважин (факт)',icon:'▤',fields:[['count','Количество скважин, шт.',20,1,1000000],['diameter','Средний диаметр, мм',215,.01,5000],['drilledMeters','Суммарная длина, м',270,.01,1e8],['measuredVolume','Объём по замерам, м³',7200,0,1e10]]},
+ volume:{name:'Объём блока (геометрия)',icon:'▧',fields:[['length','Длина, м',120,.01,100000],['width','Ширина основания, м',80,.01,100000],['topWidth','Ширина верха, м',55,.01,100000],['height','Высота, м',12,.01,100000],['density','Плотность, т/м³ · необязательно',2.7,.01,20,true]]},
+ granulometry:{name:'Гранулометрия (замеры)',icon:'◫'},
  productivity:{name:'Фактическая выработка',icon:'▥',fields:[['meters','Пройдено, м',2400,0,1e8],['rigHours','Станко-часы',100,.01,1e7],['shifts','Смены',10,1,1e7]]},
- check:{name:'Быстрая сверка',icon:'✓',fields:[['length','Длина, м',120,.01,100000],['width','Ширина основания, м',80,.01,100000],['height','Высота, м',12,.01,100000],['measuredVolume','Объём по замерам, м³',112000,0,1e10]]}
+ check:{name:'Быстрая сверка объёмов',icon:'✓',fields:[['length','Длина, м',120,.01,100000],['width','Ширина основания, м',80,.01,100000],['height','Высота, м',12,.01,100000],['measuredVolume','Объём по замерам, м³',112000,0,1e10]]}
 };
 const services=[
  ['Полный аудит БВР','Проверка процессов, отчётности и качества работ.','▤'],
@@ -144,6 +158,53 @@ async function request(path,method='GET',data){
  const r=await fetch((window.BW_TMA_API||'')+path,{method,headers,...(data!==undefined?{body:JSON.stringify(data)}:{})});
  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'REQUEST_FAILED');e.status=r.status;throw e}return j;
 }
+
+// Local BVR calc core (ported from /opt/blastwise-calc/calc.py) for reliable Telegram/static mode.
+const PI_SHEET=3.14, SQRT3=Math.sqrt(3);
+function roundHalfUp(x,nd=0){const f=10**nd;return Math.floor(Math.abs(x)*f+0.5)/f*(x>=0?1:-1)}
+function mround(x,step){if(!step) return x; return Math.floor(x/step+0.5)*step}
+function rowSpacing(a,rounded=true){const b=SQRT3*a/2; return rounded?roundHalfUp(b,1):b}
+function nnum(v,min,max){return typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max}
+function mm(label,value,unit){return {label,value:Math.round(value*1000)/1000,unit}}
+function localBvr(inp){
+ const bit=+inp.bit_d_mm,k=+inp.overdrill_k,rho=+inp.evv_density,H=+inp.bench_h,sub=+inp.subdrill,a=+inp.hole_spacing,q=+inp.spec_q;
+ const paired=inp.paired_pct==null?1:+inp.paired_pct, loss=inp.loss_pct==null?5:+inp.loss_pct;
+ if(![ [bit,50,500],[k,.5,2],[rho,200,2000],[H,1,100],[sub,0,30],[a,.5,50],[q,.05,5],[paired,0,100],[loss,0,100] ].every(x=>nnum(x[0],x[1],x[2]))) return null;
+ const dCharge=k*bit; const capacity=PI_SHEET*dCharge/2/1000*dCharge/2/1000*rho; const depth=H+sub; const b=rowSpacing(a,true);
+ const mass=mround(a*b*q*H,null); const chargeH=mass/capacity; const stem=depth-chargeH; const yieldPm=H*a*b/(depth+depth*(paired+loss)/100);
+ const vgmHole=a*b*H; const stemInD=stem/(dCharge/1000);
+ const notes=[]; if(stem<2)notes.push('Забойка мала — риск выброса. Проверьте конструкцию заряда.'); if(stem>Math.max(6,H*0.45))notes.push('Забойка велика — возможен недовзрыв верха.'); if(stemInD<15)notes.push('Забойка менее 15 диаметров заряда — проверьте по условиям.'); if(a/b<0.75||a/b>1.5)notes.push('Соотношение a/b нестандартное. Проверьте по породе и схеме СИ.');
+ return {mode:'bvr',inputs:inp,metrics:[mm('Диаметр заряда',dCharge,'мм'),mm('Ёмкость 1 п.м.',capacity,'кг/м'),mm('Глубина скважины',depth,'м'),mm('Расстояние между рядами b',b,'м'),mm('Масса заряда',mass,'кг'),mm('Длина заряда',chargeH,'м'),mm('Забойка',stem,'м'),mm('Забойка в диаметрах',stemInD,'d'),mm('Выход ВГМ на скважину',vgmHole,'м³'),mm('Выход ВГМ на 1 п.м.',yieldPm,'м³/м')],notes,
+ resultText:[`BlastWise — расчёт БВР (параметры скважины)`,`d долота=${bit} мм, k=${k}, ρ ВВ=${rho} кг/м³`,`H=${H} м, перебур=${sub} м, a=${a} м, b=${b} м, q=${q} кг/м³`,`d заряда=${dCharge.toFixed(1)} мм, ёмкость=${capacity.toFixed(2)} кг/м, глубина=${depth.toFixed(2)} м`,`Масса заряда=${mass.toFixed(1)} кг, длина заряда=${chargeH.toFixed(2)} м, забойка=${stem.toFixed(2)} м (${stemInD.toFixed(1)} d)`,`Выход ВГМ: ${vgmHole.toFixed(1)} м³/скв, ${yieldPm.toFixed(2)} м³/п.м.`,`Предварительный расчёт. Окончательное решение — после проекта/паспорта БВР и фактических данных.`].join('\n'),source:'local'};
+}
+function localBlock(inp){
+ const volume=+inp.volume,H=+inp.bench_h,sub=+inp.subdrill,a=+inp.hole_spacing,q=+inp.spec_q,rigs=+inp.rigs,rigM=+inp.rig_m_per_shift,spd=+inp.shifts_per_day||2,paired=inp.paired_pct==null?1:+inp.paired_pct,loss=inp.loss_pct==null?5:+inp.loss_pct;
+ if(![ [volume,1,1e9],[H,1,100],[sub,0,30],[a,.5,50],[q,.05,5],[rigs,0,500],[rigM,0,10000],[spd,.1,24],[paired,0,100],[loss,0,100] ].every(x=>nnum(x[0],x[1],x[2]))) return null;
+ const depth=H+sub,b=rowSpacing(a,true),yieldBase=b*a*H/depth,meters=volume/yieldBase,wells=meters/depth,extra=depth*(paired+loss)/100,yieldLoss=H*a*b/(depth+extra),metersLoss=volume/yieldLoss,capacity=rigs*rigM;
+ const notes=[]; if(!rigs||!rigM) notes.push('Производительность станков не задана — срок бурения не рассчитан.');
+ const metrics=[mm('Глубина скважины',depth,'м'),mm('Расстояние между рядами b',b,'м'),mm('Скважин (без потерь)',Math.ceil(wells-1e-9),'шт.'),mm('Метраж (без потерь)',meters,'п.м.'),mm('Скважин (с потерями)',Math.ceil(metersLoss/depth-1e-9),'шт.'),mm('Метраж (с потерями)',metersLoss,'п.м.'),mm('ВВ на блок',q*volume/1000,'т')];
+ if(capacity>0){metrics.push(mm('Смен (с потерями)',metersLoss/capacity,'смен')); metrics.push(mm('Дней (с потерями)',metersLoss/capacity/spd,'дн.'));}
+ return {mode:'block_plan',inputs:inp,metrics,notes,resultText:[`BlastWise — план блока`,`V=${volume} м³, H=${H} м, перебур=${sub} м, a=${a} м, b=${b} м, q=${q} кг/м³`,`Глубина=${depth.toFixed(2)} м`,`Скважин ${Math.ceil(wells-1e-9)} / ${Math.ceil(metersLoss/depth-1e-9)} (с потерями)`,`Метраж ${meters.toFixed(0)} / ${metersLoss.toFixed(0)} п.м.`,`ВВ ${(q*volume/1000).toFixed(2)} т`,capacity>0?`Срок: ${(metersLoss/capacity).toFixed(1)} смен / ${(metersLoss/capacity/spd).toFixed(1)} дн.`:'',`Предварительный расчёт. Окончательное решение — после проекта/паспорта БВР.`].filter(Boolean).join('\n'),source:'local'};
+}
+function localKuzram(inp){
+ const bit=+inp.bit_d_mm,H=+inp.bench_h,bi=+inp.bi,q0=+inp.q0,overK=inp.overdrill_k==null?1.05:+inp.overdrill_k,stemK=inp.stem_k==null?10:+inp.stem_k,m=inp.m==null?1.15:+inp.m,rho=inp.density_g_cm3==null?1.2:+inp.density_g_cm3,rws=inp.rws==null?72:+inp.rws,drillErr=inp.drill_error==null?0.1:+inp.drill_error;
+ if(![ [bit,50,500],[H,1,100],[bi,5,200],[q0,.05,5],[overK,.5,2],[stemK,1,40],[m,.5,3],[rho,.3,2],[rws,10,200],[drillErr,0,1] ].every(x=>nnum(x[0],x[1],x[2]))) return null;
+ const d=bit*overK, stem=stemK*d/1000; if(H-stem<=0) return {error:'Забойка не меньше высоты уступа.'};
+ const c=rho*d*d/1273.0; const core=c*(H-stem)/(q0*H)/m; const b=Math.sqrt(core); const a=c*(H-stem)/(q0*H)/b; const sub=0.3*b; const chargeLen=H-stem+sub; const qMass=c*chargeLen; const qFact=chargeLen*c/(b*a*H);
+ const vol=H*b*a; const xm=0.12*bi/100*Math.pow(vol/qMass,0.8)*Math.pow(qMass,0.167)*Math.pow(115/rws,0.633)*1000;
+ const mA=a/b; const n=(2.2-14*(b/d))*Math.sqrt(1+(mA-1)/2)*(1-drillErr/b)*((H-stem)/H); if(n<=0||!Number.isFinite(n)) return {error:'Коэффициент однородности n <= 0: модель неприменима.'};
+ const xc=xm/Math.pow(0.693,1/n); const p80=xc*Math.pow(-Math.log(0.2),1/n);
+ const notes=[]; if(n<0.8) notes.push('Низкая однородность n — ожидается широкий разброс кусковатости.'); if(p80>800) notes.push('P80 высокий — возможен негабарит, проверьте сетку/q.');
+ return {mode:'kuzram',inputs:inp,metrics:[mm('Диаметр скважины',d,'мм'),mm('Забойка',stem,'м'),mm('Сетка a × b',a,'м'),mm('Расстояние между рядами b',b,'м'),mm('Перебур',sub,'м'),mm('Масса заряда',qMass,'кг'),mm('q факт (с перебуром)',qFact,'кг/м³'),mm('Средний кусок Xm',xm,'мм'),mm('P80',p80,'мм'),mm('Однородность n',n,'')],notes,
+ resultText:[`BlastWise — гранулометрия Куз-Рам (предварительно)`,`d=${bit} мм (скв ${d.toFixed(1)} мм), H=${H} м, BI=${bi}, q0=${q0} кг/м³`,`Сетка a×b=${a.toFixed(2)}×${b.toFixed(2)} м, перебур=${sub.toFixed(2)} м, забойка=${stem.toFixed(2)} м`,`Масса заряда=${qMass.toFixed(1)} кг, q факт=${qFact.toFixed(3)} кг/м³`,`Xm=${xm.toFixed(0)} мм, P80=${p80.toFixed(0)} мм, n=${n.toFixed(2)}`,`Предварительный расчёт. Окончательное решение — после проекта/паспорта БВР и фактических данных.`].join('\n'),source:'local'};
+}
+function localCalc(mode,inp){
+ if(mode==='bvr') return localBvr(inp);
+ if(mode==='block_plan') return localBlock(inp);
+ if(mode==='kuzram') return localKuzram(inp);
+ return null;
+}
+
 function updateConnection(){
  const n=$('connection'),c=state.config;let msg='Загрузка…';
  if(c){if(state.demo)msg='Демо-режим · результаты не сохраняются на сервере.';
@@ -155,10 +216,28 @@ function updateConnection(){
  $('demo').hidden=!c?.demoEnabled;$('demo').textContent=tr(state.demo?'Выйти из демо':'Открыть демо');
  $('calculate').disabled=!state.demo&&!(c?.apiConfigured&&state.session);
 }
+const FREE_LIMIT = 4;
+function getUsed(){ return Number(localStorage.getItem('bw_tma_used')||'0'); }
+function setUsed(v){ localStorage.setItem('bw_tma_used', String(v)); }
+function freeLeft(){ return Math.max(0, FREE_LIMIT - getUsed()); }
+function canUse(){ return getUsed() < FREE_LIMIT; }
+function markUsed(){ if(!canUse()) return false; setUsed(getUsed()+1); return true; }
+
 function renderSession(){
  $('session').textContent=state.session?state.session.name:tr('Веб-просмотр');
- $('plan-status').textContent=!state.session?tr('Статус доступен после входа через Telegram.'):
-  tr('Статус подписки не подключён к сервису бота.');
+ const el=$('plan-status');
+ const left = freeLeft();
+ const common = `
+  <p><b>${tr('Тарифы')}</b></p>
+  <p>• ${lang==='en'?'Monthly':'Месяц'}: <b>1 500 ₽</b></p>
+  <p>• ${lang==='en'?'Yearly':'Год'}: <b>9 000 ₽</b> <span style="opacity:.8">(${lang==='en'?'50% discount':'скидка 50%'})</span></p>
+  <p style="margin-top:8px">${lang==='en'?`Free uses left: <b>${left}</b> of ${FREE_LIMIT}`:`Бесплатных расчётов осталось: <b>${left}</b> из ${FREE_LIMIT}`}</p>
+  <p style="margin-top:8px">${lang==='en'?'To activate subscription after free limit, open the bot (payment handled by existing bots).':'После бесплатного лимита для оформления подписки откройте бота (оплата через действующих ботов, их работа не меняется).'} </p>
+  <div class="actions" style="margin-top:10px">
+    <a class="primary" href="https://t.me/BlastWise_bot" target="_blank" rel="noopener">${tr('Открыть бота')}</a>
+    <a href="mailto:info@blastwise.ru?subject=BlastWise%20subscription">${tr('Связаться')}</a>
+  </div>`;
+ el.innerHTML = common;
 }
 async function init(){
  if(tg&&initData){tg.ready();tg.expand()}
@@ -246,10 +325,28 @@ async function loadHistory(){
  }catch{box.replaceChildren(el('p','',tr('Не удалось получить ответ. Проверьте подключение и повторите.')))}
 }
 $('measure-form').onsubmit=async e=>{
- e.preventDefault();clearError();const b=$('calculate');b.disabled=true;
+ e.preventDefault();clearError();
+ if(!canUse()){
+   showError(lang==='en'?`Free limit reached (${FREE_LIMIT} calculations). Open the bot to subscribe: 1,500 ₽/month or 9,000 ₽/year (50% off).`:`Бесплатный лимит исчерпан (${FREE_LIMIT} расчёта). Откройте бота для оформления подписки: 1 500 ₽/мес или 9 000 ₽/год (скидка 50%).`);
+   panel('plan'); renderSession(); return;
+ }
+ const b=$('calculate');b.disabled=true;
  try{const data={mode:state.mode,inputs:inputs(),id:crypto.randomUUID(),lang};
-  const r=await request(state.demo?'/api/tma/demo':'/api/tma/measurements','POST',data);
-  state.result=r.result;if(state.demo)state.demoHistory.unshift({result:r.result,createdAt:Math.floor(Date.now()/1000)});
+  // Prefer server (so limits/history/Telegram auth are enforced). Fallback to local BVR core for static/offline mode.
+  let r=null, usedLocal=false;
+  try{
+    r=await request(state.demo?'/api/tma/demo':'/api/tma/measurements','POST',data);
+  }catch(err){
+    const canLocal=['bvr','block_plan','kuzram','boreholes','volume','granulometry','productivity','check'].includes(state.mode);
+    const local=canLocal?localCalc(state.mode,data.inputs):null;
+    if(local && !local.error){ r={result:local}; usedLocal=true; }
+    else if(local && local.error){ showError(local.error); return; }
+    else { throw err; }
+  }
+  state.result=r.result;
+  if(state.demo && !usedLocal) state.demoHistory.unshift({result:r.result,createdAt:Math.floor(Date.now()/1000)});
+  markUsed(); renderSession();
+  if(usedLocal) $('connection').textContent = tr('Локальный расчёт (без сервера). Для истории/лимитов откройте через Telegram API.');
   renderResult(r.result);
  }catch(err){showError(err.status===400?'Проверьте введённые данные.':err.status===429?'Достигнут лимит запросов. Попробуйте позже.':err.status===502?'Ответ API не соответствует контракту.':'Не удалось получить ответ. Проверьте подключение и повторите.')}
  finally{updateConnection()}
