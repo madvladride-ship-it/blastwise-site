@@ -1477,7 +1477,7 @@ window.BW_I18N = {
     "video_aud_note": "The video track follows the language switch in the site header.",
     "video_layer_tag": "VIDEO · OPEN-PIT BLASTING",
     "video_layer_title": "Production blasting in action",
-    "video_layer_text": "A sequence of blasts on a reddish quarry bench: the initiation sequence travels through the block, fragmenting the rock and forming the muckpile. The Russian version of this section features a separate film about layer-by-layer blasting.",
+    "video_layer_text": "A sequence of blasts on a reddish quarry bench: the initiation sequence travels through the block, fragmenting the rock and forming the muckpile.",
     "meet_eyebrow": "BEFORE THE CALL",
     "meet_title": "Eight questions for our call",
     "meet_lead": "Answer them for yourself or send a short reply — we will tailor the audit to your site, not to a template.",
