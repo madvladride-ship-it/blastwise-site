@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1118">
-  <title>BlastVision PitFace · BlastWise</title>
-  <link rel="icon" href="assets/blastwise-hex.png">
-  <link rel="stylesheet" href="css/app.css">
-  <script defer src="js/core.js"></script>
-  <script defer src="js/storage.js"></script>
-  <script defer src="js/example.js"></script>
-  <script defer src="js/app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1118">
+<title>BlastVision PitFace — фотоанализ гранулометрии | BlastWise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/blastwise-hex.png">
+<link rel="stylesheet" href="css/app.css">
+<script defer src="js/core.js"></script>
+<script defer src="js/storage.js"></script>
+<script defer src="js/example.js"></script>
+<script defer src="js/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -39,6 +42,7 @@
       <button data-view="metrics" class="nav"><span class="nav-icon" aria-hidden="true">▥</span>Метрики</button>
       <button data-view="settings" class="nav"><span class="nav-icon" aria-hidden="true">⚙</span>Настройки</button>
       <button data-view="users" class="nav"><span class="nav-icon" aria-hidden="true">◎</span>Пользователи</button>
+      <button data-view="editor" class="nav"><span class="nav-icon" aria-hidden="true">✏</span>Редактор</button>
     </nav>
     <div class="side-footer"><span class="live-dot"></span><span>BlastVision PitFace<small>Рабочая версия 2.0</small></span></div>
   </aside>
@@ -49,181 +53,146 @@
     </header>
     <section id="view-analysis" class="view">
       <div class="hero">
-        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="assets/quarry.jpg"><source src="assets/smoke-ambient.mp4" type="video/mp4"></video>
-        <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-line"></span>BLASTVISION · PITFACE</div>
+        <div class="hero-copy">
+          <div class="eyebrow">BLASTVISION · PITFACE</div>
           <h1>Гранулометрический состав</h1>
           <p>Сравнение проектной кривой и фотооценки горной массы.</p>
         </div>
-      </div>
-      <div class="workspace-bar">
-        <div class="source-badge" id="source-badge"><span class="live-dot"></span><span id="source-text">Пример · иллюстрация</span></div>
-        <div class="actions">
-          <button class="btn ghost" id="new-measurement">Новый замер</button>
-          <button class="btn" data-view="photo">▣ &nbsp; Загрузить снимок</button>
-          <button class="btn" id="mail-current">Отправить на почту</button>
-          <button class="btn primary" id="save-report">Сохранить отчёт</button>
+        <div class="hero-actions">
+          <button class="btn primary" id="example-button" type="button">Пример · иллюстрация</button>
+          <button class="btn" id="new-measurement" type="button">Новый замер</button>
         </div>
       </div>
-      <div class="analysis-grid">
-        <article class="card chart-card">
-          <div class="card-head"><div><div class="eyebrow">СРАВНЕНИЕ КРИВЫХ</div><h2>Кривая накопленного прохода</h2></div></div>
-          <div id="metric-cards" class="metric-cards" aria-live="polite"></div>
-          <div class="chart-controls">
-            <div class="legend">
-              <span><i class="line fact"></i>Факт</span><span><i class="line project"></i>Проект</span>
+      <div class="analysis-layout">
+        <section class="analysis-card">
+          <div class="card-head">
+            <div><h2>СРАВНЕНИЕ КРИВЫХ</h2><p>Кривая накопленного прохода</p></div>
+            <div class="legend"><span class="legend-item legend-fact">Факт</span><span class="legend-item legend-project">Проект</span><span class="legend-item legend-compare">Сравнение</span><span class="legend-item legend-transition">Переход</span></div>
+          </div>
+          <div class="chart-shell">
+            <div class="chart-metrics">
+              <div class="metric"><b>P50</b><span>54 → 38 мм · −29,6 %</span></div>
+              <div class="metric"><b>P80</b><span>132 → 88 мм · −33,3 %</span></div>
+              <div class="metric"><b>Негабарит</b><span>3% → 1% · −66,7 %</span></div>
             </div>
-            <div class="segmented" aria-label="Режим графика">
-              <button id="mode-compare" aria-pressed="true">Сравнение</button>
-              <button id="mode-transition" aria-pressed="false">Переход</button>
-            </div>
+            <div class="chart-frame"><svg id="chart" viewBox="0 0 760 360" role="img" aria-label="График гранулометрического состава"></svg></div>
+            <p class="chart-note">Наведите на график, чтобы увидеть значения. Демонстрационные значения взяты из иллюстрации.</p>
+            <div class="model-row"><span>Модели приближены к точкам.</span><span>Факт RR · RMSE 0,7 п.п.</span><span>Факт SW · RMSE 0,6 п.п.</span><span>Проект RR · RMSE 0,6 п.п.</span><span>Проект SW · RMSE 0,6 п.п.</span></div>
           </div>
-          <div class="chart-frame">
-            <svg id="chart" role="img" aria-label="График накопленного прохода" viewBox="0 0 760 355"></svg>
-            <p id="chart-empty" class="chart-empty" hidden>Введите хотя бы две точки кривой.</p>
-          </div>
-          <div id="transition-controls" class="transition-controls" hidden>
-            <button class="btn" id="play-transition">▶ Анимация</button>
-            <label for="progress">Переход <b id="progress-value">0 %</b></label>
-            <input id="progress" type="range" min="0" max="100" value="0">
-          </div>
-          <p class="hint" id="measurement-note"></p>
-          <p class="hint" id="chart-readout" aria-live="off">Наведите на график, чтобы увидеть значения.</p>
-          <div class="model-controls">
-            <label><input id="show-rr" type="checkbox" checked> Rosin–Rammler</label>
-            <label><input id="show-sw" type="checkbox" checked> Swebrec</label>
-          </div>
-          <p class="hint" id="model-note">Модельные линии — приближение к введённым точкам.</p>
-        </article>
-        <article class="card data-card">
-          <div class="eyebrow">ВВОД ДАННЫХ</div>
-          <h2>Проект и факт</h2>
-          <div class="fields">
-            <label>Объект / участок<input id="measure-site" maxlength="100" placeholder="Например, участок 4"></label>
-            <label>Дата замера<input id="measure-date" type="date"></label>
-            <label>Негабарит больше, мм<input id="measure-limit" type="number" min="1" step="any"></label>
-          </div>
-          <div class="table-caption"><strong>Накопленный проход, %</strong><span>Размер в мм</span></div>
-          <div class="table-scroll">
-            <table class="input-table"><thead><tr><th>мм</th><th>Проект</th><th>Факт</th><th><span class="sr-only">Удалить</span></th></tr></thead><tbody id="data-rows"></tbody></table>
-          </div>
-          <div class="row-actions"><button class="btn small" id="add-row">+ Строка</button><button class="btn small ghost" id="paste-data">Вставить таблицу</button><button class="btn small ghost" id="load-example">Пример</button></div>
+        </section>
+        <aside class="input-card">
+          <h2>ВВОД ДАННЫХ</h2>
+          <p>Проект и факт</p>
+          <div class="field"><label>Объект / участок</label><input id="object-name" value="Участок 1"></div>
+          <div class="field"><label>Дата замера</label><input id="measurement-date" type="date" value="2026-12-18"></div>
+          <div class="field"><label>Негабарит больше, мм</label><input id="oversize-limit" type="number" value="300"></div>
+          <div class="field"><label>Накопленный проход, %</label></div>
+          <div class="table-scroll"><table class="input-table"><thead><tr><th>мм</th><th>Проект</th><th>Факт</th><th><span class="sr-only">Удалить</span></th></tr></thead><tbody id="data-rows"></tbody></table></div>
+          <div class="input-actions"><button class="btn" id="add-row" type="button">+ Строка</button><button class="btn btn-secondary" id="paste-table" type="button">Вставить таблицу</button><button class="btn btn-secondary" id="example-data" type="button">Пример</button></div>
           <p class="hint">Факт можно ввести вручную или получить после калибровки снимка.</p>
-          <button class="btn primary full" id="apply-data">Применить значения</button>
-          <p class="form-message" id="data-message" role="status"></p>
-        </article>
+          <button class="btn primary" id="apply-values" type="button">Применить значения</button>
+        </aside>
       </div>
     </section>
     <section id="view-photo" class="view" hidden>
-      <div class="view-heading"><div class="eyebrow">BLASTVISION · PHOTO</div><h1>Фотоанализ</h1><p>Загрузите снимок, задайте масштаб и проверьте выделенные области.</p></div>
-      <div class="photo-grid">
-        <article class="card">
-          <div class="card-head"><h2>Снимок горной массы</h2><span class="pill" id="photo-status">Нет снимка</span></div>
-          <input id="photo-file" type="file" accept="image/*" class="sr-only">
-          <button id="drop-zone" class="drop-zone" type="button"><span class="upload-icon">▣</span><strong>Выбрать снимок</strong><span>или перетащите файл сюда</span><small>JPG, PNG, WebP · до 25 МБ</small></button>
-          <div id="canvas-wrap" class="canvas-wrap" hidden><canvas id="photo-canvas" aria-label="Снимок и отметки масштаба"></canvas></div>
-          <p id="canvas-help" class="hint" hidden></p>
-          <details id="calibration-coordinates" class="coordinate-details" hidden>
-            <summary>Ввести координаты вручную</summary>
-            <div class="coordinate-grid">
-              <label>X1, %<input id="coord-x1" type="number" min="0" max="100" step="any"></label>
-              <label>Y1, %<input id="coord-y1" type="number" min="0" max="100" step="any"></label>
-              <label>X2, %<input id="coord-x2" type="number" min="0" max="100" step="any"></label>
-              <label>Y2, %<input id="coord-y2" type="number" min="0" max="100" step="any"></label>
-            </div>
-            <button class="btn small" id="apply-coordinates">Применить точки</button>
-          </details>
-          <div class="actions photo-actions" id="photo-actions" hidden>
-            <button class="btn" id="calibrate">Указать масштаб</button>
-            <button class="btn ghost" id="exclude">Исключить область</button>
-            <button class="btn ghost" id="clear-exclusions">Убрать исключения</button>
-            <button class="btn ghost" id="replace-photo">Другой снимок</button>
-          </div>
-        </article>
-        <article class="card">
-          <div class="eyebrow">КАЛИБРОВКА</div><h2>Параметры снимка</h2>
-          <div class="fields">
-            <label>Длина эталона, мм<input id="reference-length" type="number" min="1" step="any" placeholder="Известная длина"></label>
-            <label>Чувствительность границ <input id="sensitivity" type="range" min="55" max="160" value="100"><span id="sensitivity-value" class="hint">100 %</span></label>
-            <label>Минимальный радиус, пиксели<input id="min-radius" type="number" min="3" max="24" value="5"></label>
-          </div>
-          <label class="check"><input type="checkbox" id="include-edges"> Учитывать области по краям</label>
-          <button class="btn primary full" id="analyze-photo" disabled>Обработать снимок</button>
-          <p class="form-message" id="photo-message" role="status"></p>
-          <div id="photo-result" class="photo-result" hidden>
-            <h3>Фотооценка</h3><div id="photo-summary"></div>
-            <button class="btn full" data-view="analysis">К графику</button>
-          </div>
-          <p class="hint">Автовыделение оценивает площади областей на плоском снимке. Проверьте границы и масштаб. Результат требует проверки и не заменяет ситовой анализ.</p>
-        </article>
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">ФОТОАНАЛИЗ</div><h1>Фотооценка гранулометрии</h1><p>Загрузите снимок, отметьте масштаб, исключите посторонние области и получите распределение по фракциям.</p></div><div class="hero-actions"><button class="btn primary" id="load-photo" type="button">Загрузить снимок</button><button class="btn" id="analyze-photo" type="button" disabled>Обработать</button></div></div>
+      <div class="photo-layout">
+        <section class="analysis-card">
+          <div class="card-head"><div><h2>СНИМОК</h2><p>Отметьте две точки известного отрезка и укажите его длину.</p></div><div class="legend"><span class="legend-item legend-fact">Факт</span><span class="legend-item legend-project">Проект</span></div></div>
+          <div class="drop-zone" id="drop-zone"><div><strong>Перетащите снимок или нажмите «Загрузить снимок»</strong><span>JPG, PNG или WebP до 25 МБ.</span></div><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+          <div class="scale-row"><label>Длина отрезка, мм<input id="scale-length" type="number" min="1" value="300"><button class="btn btn-secondary" id="apply-scale" type="button">Применить масштаб</button></label><span id="scale-status" class="status-line">Масштаб не задан.</span></div>
+          <div class="canvas-shell"><canvas id="photo-canvas" width="960" height="540" aria-label="Снимок для калибровки"></canvas></div>
+          <div class="photo-actions"><button class="btn btn-secondary" id="exclude-toggle" type="button">Исключить область</button><button class="btn btn-secondary" id="reset-photo" type="button">Сбросить</button><button class="btn primary" id="analyze-photo-2" type="button" disabled>Обработать снимок</button></div>
+          <p class="hint">Алгоритм выделяет области по контрасту и оценивает эквивалентный диаметр по площади. Начальные значения — демонстрационные.</p>
+        </section>
+        <aside class="input-card">
+          <div class="card-head"><div><h2>РЕЗУЛЬТАТ ФОТООЦЕНКИ</h2><p>Отметьте масштаб, исключите посторонние области и получите распределение.</p></div></div>
+          <div class="result-grid"><div class="result-item"><b id="photo-p50">—</b><span>P50, мм</span></div><div class="result-item"><b id="photo-p80">—</b><span>P80, мм</span></div><div class="result-item"><b id="photo-oversize">—</b><span>Негабарит, %</span></div><div class="result-item"><b id="photo-coverage">—</b><span>Учтённая площадь, %</span></div></div>
+          <div class="chart-frame"><svg id="photo-chart" viewBox="0 0 760 360" role="img" aria-label="Кривая фотооценки"></svg></div>
+          <div class="photo-actions"><button class="btn btn-secondary" id="copy-fact" type="button">Перенести факт в таблицу</button></div>
+          <p class="hint">Фотооценка — предварительная. Требует проверки на реальных снимках.</p>
+        </aside>
       </div>
     </section>
     <section id="view-reports" class="view" hidden>
-      <div class="view-heading"><div class="eyebrow">BLASTVISION · REPORTS</div><h1>Отчёты</h1><p>Сохранённые замеры на этом устройстве.</p></div>
-      <article class="card">
-        <div class="card-head"><h2>Журнал замеров</h2><button class="btn" data-view="analysis">К графику</button></div>
-        <label class="search-label">Поиск<input id="report-search" type="search" placeholder="Объект или оператор"></label>
-        <div class="segmented report-filters" aria-label="Фильтр отчётов"><button data-filter="active" aria-pressed="true">Активные</button><button data-filter="archive" aria-pressed="false">Архив</button><button data-filter="all" aria-pressed="false">Все</button></div>
-        <div class="table-scroll"><table class="list-table"><thead><tr><th>Дата</th><th>Объект</th><th>Источник</th><th>P80</th><th>Действия</th></tr></thead><tbody id="report-list"></tbody></table></div>
-      </article>
-      <article id="report-detail" class="card report-detail" hidden>
-        <div class="card-head"><h2>Карточка отчёта</h2><button class="btn ghost" id="close-report">Закрыть</button></div>
-        <div id="report-content"></div>
-        <div class="actions"><button class="btn" id="restore-report">Открыть в редакторе</button><button class="btn" id="mail-report">Отправить на почту</button><button class="btn" id="export-report">Скачать CSV</button><button class="btn" id="print-report">Печать / PDF</button><button class="btn ghost" id="archive-report">В архив</button></div>
-      </article>
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">ОТЧЁТЫ</div><h1>Сохранённые замеры</h1><p>Просмотр, возврат в редактор, CSV, печать или PDF и архив.</p></div><div class="hero-actions"><button class="btn" id="export-csv" type="button">CSV</button><button class="btn" id="print-report" type="button">Печать / PDF</button><button class="btn btn-secondary" id="clear-archive" type="button">Очистить архив</button></div></div>
+      <div class="report-layout">
+        <section class="analysis-card">
+          <div class="card-head"><div><h2>СПИСОК ЗАМЕРОВ</h2><p>Возврат в редактор сохраняет исходные строки.</p></div></div>
+          <div class="table-scroll"><table class="list-table"><thead><tr><th>Дата</th><th>Объект</th><th>Источник</th><th>P80</th><th>Действия</th></tr></thead><tbody id="report-list"></tbody></table></div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+        <aside class="input-card">
+          <div class="card-head"><div><h2>ОТПРАВКА НА ПОЧТУ</h2><p>Отправка только на info@blastwise.ru.</p></div></div>
+          <div class="field"><label>Получатель</label><input id="mail-to" value="info@blastwise.ru" readonly></div>
+          <div class="field"><label>Участок</label><input id="mail-site" value="Участок 1"></div>
+          <div class="field"><label>Дата</label><input id="mail-date" type="date"></div>
+          <div class="field"><label>Негабарит больше, мм</label><input id="mail-limit" type="number" value="300"></div>
+          <div class="field"><label>Источник</label><select id="mail-source"><option value="manual">Ручной ввод</option><option value="photo">Фотооценка</option></select></div>
+          <div class="field"><label>Приложить снимок</label><select id="mail-attachment"><option value="none">Без вложения</option><option value="photo">Приложить снимок</option></select></div>
+          <button class="btn primary" id="mail-send" type="button">Отправить на почту</button>
+          <p class="hint" id="mail-status"></p>
+        </aside>
+      </div>
     </section>
     <section id="view-metrics" class="view" hidden>
-      <div class="view-heading"><div class="eyebrow">BLASTVISION · METRICS</div><h1>Метрики</h1><p>Сводка сохранённых отчётов на этом устройстве.</p></div>
-      <article class="card"><h2>Сводка</h2><div id="summary-metrics" class="metric-cards"></div><p class="hint">Демонстрационные отчёты исключены из сводки.</p></article>
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">МЕТРИКИ</div><h1>Сводка по сохранённым замерам</h1><p>Сводка по сохранённым замерам.</p></div></div>
+      <div class="metrics" id="metrics-grid"></div>
     </section>
     <section id="view-settings" class="view" hidden>
-      <div class="view-heading"><div class="eyebrow">BLASTVISION · SETTINGS</div><h1>Настройки</h1><p>Параметры локального рабочего пространства.</p></div>
-      <article class="card narrow">
-        <h2>Хранение данных</h2>
-        <p>Замеры и снимки сохраняются в браузере на этом устройстве. Для переноса используйте резервную копию.</p>
-        <div class="actions"><button class="btn" id="backup">Скачать резервную копию</button><button class="btn ghost" id="restore-backup">Загрузить копию</button></div>
-        <input id="backup-file" class="sr-only" type="file" accept=".json,application/json">
-        <p class="form-message" id="settings-message" role="status"></p>
-      </article>
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">НАСТРОЙКИ</div><h1>Хранение, резервная копия и сервис</h1><p>Локальное хранение, резервная копия и настройки сервиса.</p></div></div>
+      <div class="settings-grid">
+        <div class="card"><h2>ПРОФИЛЬ ОПЕРАТОРА</h2><div class="field"><label>Имя</label><input id="user-name"></div><div class="field"><label>Роль</label><input id="user-role"></div><div class="field-actions"><button class="btn" id="save-user" type="button">Сохранить профиль</button><button class="btn btn-secondary" id="new-user" type="button">Новый профиль</button></div><p class="hint" id="user-message"></p></div>
+        <div class="card"><h2>ПОЛЬЗОВАТЕЛИ</h2><div id="user-list" class="user-list"></div></div>
+        <div class="card"><h2>РЕЗЕРВНАЯ КОПИЯ</h2><div class="field-actions"><button class="btn btn-secondary" id="export-data" type="button">Скачать JSON</button><button class="btn btn-secondary" id="import-data" type="button">Восстановить JSON</button><input id="import-file" type="file" accept="application/json" hidden></div><p class="hint">Экспорт и импорт данных.</p></div>
+        <div class="card"><h2>СЕРВИС</h2><div class="field-actions"><button class="btn btn-secondary" id="clear-data" type="button">Очистить локальные данные</button></div><p class="hint" id="clear-message"></p></div>
+      </div>
     </section>
     <section id="view-users" class="view" hidden>
-      <div class="view-heading"><div class="eyebrow">BLASTVISION · OPERATORS</div><h1>Пользователи</h1><p>Локальные профили операторов для подписей отчётов.</p></div>
-      <article class="card narrow">
-        <h2>Профиль оператора</h2>
-        <form id="user-form" class="fields">
-          <label>Имя оператора<input id="user-name" required maxlength="80" placeholder="Имя и фамилия"></label>
-          <label>Роль<input id="user-role" required maxlength="60" placeholder="Инженер"></label>
-          <div class="actions"><button class="btn primary" type="submit">Сохранить профиль</button><button class="btn ghost" type="button" id="new-user">Новый профиль</button></div>
-        </form>
-        <p class="form-message" id="user-message" role="status"></p>
-        <div id="user-list"></div>
-      </article>
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">ПОЛЬЗОВАТЕЛИ</div><h1>Профили операторов</h1><p>Профили операторов.</p></div></div>
+      <div class="user-grid">
+        <div class="card"><h2>ПРОФИЛЬ ОПЕРАТОРА</h2><div class="field"><label>Имя</label><input id="user-name"></div><div class="field"><label>Роль</label><input id="user-role"></div><div class="field-actions"><button class="btn" id="save-user" type="button">Сохранить профиль</button><button class="btn btn-secondary" id="new-user" type="button">Новый профиль</button></div><p class="hint" id="user-message"></p></div>
+        <div class="card"><h2>ПОЛЬЗОВАТЕЛИ</h2><div id="user-list" class="user-list"></div></div>
+      </div>
     </section>
-    <footer class="main-footer">BlastWise <span>·</span> BlastVision PitFace <span>·</span> Локальное рабочее пространство</footer>
+    <section id="view-editor" class="view" hidden>
+      <div class="hero"><div class="hero-copy"><div class="eyebrow">РЕДАКТОР</div><h1>Редактор снимка</h1><p>Разметка камней, зоны исключения и масштаба на снимке.</p></div></div>
+      <div class="editor-layout">
+        <section class="analysis-card">
+          <div class="card-head"><div><h2>МЕТКИ ОБЪЕКТОВ</h2><p>Выберите инструмент и разметьте снимок.</p></div></div>
+          <div class="tool-row">
+            <button class="btn btn-secondary" id="tool-stone" type="button">Камень</button>
+            <button class="btn btn-secondary" id="tool-ball" type="button">Мяч</button>
+            <button class="btn btn-secondary" id="tool-exclude" type="button">Зона исключения</button>
+            <button class="btn btn-secondary" id="tool-fine" type="button">Мелкая фракция</button>
+            <button class="btn btn-secondary" id="tool-reference" type="button">Референсный отрезок</button>
+          </div>
+          <div class="canvas-shell"><canvas id="photo-canvas" width="960" height="540" aria-label="Снимок для калибровки"></canvas></div>
+          <div class="photo-actions"><button class="btn btn-secondary" id="exclude-toggle" type="button">Исключить область</button><button class="btn btn-secondary" id="reset-photo" type="button">Сбросить</button><button class="btn primary" id="analyze-photo-2" type="button" disabled>Обработать снимок</button></div>
+          <p class="hint">Алгоритм выделяет области по контрасту и оценивает эквивалентный диаметр по площади. Начальные значения — демонстрационные.</p>
+        </section>
+        <aside class="input-card">
+          <div class="card-head"><div><h2>УПРАВЛЕНИЕ СЦЕНОЙ</h2><p>Настройка отображения объектов.</p></div></div>
+          <div class="field"><label>Прозрачность объектов</label><input id="editor-opacity" type="range" min="0" max="100" value="100"></div>
+          <div class="card-head" style="margin-top:16px"><div><h2>ИНФОРМАЦИЯ ОБ ОБЪЕКТЕ</h2><p>Выберите объект на снимке.</p></div></div>
+          <div class="field"><label>Выберите объект</label><select id="editor-object"><option>—</option></select></div>
+          <div class="card-head" style="margin-top:16px"><div><h2>ПАРАМЕТРЫ ИЗОБРАЖЕНИЯ</h2><p>Размеры и калибровка.</p></div></div>
+          <div class="field"><label>Высота, пикс.</label><input id="editor-height" type="number" value="960" readonly></div>
+          <div class="field"><label>Ширина, пикс.</label><input id="editor-width" type="number" value="1280" readonly></div>
+          <div class="field"><label>Цвет объектов</label><input id="editor-color" type="color" value="#a9ffff"></div>
+          <div class="field"><label>Диаметр в пикселях</label><input id="editor-diameter-px" type="number" value="0" readonly></div>
+          <div class="field"><label>Диаметр в единицах измерения</label><input id="editor-diameter-unit" type="number" value="0" readonly></div>
+          <div class="field"><label>Площадь в кв. ед. измерения</label><input id="editor-area" type="number" value="0" readonly></div>
+          <div class="field-actions"><button class="btn btn-secondary" id="editor-standard" type="button">Стандартный</button><button class="btn btn-secondary" id="editor-random" type="button">Случайный</button></div>
+        </aside>
+      </div>
+    </section>
   </main>
 </div>
-<dialog id="mail-dialog">
-  <form id="mail-form" class="dialog-content">
-    <h2>Отправка отчёта</h2>
-    <p class="hint">Отчёт и выбранное вложение передаются сервису FormToMail для доставки в почту BlastWise.</p>
-    <label class="fields">Адрес получателя<input id="mail-address" type="email" required maxlength="254" value="info@blastwise.ru" autocomplete="email"></label>
-    <p class="hint">Отправка подключена к корпоративному адресу info@blastwise.ru.</p>
-    <label class="check" id="mail-photo-label" hidden><input type="checkbox" id="mail-photo"> Приложить снимок</label>
-    <p id="mail-message" class="form-message" role="status"></p>
-    <div class="actions"><button type="button" class="btn ghost" id="mail-cancel">Закрыть</button><button type="submit" class="btn primary" id="mail-submit">Отправить отчёт</button></div>
-  </form>
-</dialog>
-<dialog id="paste-dialog">
-  <form method="dialog" class="dialog-content">
-    <div class="card-head"><h2>Вставить таблицу</h2><button class="btn ghost" value="cancel">Закрыть</button></div>
-    <p class="hint">Вставьте из Excel три столбца в порядке размер, проект, факт. Разделитель — табуляция или точка с запятой. Проценты накопленные.</p>
-    <textarea id="paste-text" rows="8" placeholder="20; 15; 10&#10;50; 40; 30&#10;100; 75; 65"></textarea>
-    <p class="form-message" id="paste-message" role="status"></p>
-    <button class="btn primary" id="apply-paste" type="button">Заменить таблицу</button>
-  </form>
-</dialog>
-<div class="toast" id="toast" role="status" hidden></div>
-<div id="print-area" hidden></div>
+<script src="js/core.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/example.js"></script>
+<script src="js/app.js"></script>
 <script>
 function doLogin(){
   const u=document.getElementById('login-user').value.trim();
