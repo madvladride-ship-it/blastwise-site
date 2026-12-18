@@ -197,6 +197,9 @@
     if (el.id === "layer-video") {
       return assetPath("assets/reel-layers-" + lang + ".mp4");
     }
+    if (el.id === "quarry-overview-video") {
+      return assetPath("assets/quarry-overview/quarry-" + lang + ".mp4");
+    }
     var topic = el.getAttribute("data-topic");
     return topic ? assetPath("assets/topic-" + topic + "-" + lang + ".mp4") : "";
   }
@@ -215,6 +218,7 @@
       var source = video.querySelector("source");
       if (source) source.setAttribute("src", src);
       var poster = video.id === "layer-video" ? assetPath("assets/reel-layers-" + lang + "-poster.jpg") :
+        video.id === "quarry-overview-video" ? assetPath("assets/quarry-overview/quarry-" + lang + ".jpg") :
         topic ? assetPath("assets/topic-" + topic + "-" + lang + ".jpg") : "";
       if (poster && video.hasAttribute("data-poster")) {
         video.dataset.poster = poster;
