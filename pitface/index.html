@@ -13,8 +13,9 @@
 :root{--bg:#0a1118;--card:#15222e;--card2:#1a2a35;--border:#2b4152;--cyan:#a9ffff;--gold:#ffc72c;--text:#eef4f7;--muted:#a9b8c2;--red:#ff4d4d;--green:#4caf50}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;position:relative}
-body::before{content:'';position:fixed;inset:0;background:url('https://blast-wise.ru/assets/blast-cloud.jpg') center/cover no-repeat;opacity:.07;pointer-events:none;z-index:0}
-body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(169,255,255,.06),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,199,44,.04),transparent 50%);pointer-events:none;z-index:0}
+body::before{content:'';position:fixed;inset:0;background:url('https://blast-wise.ru/assets/blast-cloud.jpg') center/cover no-repeat;opacity:.12;pointer-events:none;z-index:0;animation:slowZoom 40s ease-in-out infinite alternate}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(169,255,255,.08),transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(255,199,44,.06),transparent 50%),linear-gradient(180deg,rgba(10,17,24,.7),rgba(10,17,24,.92));pointer-events:none;z-index:0}
+@keyframes slowZoom{0%{transform:scale(1)}100%{transform:scale(1.12)}}
 .shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;position:relative;z-index:1}
 .sidebar{background:rgba(13,23,32,.95);border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(8px)}
 .sidebar .brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
