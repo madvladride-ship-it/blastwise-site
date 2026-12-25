@@ -24,3 +24,6 @@ h3{font-size:clamp(20px,2.2vw,27px);margin-bottom:9px}
 .related a{font-size:clamp(20px,3vw,30px);font-weight:700}
 footer{border-top:1px solid var(--line);margin-top:48px!important;padding:20px 0 32px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}.hero{background-position:60% center}}
+.cookie{position:fixed;z-index:10;left:16px;right:16px;bottom:16px;max-width:720px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 18px;background:#fff;color:#182128;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);font-size:14px;line-height:1.45}
+.cookie[hidden]{display:none}.cookie p{margin:0;flex:1}.cookie a{color:#0b5c66;text-decoration:underline}
+.cookie button{border:0;border-radius:999px;min-height:44px;padding:10px 20px;background:#101a20;color:#fff;font:inherit;font-weight:700;cursor:pointer}
